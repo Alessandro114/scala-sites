@@ -71,7 +71,7 @@ export function AeoFooterBlock({
               className="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold text-white transition-opacity hover:opacity-90"
               style={{ background: accentColor }}
             >
-              Start free — from €9.90/month
+              Start free — from €29/month
             </a>
           </div>
         </div>

@@ -207,7 +207,7 @@ export default function PreventivoPage() {
           <span className="module-name">SARA — Assistente AI WhatsApp</span>
         </div>
         <div className="module-price-block">
-          <div className="module-price">€ 9,90</div>
+          <div className="module-price">€ 29</div>
           <div className="module-cadence">al mese</div>
         </div>
         <div className="module-body">
@@ -294,7 +294,7 @@ export default function PreventivoPage() {
                 <td>09 — SARA AI WhatsApp</td>
                 <td>Mensile</td>
                 <td>—</td>
-                <td>€ 9,90/mese</td>
+                <td>€ 29/mese</td>
               </tr>
             </tbody>
           </table>
@@ -309,7 +309,7 @@ export default function PreventivoPage() {
             </div>
             <div className="total-item">
               <div className="t-label">Canone mensile</div>
-              <div className="t-val">€ 1.105</div>
+              <div className="t-val">€ 1.124</div>
             </div>
           </div>
         </div>
@@ -333,7 +333,7 @@ export default function PreventivoPage() {
             <div className="scenario-modules">Moduli 01 + 02 + 03 + 04 + 08 + 09</div>
             <div className="scenario-cost">
               Sito completo con analytics, WhatsApp, GDPR, manutenzione e assistente AI 24/7.<br />
-              <strong>€ 2.000</strong> una tantum + <strong>€ 105</strong>/mese
+              <strong>€ 2.000</strong> una tantum + <strong>€ 124</strong>/mese
             </div>
           </div>
 
@@ -342,7 +342,7 @@ export default function PreventivoPage() {
             <div className="scenario-modules">Tutti i moduli (01–09)</div>
             <div className="scenario-cost">
               Presenza digitale completa: sito, SEO, ads, social, manutenzione, assistente AI.<br />
-              <strong>€ 2.400</strong> una tantum + <strong>€ 1.105</strong>/mese
+              <strong>€ 2.400</strong> una tantum + <strong>€ 1.124</strong>/mese
             </div>
           </div>
         </div>

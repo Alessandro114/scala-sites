@@ -52,7 +52,7 @@ const gymProductJsonLd = {
   offers: {
     '@type': 'AggregateOffer',
     priceCurrency: 'EUR',
-    lowPrice: '9.90',
+    lowPrice: '29',
     highPrice: '197',
     offerCount: '3',
   },
