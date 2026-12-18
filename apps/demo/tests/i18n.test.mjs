@@ -27,7 +27,7 @@ const SAME_AS_EN_OK = new Set([
 ])
 
 // A value made only of brand names, product names, numbers and currency is legitimately identical in every language.
-const BRANDS = /SOLO SARA|Growth|Scale|Enterprise|SARA|WhatsApp Business API|WhatsApp|Voice AI|Salesforce CRM|HubSpot Marketing|Zendesk Support|Docebo Academy|Power BI|CRM|Academy|MIT|AI OS/g
+const BRANDS = /OKTAVUS|Growth|Scale|Enterprise|SARA|WhatsApp Business API|WhatsApp|Voice AI|Salesforce CRM|HubSpot Marketing|Zendesk Support|Docebo Academy|Power BI|CRM|Academy|MIT|AI OS/g
 const isBrandOnly = (v) => !/[a-zA-Z]/.test(v.replace(BRANDS, ''))
 
 const STOP = {
@@ -98,13 +98,16 @@ test('template count claimed in metadata and copy matches the catalog', () => {
   for (const [k, v] of Object.entries({ ...dict.en.ui, ...dict.en.pr })) check(`en.${k}`, v)
 })
 
-// T188 (16/12/2026): SOLO SARA is charged EUR 29/month with a 5-day trial (Stripe price_1UXoY3..., trial_period_days=5).
+// T188 (16/12/2026): OKTAVUS is charged EUR 29/month with a 5-day trial (Stripe price_1UXoY3..., trial_period_days=5).
 // The 9.90 price is archived on Stripe: it must not appear on the public pages again.
-test('SOLO SARA price is 29 in every language and 9.90 appears nowhere', () => {
+test('OKTAVUS price is 29 in every language, 9.90 and the old name appear nowhere', () => {
   for (const l of LANGS) {
     assert.match(dict[l].pr['plan.sara.price'], /\b29\b/, `${l} plan.sara.price`)
     assert.match(dict[l].pr['plan.sara.note'], /\b5\b/, `${l} plan.sara.note mentions the 5-day trial`)
   }
   const files = ['pricing/layout.tsx', 'gym/page.tsx', 'costruzioni/preventivo/page.tsx', '../../../packages/core/lib/seo.ts', '../../../packages/core/components/aeo-footer-block/index.tsx']
   for (const f of files) assert.doesNotMatch(readFileSync(join(root, f), 'utf8'), /9[.,]90/, f)
+  // 18/12/2026 (ordine di Ale): the product is called OKTAVUS everywhere; the old name must not come back.
+  for (const l of LANGS) assert.doesNotMatch(JSON.stringify(dict[l]), /solo[ _-]?sara/i, `${l} dictionary`)
+  for (const f of [...files, 'pricing/page.tsx']) assert.doesNotMatch(readFileSync(join(root, f), 'utf8'), /solo[ _-]?sara/i, f)
 })
