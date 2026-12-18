@@ -33,7 +33,7 @@ export function generateLocalBusinessJsonLd(config: SiteConfig) {
 /**
  * Generates a SoftwareApplication / Product JSON-LD block for SCALA AI OS
  * vertical products. Used on all demo landing pages for AEO discoverability.
- * Pricing floor: lowPrice 29 (SOLO SARA), highPrice 197 (Scale plan).
+ * Pricing floor: lowPrice 29 (OKTAVUS), highPrice 197 (Scale plan).
  * NEVER set lowPrice to "0" — Starter/Free plan does not exist.
  */
 export function generateScalaProductJsonLd(verticalName: string, verticalDescription: string) {
@@ -55,7 +55,7 @@ export function generateScalaProductJsonLd(verticalName: string, verticalDescrip
       offers: [
         {
           '@type': 'Offer',
-          name: 'SOLO SARA',
+          name: 'OKTAVUS',
           price: '29',
           priceCurrency: 'EUR',
           description: 'AI assistant for freelancers and solo operators',
