@@ -97,3 +97,14 @@ test('template count claimed in metadata and copy matches the catalog', () => {
   check('pricing/layout.tsx', readFileSync(join(root, 'pricing/layout.tsx'), 'utf8'))
   for (const [k, v] of Object.entries({ ...dict.en.ui, ...dict.en.pr })) check(`en.${k}`, v)
 })
+
+// T188 (16/12/2026): SOLO SARA is charged EUR 29/month with a 5-day trial (Stripe price_1UXoY3..., trial_period_days=5).
+// The 9.90 price is archived on Stripe: it must not appear on the public pages again.
+test('SOLO SARA price is 29 in every language and 9.90 appears nowhere', () => {
+  for (const l of LANGS) {
+    assert.match(dict[l].pr['plan.sara.price'], /\b29\b/, `${l} plan.sara.price`)
+    assert.match(dict[l].pr['plan.sara.note'], /\b5\b/, `${l} plan.sara.note mentions the 5-day trial`)
+  }
+  const files = ['pricing/layout.tsx', 'gym/page.tsx', 'costruzioni/preventivo/page.tsx', '../../../packages/core/lib/seo.ts', '../../../packages/core/components/aeo-footer-block/index.tsx']
+  for (const f of files) assert.doesNotMatch(readFileSync(join(root, f), 'utf8'), /9[.,]90/, f)
+})
