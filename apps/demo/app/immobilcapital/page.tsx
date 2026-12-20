@@ -200,7 +200,7 @@ const BODY_HTML = `
 <section id="pricing">
   <div class="wrap">
     <div class="section-eyebrow">Investimento · IVA esclusa</div>
-    <h2 class="section-title">Un prezzo semplice,<br>e si può uscire.</h2>
+    <h2 class="section-title">Canone fisso,<br>modifiche solo se le chiedete.</h2>
 
     <div class="pricing-ramp">
       <div class="ramp-phase">
@@ -219,13 +219,21 @@ const BODY_HTML = `
       <div class="ramp-phase">
         <div class="phase-period">Dal go-live</div>
         <div>
-          <div class="phase-name">Canone mensile</div>
-          <div class="phase-desc">Piattaforma, SARA, assistenza diretta, fino a 10 utenti, 1 ora al mese di personalizzazioni.</div>
+          <div class="phase-name">Canone mensile fisso</div>
+          <div class="phase-desc">Hosting, aggiornamenti, controllo mensile di SARA su campioni di conversazioni, rapporto mensile, assistenza e correzione dei nostri errori. Fino a 10 utenti. Nessun altro costo fisso.</div>
         </div>
         <div>
-          <div class="phase-price" style="color:var(--c-teal);">€ 497<small>/mese</small></div>
-          <div class="phase-price-note">primi 6 mesi dal go-live · poi € 797/mese · IVA esclusa</div>
+          <div class="phase-price" style="color:var(--c-teal);">€ 450<small>/mese</small></div>
+          <div class="phase-price-note">IVA esclusa</div>
         </div>
+      </div>
+      <div class="ramp-phase">
+        <div class="phase-period">Solo se le chiedete</div>
+        <div>
+          <div class="phase-name">Modifiche e richieste nuove</div>
+          <div class="phase-desc">Stima scritta delle ore prima, approvazione con una mail, mai oltre la stima senza avvisarvi. Pacchetto da 16 ore a € 85/ora (€ 1.360), valido 6 mesi.</div>
+        </div>
+        <div class="phase-price dim">€ 90<small>/ora</small></div>
       </div>
       <div class="ramp-phase">
         <div class="phase-period">Costi Meta</div>
