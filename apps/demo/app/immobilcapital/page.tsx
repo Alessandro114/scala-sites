@@ -223,8 +223,8 @@ const BODY_HTML = `
           <div class="phase-desc">Piattaforma, SARA, assistenza diretta, fino a 10 utenti, 1 ora al mese di personalizzazioni.</div>
         </div>
         <div>
-          <div class="phase-price" style="color:var(--c-teal);">€ 797<small>/mese</small></div>
-          <div class="phase-price-note">IVA esclusa</div>
+          <div class="phase-price" style="color:var(--c-teal);">€ 497<small>/mese</small></div>
+          <div class="phase-price-note">primi 6 mesi dal go-live · poi € 797/mese · IVA esclusa</div>
         </div>
       </div>
       <div class="ramp-phase">
