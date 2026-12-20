@@ -1,13 +1,327 @@
-import type { Metadata } from 'next'
+'use client'
 
-export const metadata: Metadata = {
-  title: 'Proposta di pilota — PropertyOS + SARA per ImmobilCapital',
-  description: 'Proposta di pilota di 8 settimane: cosa funziona oggi, cosa non c\'è ancora, tempi e investimento.',
-  robots: { index: false, follow: false },
-}
+import { useEffect } from 'react'
+import './immobilcapital.css'
 
-const html = "<style>\n\n.ic *{box-sizing:border-box} .ic{font-family:Inter,Arial,Helvetica,sans-serif;color:#14231d;font-size:8.4pt;line-height:1.28;margin:0}\nh1{font-size:15pt;margin:0 0 2px;color:#0d3b2c} .sub{color:#5a6b63;margin:0 0 8px;font-size:9pt}\nh2{font-size:9.6pt;margin:6px 0 2px;color:#0d3b2c;border-bottom:1px solid #cfdcd5;padding-bottom:2px}\nul{margin:2px 0 2px 16px;padding:0} li{margin:1px 0}\n.cols{display:flex;gap:14px} .cols>div{flex:1}\ntable{border-collapse:collapse;width:100%;margin:3px 0} td,th{border:1px solid #cfdcd5;padding:2px 5px;text-align:left;vertical-align:top;font-size:8.2pt} th{background:#eef5f1}\n.box{background:#f3f8f5;border:1px solid #cfdcd5;border-radius:4px;padding:5px 8px;margin:4px 0}\n.small{font-size:8pt;color:#5a6b63}\n</style><main class=\"ic\">\n<h1>Proposta di pilota — PropertyOS + SARA</h1>\n<p class=\"sub\">Per ImmobilCapital · Andrea Vacchelli · dicembre 2026 · valida fino al 31/01/2027 · da Alessandro Binda, S.C.A.L.A.</p>\n\n<h2>Cosa proponiamo</h2>\n<p>Un pilota di 8 settimane per verificare, sul vostro caso reale, se PropertyOS (gestione di immobili, clienti e trattative) e SARA (assistente AI per i contatti) fanno risparmiare tempo e fanno rispondere prima ai compratori internazionali. Obiettivi e misure li scriviamo insieme alla partenza.</p>\n\n<div class=\"cols\"><div>\n<h2>Cosa funziona oggi</h2>\n<ul>\n<li><b>Portfolio multi-paese</b>: immobili con valuta propria (EUR, USD, GBP, CHF), stato, flag \"riservato/NDA\".</li>\n<li><b>Clienti e pipeline</b> con note e fasi della trattativa; importazione da file CSV.</li>\n<li><b>Matching</b> compratore–immobile con punteggio (budget, zona, tipo, parole chiave).</li>\n<li><b>Visite, valutazioni, commissioni e transazioni</b>; interfaccia in italiano, inglese, tedesco, spagnolo, portoghese.</li>\n<li><b>SARA</b>: assistente che risponde nella lingua del cliente con le schede immobili che carichiamo, chiede l'NDA per gli immobili riservati e propone la visita con l'agente. Disponibile in chat; su <b>WhatsApp</b> tramite l'API ufficiale di Meta.</li>\n<li><b>Registri</b> NDA, cambi e report per tenere tutto in ordine.</li>\n</ul></div><div>\n<h2>Cosa NON c'è ancora (lo diciamo subito)</h2>\n<ul>\n<li>Firma elettronica dell'NDA e PDF automatici: oggi sono registri con stato aggiornato a mano.</li>\n<li>Aggiornamento automatico dei cambi; il matching non converte le valute.</li>\n<li>Pubblicazione automatica su portali (Idealista, Immobiliare.it).</li>\n<li>Su WhatsApp SARA lavora con le schede caricate (non legge il portfolio in tempo reale) e risponde senza approvazione preventiva; l'agente può escluderla per ogni singolo contatto.</li>\n<li>SARA può sbagliare: nel pilota si verifica insieme con domande reali e revisione settimanale.</li>\n</ul></div></div>\n\n<h2>Piano di lavoro (tempi realistici)</h2>\n<table>\n<tr><th style=\"width:15%\">Settimane</th><th>Attività</th><th style=\"width:30%\">Cosa serve da voi</th></tr>\n<tr><td>1–2</td><td>Avvio, utenti e sedi, importazione portfolio e contatti (CSV), schede immobili per SARA, tono e regole (NDA, riservatezza)</td><td>Elenco immobili e contatti (file), referente operativo, esempi di domande reali</td></tr>\n<tr><td>2–4</td><td>Collegamento WhatsApp Business (API ufficiale), prove interne, formazione del team (2 sessioni)</td><td>Account Meta Business e numero dedicato; accessi per il collegamento</td></tr>\n<tr><td>4–8</td><td>Uso reale con revisione settimanale delle conversazioni e dei risultati; bilancio finale con voi</td><td>20–30 minuti a settimana</td></tr>\n</table>\n<p class=\"small\">I tempi di attivazione di WhatsApp dipendono da Meta e dalla verifica dell'account: non sono sotto il nostro controllo. Il collegamento guidato (Embedded Signup) richiede l'approvazione di Meta; se non disponibile si usa il collegamento manuale.</p>\n\n<h2>Investimento (IVA esclusa)</h2>\n<table>\n<tr><th>Voce</th><th>Importo</th><th>Note</th></tr>\n<tr><td>Setup una tantum</td><td>€ 3.500</td><td>50% all'avvio, 50% a messa in uso (settimana 4)</td></tr>\n<tr><td>Canone mensile</td><td>€ 797 / mese</td><td>Dal go-live, fino a 10 utenti; piattaforma, SARA, assistenza diretta, 1 ora/mese di personalizzazioni</td></tr>\n<tr><td>Costi WhatsApp (Meta)</td><td>A consumo</td><td>Secondo il listino Meta, senza ricarico da parte nostra</td></tr>\n</table>\n<div class=\"box\"><b>Uscita senza vincoli lunghi:</b> al termine delle 8 settimane decidiamo insieme se proseguire. Se non proseguite, non sono dovuti altri canoni oltre a quelli maturati e al setup. Dopo il pilota: recesso con 30 giorni di preavviso. Nessun vincolo pluriennale.</div>\n<p class=\"small\">Per riferimento, il listino pubblico self-service è Growth € 97 e Scale € 197 al mese; l'offerta per ImmobilCapital è su misura (configurazione, importazione dati, collegamento WhatsApp, assistenza diretta).</p>\n\n<h2>Dati e privacy</h2>\n<p>Server di produzione in UE (Hetzner, Helsinki), dati separati per cliente. Le conversazioni gestite da SARA vengono elaborate da fornitori di modelli linguistici, anche fuori UE. Prima della firma vi inviamo l'elenco aggiornato dei fornitori e un contratto di trattamento dati (DPA); se per voi serve limitare i fornitori, lo valutiamo insieme.</p>\n\n<h2>Prossimo passo</h2>\n<p>Conferma entro il 31/01/2027 e una call tecnica di 30 minuti con il vostro referente operativo per il formato dei dati. · <b>Alessandro Binda</b> · ale@get-scala.com · get-scala.com</p>\n<p class=\"small\">Questo documento descrive il servizio come funziona al 16/12/2026. S.C.A.L.A. è una ditta individuale (P.IVA 14153960969, Milano). Dati dimostrativi usati nella demo: inventati.</p>\n</main>"
+const BODY_HTML = `
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <div class="mark">S</div>
+      S.C.A.L.A.<span class="nav-logo-sep">/</span><span class="nav-logo-sub">PropertyOS</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#piattaforma">Cosa funziona</a>
+      <a href="#sara">SARA</a>
+      <a href="#piano">Piano</a>
+      <a href="#pricing">Investimento</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#contatti" class="nav-cta">Prossimo passo</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
 
-export default function Page() {
-  return <div style={{ maxWidth: 860, margin: '0 auto', padding: '24px 16px', background: '#fff' }} dangerouslySetInnerHTML={{ __html: html }} />
+<section class="hero" id="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+
+  <div class="hero-eyebrow">Proposta di pilota — preparata per ImmobilCapital</div>
+
+  <h1>Il portfolio luxury<br><em>in un posto solo,</em><br>con un assistente che risponde.</h1>
+
+  <p class="hero-sub">
+    Un pilota di 8 settimane per verificare, sul vostro caso reale, se PropertyOS (immobili, clienti e trattative in più paesi e più valute) e SARA (assistente AI per i contatti) fanno risparmiare tempo e fanno rispondere prima ai compratori internazionali. Vi diciamo subito cosa funziona oggi e cosa no.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#contatti" class="btn-primary">Il prossimo passo →</a>
+    <a href="#pricing" class="btn-secondary">Vedi l'investimento</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hstat">
+      <div class="hstat-val">8</div>
+      <div class="hstat-label">settimane di pilota</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-val">4</div>
+      <div class="hstat-label">valute: EUR USD GBP CHF</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-val">5</div>
+      <div class="hstat-label">lingue dell'interfaccia</div>
+    </div>
+    <div class="hstat hstat-roi">
+      <div class="hstat-val">30 gg</div>
+      <div class="hstat-label">preavviso, nessun vincolo lungo</div>
+    </div>
+  </div>
+</section>
+
+<section id="piattaforma">
+  <div class="wrap">
+    <div class="section-eyebrow">PropertyOS — cosa funziona oggi</div>
+    <h2 class="section-title">Ogni immobile. Ogni cliente.<br>Ogni trattativa. In un posto solo.</h2>
+    <p class="section-desc">Descriviamo solo ciò che è in uso oggi nella piattaforma. Quello che manca lo trovate più sotto, senza giri di parole.</p>
+
+    <div class="module-grid">
+      <div class="module-card">
+        <span class="module-icon">🏛️</span>
+        <h3>Portfolio multi-paese</h3>
+        <p>Immobili con valuta propria (EUR, USD, GBP, CHF), stato, e il flag "riservato / NDA" per quelli da non mostrare a tutti. Importazione dal vostro elenco in formato CSV.</p>
+        <span class="tag">EUR · USD · GBP · CHF</span>
+      </div>
+      <div class="module-card">
+        <span class="module-icon">🎯</span>
+        <h3>Clienti e pipeline</h3>
+        <p>Ogni contatto con note e fasi della trattativa, dalla prima richiesta al compromesso. Importazione da file CSV.</p>
+        <span class="tag">Pipeline a fasi</span>
+      </div>
+      <div class="module-card">
+        <span class="module-icon">🤝</span>
+        <h3>Matching compratore ↔ immobile</h3>
+        <p>Abbinamento con punteggio su budget, zona, tipologia e parole chiave. Non converte le valute: il confronto del budget va letto con la valuta dell'immobile.</p>
+        <span class="tag">Punteggio spiegato</span>
+      </div>
+      <div class="module-card">
+        <span class="module-icon">📅</span>
+        <h3>Visite, valutazioni, commissioni</h3>
+        <p>Agenda delle visite, valutazioni, commissioni e transazioni nello stesso posto, con l'interfaccia in italiano, inglese, tedesco, spagnolo e portoghese.</p>
+        <span class="tag">5 lingue</span>
+      </div>
+      <div class="module-card">
+        <span class="module-icon">📄</span>
+        <h3>Registri NDA, cambi e report</h3>
+        <p>Tre registri per tenere in ordine NDA, tassi di cambio e report. Oggi sono registri aggiornati a mano: niente firma elettronica, niente PDF automatici, niente cambi in tempo reale.</p>
+        <span class="tag">Registri manuali</span>
+      </div>
+      <div class="module-card">
+        <span class="module-icon">🏢</span>
+        <h3>Sedi e utenti</h3>
+        <p>Più sedi e fino a 10 utenti inclusi nel canone, con dati separati per cliente.</p>
+        <span class="tag">Fino a 10 utenti</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sara">
+  <div class="wrap">
+    <div class="section-eyebrow">SARA — assistente AI</div>
+    <h2 class="section-title">Risponde nella lingua del cliente.<br><em>Con i dati che le carichiamo.</em></h2>
+    <p class="section-desc">SARA risponde ai contatti nella loro lingua usando le schede degli immobili, chiede l'NDA per quelli riservati e propone la visita con l'agente. Disponibile in chat e, tramite l'API ufficiale di Meta, su WhatsApp.</p>
+
+    <div class="sara-grid">
+      <div>
+        <div class="sara-tools">
+          <div class="tool-row">
+            <span class="tool-name">Risposta multilingue</span>
+            <span class="tool-desc">Risponde nella lingua del cliente usando le schede caricate</span>
+            <span class="tool-risk risk-low">OGGI</span>
+          </div>
+          <div class="tool-row">
+            <span class="tool-name">Immobili riservati</span>
+            <span class="tool-desc">Chiede l'NDA prima di dare indirizzo e dettagli</span>
+            <span class="tool-risk risk-low">OGGI</span>
+          </div>
+          <div class="tool-row">
+            <span class="tool-name">Proposta di visita</span>
+            <span class="tool-desc">Raccoglie le disponibilità e passa la richiesta all'agente</span>
+            <span class="tool-risk risk-low">OGGI</span>
+          </div>
+          <div class="tool-row">
+            <span class="tool-name">WhatsApp ufficiale</span>
+            <span class="tool-desc">Collegamento Meta Business, tempi legati alla verifica di Meta</span>
+            <span class="tool-risk risk-med">NEL PILOTA</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p style="font-size:15px; color:var(--c-muted); line-height:1.7; margin-bottom:20px;">
+          <strong style="color:var(--c-white);">I limiti, detti chiaramente:</strong>
+        </p>
+        <div class="sara-tools">
+          <div class="tool-row">
+            <span class="tool-name">Può sbagliare</span>
+            <span class="tool-desc">Nel pilota verifichiamo insieme con domande reali e revisione settimanale</span>
+            <span class="tool-risk risk-med">LIMITE</span>
+          </div>
+          <div class="tool-row">
+            <span class="tool-name">Su WhatsApp</span>
+            <span class="tool-desc">Lavora con le schede caricate, non legge il portfolio in tempo reale; risponde senza approvazione preventiva, l'agente può escluderla per un singolo contatto</span>
+            <span class="tool-risk risk-med">LIMITE</span>
+          </div>
+          <div class="tool-row">
+            <span class="tool-name">Pubblicazione portali</span>
+            <span class="tool-desc">Idealista, Immobiliare.it e simili: non ancora</span>
+            <span class="tool-risk risk-med">NON C'È</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="piano">
+  <div class="wrap">
+    <div class="section-eyebrow">Piano di lavoro</div>
+    <h2 class="section-title">Otto settimane,<br>tempi realistici.</h2>
+    <p class="section-desc">Obiettivi e misure del pilota li scriviamo insieme alla partenza.</p>
+    <div class="support-levels">
+      <div class="support-level">
+        <div class="slvl-num">1–2</div>
+        <div>
+          <div class="slvl-title">Avvio e dati</div>
+          <div class="slvl-desc">Utenti e sedi, importazione di portfolio e contatti (CSV), schede immobili per SARA, tono e regole su NDA e riservatezza. Da voi: elenco immobili e contatti in file, un referente operativo, esempi di domande reali.</div>
+        </div>
+      </div>
+      <div class="support-level">
+        <div class="slvl-num">2–4</div>
+        <div>
+          <div class="slvl-title">WhatsApp, prove e formazione</div>
+          <div class="slvl-desc">Collegamento di WhatsApp Business con l'API ufficiale, prove interne, due sessioni di formazione del team. Da voi: account Meta Business, un numero dedicato, gli accessi per il collegamento. I tempi dipendono da Meta e dalla verifica dell'account; il collegamento guidato richiede l'approvazione di Meta, altrimenti si usa quello manuale.</div>
+        </div>
+      </div>
+      <div class="support-level">
+        <div class="slvl-num">4–8</div>
+        <div>
+          <div class="slvl-title">Uso reale e bilancio</div>
+          <div class="slvl-desc">Uso quotidiano con revisione settimanale delle conversazioni e dei risultati, poi bilancio finale insieme. Da voi: 20–30 minuti a settimana.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="section-eyebrow">Investimento · IVA esclusa</div>
+    <h2 class="section-title">Un prezzo semplice,<br>e si può uscire.</h2>
+
+    <div class="pricing-ramp">
+      <div class="ramp-phase">
+        <div class="phase-period">Setup · una tantum</div>
+        <div>
+          <div class="phase-name">Configurazione e messa in uso</div>
+          <div class="phase-desc">Avvio, importazione dati, schede per SARA, collegamento WhatsApp, formazione.
+            <div class="phase-dilazione">
+              <span class="dil-badge">💳 In due tempi</span>
+              <span class="dil-text">50% all'avvio · 50% alla messa in uso (settimana 4)</span>
+            </div>
+          </div>
+        </div>
+        <div class="phase-price dim">€ 3.500</div>
+      </div>
+      <div class="ramp-phase">
+        <div class="phase-period">Dal go-live</div>
+        <div>
+          <div class="phase-name">Canone mensile</div>
+          <div class="phase-desc">Piattaforma, SARA, assistenza diretta, fino a 10 utenti, 1 ora al mese di personalizzazioni.</div>
+        </div>
+        <div>
+          <div class="phase-price" style="color:var(--c-teal);">€ 797<small>/mese</small></div>
+          <div class="phase-price-note">IVA esclusa</div>
+        </div>
+      </div>
+      <div class="ramp-phase">
+        <div class="phase-period">Costi Meta</div>
+        <div>
+          <div class="phase-name">Messaggi WhatsApp</div>
+          <div class="phase-desc">A consumo, secondo il listino Meta, senza ricarico da parte nostra.</div>
+        </div>
+        <div class="phase-price dim">A consumo</div>
+      </div>
+    </div>
+
+    <div class="urgency-box" style="margin-top:28px;">
+      <div class="urgency-icon">🤝</div>
+      <div class="urgency-body">
+        <div class="urgency-title">Uscita senza vincoli lunghi</div>
+        <div class="urgency-list">
+          <div class="urgency-item"><span class="ui-check">✓</span> Al termine delle 8 settimane decidiamo insieme se proseguire.</div>
+          <div class="urgency-item"><span class="ui-check">✓</span> Se non proseguite, non sono dovuti altri canoni oltre a quelli maturati e al setup.</div>
+          <div class="urgency-item"><span class="ui-check">✓</span> Dopo il pilota: recesso con 30 giorni di preavviso. Nessun vincolo pluriennale.</div>
+        </div>
+      </div>
+    </div>
+    <p class="section-desc" style="margin-top:20px;">Per riferimento, il listino pubblico self-service è Growth € 97 e Scale € 197 al mese. L'offerta per ImmobilCapital è su misura: configurazione, importazione dati, collegamento WhatsApp, assistenza diretta.</p>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap">
+    <div class="section-eyebrow">Dati e privacy</div>
+    <h2 class="section-title">Dove stanno i dati,<br>e chi li elabora.</h2>
+    <div class="module-grid">
+      <div class="module-card">
+        <span class="module-icon">🇪🇺</span>
+        <h3>Server in UE</h3>
+        <p>Il server di produzione è in UE (Hetzner, Helsinki), con dati separati per cliente.</p>
+      </div>
+      <div class="module-card">
+        <span class="module-icon">🧠</span>
+        <h3>Fornitori di modelli linguistici</h3>
+        <p>Le conversazioni gestite da SARA sono elaborate da fornitori di modelli linguistici, anche fuori UE. Prima della firma vi inviamo l'elenco aggiornato dei fornitori e un contratto di trattamento dati (DPA); se serve limitare i fornitori, lo valutiamo insieme.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contatti">
+  <div class="wrap">
+    <div class="section-eyebrow">Prossimo passo</div>
+    <h2 class="section-title">Parliamone.</h2>
+    <p class="section-desc">Conferma entro il 31/01/2027 e una call tecnica di 30 minuti con il vostro referente operativo per il formato dei dati.</p>
+
+    <div class="contact-grid">
+      <div class="contact-card contact-card-primary">
+        <h3>✉️ Scrivimi</h3>
+        <p>Alessandro Binda, S.C.A.L.A. — per confermare il pilota o per qualsiasi domanda.</p>
+        <a href="mailto:ale@get-scala.com" class="btn-primary">ale@get-scala.com →</a>
+      </div>
+      <div class="contact-card">
+        <h3>🖥️ Demo guidata</h3>
+        <p>Ve la mostro dal vivo nella nostra call, con dati dimostrativi inventati. Nessun accesso da attivare.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>S.C.A.L.A. AI OS · <a href="mailto:ale@get-scala.com">ale@get-scala.com</a> · <a href="https://get-scala.com">get-scala.com</a></p>
+    <p style="margin-top:6px;">Proposta riservata a ImmobilCapital · dicembre 2026 · valida fino al 31/01/2027 · prezzi IVA esclusa</p>
+    <p style="margin-top:6px;">Descrive il servizio come funziona al 16/12/2026. S.C.A.L.A. è una ditta individuale (P.IVA 14153960969, Milano). Dati dimostrativi usati nella demo: inventati.</p>
+  </div>
+</footer>
+`
+
+export default function ImmobilCapitalPage() {
+  useEffect(() => {
+    const nav = document.getElementById('nav')
+    const onScroll = () => nav?.classList.toggle('scrolled', window.scrollY > 40)
+    window.addEventListener('scroll', onScroll, { passive: true })
+
+    const toggle = document.getElementById('navToggle')
+    const links = document.getElementById('navLinks')
+    const onToggle = () => {
+      const open = links?.classList.toggle('open')
+      toggle?.setAttribute('aria-expanded', String(open))
+    }
+    toggle?.addEventListener('click', onToggle)
+    links?.querySelectorAll('a').forEach(a =>
+      a.addEventListener('click', () => { links.classList.remove('open'); toggle?.setAttribute('aria-expanded', 'false') })
+    )
+
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      toggle?.removeEventListener('click', onToggle)
+    }
+  }, [])
+
+  return <div dangerouslySetInnerHTML={{ __html: BODY_HTML }} />
 }
