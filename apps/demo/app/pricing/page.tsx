@@ -17,16 +17,16 @@ interface Plan {
   id: 'free' | 'sara' | 'growth' | 'scale' | 'ent'
   features: number
   href: string
-  cta?: 'plan.free.cta' | 'plan.ent.cta' | 'plan.more'
+  cta?: 'plan.free.cta' | 'plan.ent.cta' | 'plan.sara.cta' | 'plan.growth.cta' | 'plan.scale.cta'
   accent?: boolean
 }
 
 const PLANS: Plan[] = [
   { id: 'free', features: 3, href: GITHUB, cta: 'plan.free.cta' },
-  { id: 'sara', features: 3, href: PLATFORM, cta: 'plan.more' },
-  { id: 'growth', features: 2, href: PLATFORM, cta: 'plan.more' },
-  { id: 'scale', features: 2, href: PLATFORM, cta: 'plan.more' },
-  { id: 'ent', features: 3, href: CONTACT, cta: 'plan.ent.cta', accent: true },
+  { id: 'sara', features: 3, href: 'https://oktavus.app', cta: 'plan.sara.cta' },
+  { id: 'growth', features: 2, href: PLATFORM, cta: 'plan.growth.cta', accent: true },
+  { id: 'scale', features: 2, href: PLATFORM, cta: 'plan.scale.cta' },
+  { id: 'ent', features: 3, href: CONTACT, cta: 'plan.ent.cta' },
 ]
 
 export default function PricingPage() {
@@ -68,6 +68,7 @@ export default function PricingPage() {
             <div key={pl.id} className="rounded-2xl p-6 flex flex-col"
               style={pl.accent ? { ...card, border: '1px solid rgba(212,175,55,0.5)', background: 'linear-gradient(160deg,#0B1120,#0B1120)' } : card}>
               <h2 className="text-sm font-semibold uppercase tracking-wide mb-4" style={{ color: '#F3DE8A' }}>{p(`plan.${pl.id}.name`)}</h2>
+              {pl.accent && <span className="self-start -mt-2 mb-3 rounded-full px-3 py-1 text-xs font-bold" style={{ ...gradient, color: '#0B1120' }}>{p('plan.recommended')}</span>}
               <div className="text-3xl font-extrabold">{p(`plan.${pl.id}.price`)}</div>
               {pl.id !== 'free' && <div className="text-xs mt-1 mb-5" style={muted}>{p(`plan.${pl.id}.note`)}</div>}
               {pl.id === 'free' && <div className="text-xs mt-1 mb-5" style={muted}>{p('plan.free.note')}</div>}

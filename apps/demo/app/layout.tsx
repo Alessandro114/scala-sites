@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { LangProvider } from './components/lang-provider'
 import { SiteChrome } from './components/site-chrome'
+import { ContrastFix } from './components/contrast-fix'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body className="antialiased">
         <LangProvider>{children}</LangProvider>
+        <ContrastFix />
         <SiteChrome />
       </body>
     </html>

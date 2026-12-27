@@ -1,0 +1,10 @@
+html body div[data-sc-links=""] > a[href$="#quote"]{color:#383838!important;-webkit-text-fill-color:#383838!important;opacity:1!important}
+html body .su-a4 > a[href$="#quote"]{color:#383838!important;-webkit-text-fill-color:#383838!important;opacity:1!important}
+html body .su-a5 > a[href$="#quote"]{color:#383838!important;-webkit-text-fill-color:#383838!important;opacity:1!important}
+html body #how-it-works > div > div > div:nth-child(1) > div{color:#007891!important;-webkit-text-fill-color:#007891!important;opacity:1!important}
+html body #how-it-works > div > div > div:nth-child(2) > div{color:#007891!important;-webkit-text-fill-color:#007891!important;opacity:1!important}
+html body #how-it-works > div > div > div:nth-child(3) > div{color:#007891!important;-webkit-text-fill-color:#007891!important;opacity:1!important}
+html body #pricing > div > div > div:nth-child(2) > div:nth-child(1){color:#383838!important;-webkit-text-fill-color:#383838!important;opacity:1!important}
+html body div > div > div:nth-child(2) > a[href$="#quote"]{color:#383838!important;-webkit-text-fill-color:#383838!important;opacity:1!important}
+html body button[type="submit"]{color:#383838!important;-webkit-text-fill-color:#383838!important;opacity:1!important}
+html body form > p{color:#747474!important;-webkit-text-fill-color:#747474!important;opacity:1!important}
