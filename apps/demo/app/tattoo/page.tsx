@@ -65,7 +65,7 @@ const artists = [
     name: 'Yuki Nakashima',
     style: 'Japanese Irezumi',
     bio: 'Studied under masters in Osaka. Koi, dragons, sakura — executed with reverence for the centuries-old tradition.',
-    img: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=500&h=600&fit=crop&facepad=2',
+    img: 'https://images.unsplash.com/photo-1531891437562-4301cf35b7e4?w=500&h=600&fit=crop&facepad=2',
     gallery: [
       'https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=300&h=300&fit=crop',
       'https://images.unsplash.com/photo-1570872626485-d8ffea69f463?w=300&h=300&fit=crop',
@@ -87,7 +87,7 @@ const artists = [
     bio: 'Hyper-realistic portraits and nature scenes that fool the eye. Viktor\'s shading technique is unparalleled.',
     img: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=500&h=600&fit=crop&facepad=2',
     gallery: [
-      'https://images.unsplash.com/photo-1617727553252-65863c156eb1?w=300&h=300&fit=crop',
+      'https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=300&h=300&fit=crop',
       'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=300&h=300&fit=crop',
     ],
   },
@@ -321,7 +321,7 @@ export default function TattooOSDemoPage() {
             'https://images.unsplash.com/photo-1542396601-dca920ea2807?w=300&h=120&fit=crop',
             'https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=300&h=120&fit=crop',
             'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=300&h=120&fit=crop',
-            'https://images.unsplash.com/photo-1617727553252-65863c156eb1?w=300&h=120&fit=crop',
+            'https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=300&h=120&fit=crop',
             'https://images.unsplash.com/photo-1570872626485-d8ffea69f463?w=300&h=120&fit=crop',
             'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=300&h=120&fit=crop',
           ].map((src, i) => (

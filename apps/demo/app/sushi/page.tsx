@@ -124,7 +124,7 @@ const sakeList = [
 ]
 
 const galleryImages = [
-  { src: 'https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=800&h=600&fit=crop', wide: true, label: 'Omakase Course' },
+  { src: 'https://images.unsplash.com/photo-1534482421-64566f976cfa?w=800&h=600&fit=crop', wide: true, label: 'Omakase Course' },
   { src: 'https://images.unsplash.com/photo-1593001872095-7d5b3868fb1d?w=500&h=500&fit=crop', label: 'Nigiri Prep' },
   { src: 'https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=500&h=500&fit=crop', label: 'Chef Kenji' },
   { src: 'https://images.unsplash.com/photo-1559410545-0bdcd187e0a6?w=500&h=500&fit=crop', label: 'The Counter' },

@@ -43,8 +43,8 @@ export function FAQAccordion({
 
   const title = heading ?? t('faq.title', locale)
 
-  // Resolve display name for AEO sections — falls back to "AI OS" if not provided
-  const displayName = verticalName ?? 'AI OS'
+  // Resolve display name for AEO sections — falls back to "S.C.A.L.A." if not provided
+  const displayName = verticalName ?? 'S.C.A.L.A.'
 
   return (
     <>

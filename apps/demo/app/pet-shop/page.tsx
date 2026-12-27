@@ -446,7 +446,7 @@ export default function PetShopOSDemoPage() {
               { name: 'Aqua One Fish Tank 64L', weight: 'Complete Kit', price: '£89.99', img: 'https://images.unsplash.com/photo-1535591273668-578e31182c4f?w=400&h=400&fit=crop', badge: 'Sale', emoji: '🐠' },
               { name: 'Burgess Excel Rabbit Food', weight: '1.5kg', price: '£8.99', img: 'https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=400&h=400&fit=crop', badge: null, emoji: '🐹' },
               { name: 'Kaytee Bird Seed Mix', weight: '1kg', price: '£6.99', img: 'https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=400&h=400&fit=crop', badge: null, emoji: '🦜' },
-              { name: 'Reptile UV-B Bulb 100W', weight: 'T8 Tube', price: '£19.99', img: 'https://images.unsplash.com/photo-1591840476730-8a54ba43f5cf?w=400&h=400&fit=crop', badge: null, emoji: '🦎' },
+              { name: 'Reptile UV-B Bulb 100W', weight: 'T8 Tube', price: '£19.99', img: 'https://images.unsplash.com/photo-1535591273668-578e31182c4f?w=400&h=400&fit=crop', badge: null, emoji: '🦎' },
               { name: 'Wainwright\'s Grain-Free', weight: '400g', price: '£3.49', img: 'https://images.unsplash.com/photo-1453227588063-bb302b62f50b?w=400&h=400&fit=crop', badge: 'Staff Pick', emoji: '🐶' },
             ].map((product, i) => (
               <div

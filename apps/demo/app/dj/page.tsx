@@ -93,7 +93,7 @@ const gearItems = [
   { name: 'Pioneer CDJ-3000s', desc: 'Industry-standard club decks. Used at every major club worldwide.', image: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=400&fit=crop' },
   { name: 'Allen & Heath Xone:96', desc: 'Analogue 4-channel club mixer with legendary sound quality.', image: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&h=400&fit=crop' },
   { name: 'L-Acoustics KARA II', desc: 'Professional line-array PA system for 50–1,000 person venues.', image: 'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=600&h=400&fit=crop' },
-  { name: 'Pioneer RMX-1000', desc: 'Performance FX unit for live remix sessions and dynamic sets.', image: 'https://images.unsplash.com/photo-1571327073757-71d13c7ca935?w=600&h=400&fit=crop' },
+  { name: 'Pioneer RMX-1000', desc: 'Performance FX unit for live remix sessions and dynamic sets.', image: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=600&h=400&fit=crop' },
 ]
 
 const upcomingGigs = [

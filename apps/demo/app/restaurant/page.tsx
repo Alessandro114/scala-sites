@@ -115,7 +115,7 @@ const menuItems: BentoMenuItem[] = [
     desc: 'Oven-roasted sea bass, cherry tomatoes, olives',
     price: 24,
     tags: ['gluten-free'],
-    image: 'https://images.unsplash.com/photo-1534766555764-ce878a4e03f7?w=400&h=400&fit=crop',
+    image: 'https://images.unsplash.com/photo-1544148103-0773bf10d330?w=400&h=400&fit=crop',
   },
   {
     name: 'Tiramisu della Casa',
@@ -755,11 +755,11 @@ export default function DineOSDemoPage() {
                     </span>
                   </div>
                   {/* We use a CSS-only approach for the clip-path hover */}
-                  <style>{`
+                  <style dangerouslySetInnerHTML={{ __html: `
                     .image-reveal:hover > div[style*="clip-path"] {
                       clip-path: inset(0 0 0 0) !important;
                     }
-                  `}</style>
+                  ` }} />
                 </div>
               )
             })}
@@ -898,12 +898,12 @@ export default function DineOSDemoPage() {
       />
 
       {/* ─── Global inline style for gallery hover ─── */}
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .image-reveal:hover > div[style*="clip-path"] {
           clip-path: inset(0 0 0 0) !important;
           transition: clip-path 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
-      `}</style>
+      ` }} />
     </div>
   )
 }

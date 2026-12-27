@@ -321,3 +321,9 @@ body {
   clip-path: polygon(0 12%, 25% 4%, 50% 10%, 75% 2%, 100% 8%, 100% 100%, 0 100%);
   margin-top: -6%;
 }
+
+/* Le animazioni d'ingresso laterali partono fuori schermo: senza taglio il telefono allarga la pagina. */
+section { overflow-x: clip; }
+
+/* I cerchi sfocati decorativi vanno ancorati (e tagliati) dentro la loro sezione. */
+section.overflow-hidden, section.grain { position: relative; }

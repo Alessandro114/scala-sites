@@ -329,9 +329,9 @@ function Navbar() {
 function Hero() {
   return (
     <section className="relative min-h-screen flex flex-col overflow-hidden" style={S.heroBg}>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap');
-      `}</style>
+      ` }} />
 
       {/* Grid pattern — no external images, pure CSS */}
       <div

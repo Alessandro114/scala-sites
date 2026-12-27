@@ -437,7 +437,7 @@ export default function PrintOSDemoPage() {
                 name: 'Brochures',
                 from: '£75',
                 desc: 'Saddle-stitched or perfect-bound. Up to 64 pages. FSC-certified stock available.',
-                img: 'https://images.unsplash.com/photo-1531525727893-e0fd38cdde44?w=600&h=400&fit=crop',
+                img: 'https://images.unsplash.com/photo-1625961332771-3f40b0e2bdcf?w=600&h=400&fit=crop',
                 accent: C.yellow,
               },
               {

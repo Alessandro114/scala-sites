@@ -9,10 +9,10 @@ import './rse-tenderos.css'
 const organizationJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'S.C.A.L.A. AI OS',
+  name: 'S.C.A.L.A. Sistema Operativo AI',
   alternateName: 'TenderOS',
   description:
-    'TenderOS è il modulo verticale di S.C.A.L.A. AI OS per la gestione AI-powered di gare e bandi europei e italiani: radar su 16+ fonti, parsing automatico dei disciplinari, gap analysis, agente autonomo e assistente SARA su WhatsApp.',
+    'TenderOS è il modulo verticale di S.C.A.L.A. Sistema Operativo AI per la gestione AI-powered di gare e bandi europei e italiani: radar su 16+ fonti, parsing automatico dei disciplinari, gap analysis, agente autonomo e assistente SARA su WhatsApp.',
   url: 'https://get-scala.com',
   email: 'ale@get-scala.com',
   sameAs: ['https://get-scala.com'],
@@ -610,8 +610,8 @@ const BODY_HTML = `
           <div>Rispondiamo entro <span style="color: var(--gold);">24 ore lavorative</span></div>
         </div>
         <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.08);">
-          <div style="font-size: .72rem; letter-spacing: .15em; text-transform: uppercase; color: var(--hero-muted); margin-bottom: 12px;">S.C.A.L.A. AI OS · Enterprise</div>
-          <div style="font-size: .85rem; color: var(--hero-muted); line-height: 1.6;">TenderOS è un modulo verticale della piattaforma S.C.A.L.A. AI OS — l'AI Operating System enterprise per la gestione di processi complessi.</div>
+          <div style="font-size: .72rem; letter-spacing: .15em; text-transform: uppercase; color: var(--hero-muted); margin-bottom: 12px;">S.C.A.L.A. Sistema Operativo AI · Enterprise</div>
+          <div style="font-size: .85rem; color: var(--hero-muted); line-height: 1.6;">TenderOS è un modulo verticale della piattaforma S.C.A.L.A. Sistema Operativo AI — l'AI Operating System enterprise per la gestione di processi complessi.</div>
         </div>
       </div>
     </div>
@@ -622,7 +622,7 @@ const BODY_HTML = `
 <footer class="footer">
   <div class="container">
     <div class="footer-inner">
-      <div class="footer-copy">© 2026 S.C.A.L.A. AI OS · get-scala.com</div>
+      <div class="footer-copy">© 2026 S.C.A.L.A. Sistema Operativo AI · get-scala.com</div>
       <div class="footer-links">
         <a href="#">Privacy</a>
         <a href="#">Cookie</a>

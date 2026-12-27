@@ -96,7 +96,7 @@ const services = [
     name: 'Decorative Finishes',
     desc: 'Limewash, venetian plaster, colour washing, and rag rolling. Finishes that make rooms unique.',
     price: 'Quote on visit',
-    image: 'https://images.unsplash.com/photo-1614438270398-4d2e8d4ca6de?w=600&h=400&fit=crop',
+    image: 'https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=600&h=400&fit=crop',
   },
   {
     name: 'Colour Consultation',
@@ -113,8 +113,8 @@ const portfolio = [
   { src: 'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&h=800&fit=crop', label: 'Kitchen Transform', large: true },
   { src: 'https://images.unsplash.com/photo-1505691723518-36a5ac3be353?w=600&h=400&fit=crop', label: 'Bedroom Scheme' },
   { src: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&h=400&fit=crop', label: 'Bathroom Tiles' },
-  { src: 'https://images.unsplash.com/photo-1567016507263-1d45afba0f5e?w=600&h=400&fit=crop', label: 'Venetian Plaster' },
-  { src: 'https://images.unsplash.com/photo-1611021061285-c4c09a217b42?w=600&h=400&fit=crop', label: 'Garden Room' },
+  { src: 'https://images.unsplash.com/photo-1523413363574-c30aa1c2a516?w=600&h=400&fit=crop', label: 'Venetian Plaster' },
+  { src: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&h=400&fit=crop', label: 'Garden Room' },
 ]
 
 const colorTrends = [

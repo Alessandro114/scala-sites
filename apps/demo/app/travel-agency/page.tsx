@@ -228,7 +228,7 @@ function Hero() {
       style={{ backgroundColor: C.navyDark }}
     >
       {/* World map dots pattern — CSS */}
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @keyframes planePath {
           0% { transform: translateX(-60px) translateY(0) rotate(15deg); opacity: 0; }
           10% { opacity: 1; }
@@ -258,7 +258,7 @@ function Hero() {
         .passport-stamp { animation: stampAppear 1.5s ease-out forwards; }
         .float-card { animation: floatUp 4s ease-in-out infinite; }
         .float-card-2 { animation: floatUp 4s ease-in-out infinite; animation-delay: 1.5s; }
-      `}</style>
+      ` }} />
 
       {/* World-map dot field (scattered circles representing cities) */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">

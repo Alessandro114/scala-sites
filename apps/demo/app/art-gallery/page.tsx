@@ -79,7 +79,7 @@ const upcomingExhibitions = [
     artist: 'Elspeth Cairns',
     opens: 'Opens 4 November 2026',
     type: 'Solo Exhibition',
-    image: 'https://images.unsplash.com/photo-1561839561-b13bcfe95249?w=400&h=300&fit=crop',
+    image: 'https://images.unsplash.com/photo-1541367777708-7905fe3296c0?w=400&h=300&fit=crop',
   },
   {
     title: 'Winter Collection',
@@ -126,7 +126,7 @@ const permanentCollection = [
     artist: 'Tom Reardon',
     year: '2018',
     medium: 'Oil on board',
-    image: 'https://images.unsplash.com/photo-1566041510394-cf7c1b1edc43?w=400&h=300&fit=crop',
+    image: 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=400&h=300&fit=crop',
   },
   {
     title: 'Mapping Home',
@@ -147,7 +147,7 @@ const artists = [
   {
     name: 'Helena Marks',
     bio: 'Graduate of the Slade School of Fine Art. Her work explores domestic space and hidden emotional architectures.',
-    image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=200&h=200&fit=crop',
+    image: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=200&h=200&fit=crop',
   },
   {
     name: 'Marcus Osei',

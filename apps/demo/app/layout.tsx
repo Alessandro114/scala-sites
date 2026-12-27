@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     'restaurant website',
     'hotel website',
     'open source',
-    'SCALA AI OS',
+    'S.C.A.L.A.',
     'vertical SaaS',
     'business website',
     '99 templates',
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     'church website',
     'nonprofit website',
   ],
-  authors: [{ name: 'SCALA AI OS', url: 'https://get-scala.com' }],
+  authors: [{ name: 'S.C.A.L.A.', url: 'https://get-scala.com' }],
   openGraph: {
     title: 'SCALA Sites — 99 Industry Website Templates',
     description:

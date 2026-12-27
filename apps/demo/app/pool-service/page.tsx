@@ -809,12 +809,12 @@ export default function PoolServicePage() {
       <Footer config={siteConfig} locale="en" />
       <WhatsAppCTA phoneNumber="+442079460112" message="Hi! I'd like a quote for pool service" vertical="poolos" />
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .image-reveal:hover > div[style*="clip-path"] {
           clip-path: inset(0 0 0 0) !important;
           transition: clip-path 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
-      `}</style>
+      ` }} />
     </div>
   )
 }

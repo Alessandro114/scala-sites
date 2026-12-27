@@ -74,7 +74,7 @@ const categories = [
   { name: 'Dairy', icon: '🧀', count: 12, image: 'https://images.unsplash.com/photo-1559561853-08451507cbe7?w=400&h=300&fit=crop' },
   { name: 'Meat', icon: '🥩', count: 9, image: 'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=400&h=300&fit=crop' },
   { name: 'Bakery', icon: '🍞', count: 15, image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&h=300&fit=crop' },
-  { name: 'Preserves', icon: '🫙', count: 22, image: 'https://images.unsplash.com/photo-1597528380450-3cf3e4a83e6a?w=400&h=300&fit=crop' },
+  { name: 'Preserves', icon: '🫙', count: 22, image: 'https://images.unsplash.com/photo-1587049352851-8d4e89133924?w=400&h=300&fit=crop' },
 ]
 
 const subscriptions = [

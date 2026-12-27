@@ -74,7 +74,7 @@ const collections = [
     name: 'Earrings',
     range: 'From £350',
     desc: 'Studs, drops and hoops. Everyday diamonds to occasion-wear statement pieces.',
-    img: 'https://images.unsplash.com/photo-1635767798638-3665a0a107fc?w=600&h=400&fit=crop',
+    img: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&h=400&fit=crop',
   },
   {
     name: 'Timepieces',
@@ -108,7 +108,7 @@ const galleryPieces = [
   { src: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&h=600&fit=crop', label: 'Solitaire Oval Cut' },
   { src: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&h=600&fit=crop', label: 'Pavé Wedding Band' },
   { src: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&h=800&fit=crop', label: 'Sapphire Pendant', tall: true },
-  { src: 'https://images.unsplash.com/photo-1635767798638-3665a0a107fc?w=600&h=600&fit=crop', label: 'Diamond Drops' },
+  { src: 'https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=600&h=600&fit=crop', label: 'Diamond Drops' },
   { src: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&h=600&fit=crop', label: 'Rose Gold Bangle' },
   { src: 'https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=600&h=800&fit=crop', label: 'Bespoke Ring', tall: true },
 ]

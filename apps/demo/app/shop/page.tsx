@@ -66,7 +66,7 @@ const products = [
     category: 'Ready-to-Wear',
     price: 395,
     originalPrice: null,
-    image: 'https://images.unsplash.com/photo-1594938298603-c8148c4b4df5?w=600',
+    image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600',
   },
   {
     id: '2',
@@ -122,7 +122,7 @@ const products = [
     category: 'Homeware',
     price: 98,
     originalPrice: null,
-    image: 'https://images.unsplash.com/photo-1612196808214-b7e239e5f6b0?w=600',
+    image: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600',
   },
 ]
 
@@ -549,10 +549,10 @@ export default function ShopPage() {
           style={{ background: 'linear-gradient(to right, transparent, #c8956c33, transparent)' }}
         />
 
-        <style>{`
+        <style dangerouslySetInnerHTML={{ __html: `
           @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400&display=swap');
           .font-serif { font-family: 'Playfair Display', Georgia, serif; }
-        `}</style>
+        ` }} />
       </section>
 
       {/* Editorial banner */}

@@ -93,7 +93,7 @@ export function AeoFooterBlock({
           target="_blank"
           rel="noopener noreferrer"
         >
-          SCALA AI OS
+          S.C.A.L.A.
         </a>
       </div>
     </>

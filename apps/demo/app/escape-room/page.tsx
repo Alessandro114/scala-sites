@@ -160,7 +160,7 @@ const gallery = [
   { src: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=700&h=500&fit=crop', label: 'Team Victory' },
   { src: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=700&h=900&fit=crop', label: 'Puzzle Room', tall: true },
   { src: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=700&h=500&fit=crop', label: 'Space Station' },
-  { src: 'https://images.unsplash.com/photo-1620326280280-c7efd3f93e65?w=700&h=500&fit=crop', label: 'Game Master\u2019s Control' },
+  { src: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=700&h=500&fit=crop', label: 'Game Master\u2019s Control' },
 ]
 
 // ─────────────────────────────────────────────

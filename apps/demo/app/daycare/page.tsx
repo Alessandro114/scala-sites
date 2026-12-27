@@ -283,7 +283,7 @@ export default function DaycarePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       {/* Global keyframes */}
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @keyframes float-shape {
           0%   { transform: translateY(0px) rotate(0deg); }
           100% { transform: translateY(-18px) rotate(8deg); }
@@ -305,7 +305,7 @@ export default function DaycarePage() {
           width: 2px;
           background: linear-gradient(to bottom, ${C.lavMid}, ${C.mintMid});
         }
-      `}</style>
+      ` }} />
 
       <Navbar />
 

@@ -62,13 +62,13 @@ const occasions = [
 ]
 
 const bouquets = [
-  { name: 'Garden Party', desc: 'English roses, sweet peas, snapdragons', price: '£35', img: 'https://images.unsplash.com/photo-1490750967868-88df5691cc13?w=400&h=500&fit=crop' },
-  { name: 'Blush Romance', desc: 'Peonies, garden roses, ranunculus', price: '£55', img: 'https://images.unsplash.com/photo-1487530811015-780c53a9f71b?w=400&h=500&fit=crop' },
+  { name: 'Garden Party', desc: 'English roses, sweet peas, snapdragons', price: '£35', img: 'https://images.unsplash.com/photo-1567696153798-9111f9cd3d0d?w=400&h=500&fit=crop' },
+  { name: 'Blush Romance', desc: 'Peonies, garden roses, ranunculus', price: '£55', img: 'https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?w=400&h=500&fit=crop' },
   { name: 'Wildflower Meadow', desc: 'Cornflowers, cosmos, grasses', price: '£40', img: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400&h=500&fit=crop' },
   { name: 'Classic White', desc: 'Lilies, freesia, white roses', price: '£45', img: 'https://images.unsplash.com/photo-1486551937199-baf066858de7?w=400&h=500&fit=crop' },
   { name: 'Autumn Harvest', desc: 'Dahlias, chrysanthemums, berries', price: '£50', img: 'https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?w=400&h=500&fit=crop' },
   { name: 'Tropical Dream', desc: 'Birds of paradise, heliconias, anthuriums', price: '£65', img: 'https://images.unsplash.com/photo-1495360010541-f48722b34f7d?w=400&h=500&fit=crop' },
-  { name: 'Spring Morning', desc: 'Tulips, hyacinths, daffodils', price: '£38', img: 'https://images.unsplash.com/photo-1589194853617-f5bc58f7f7c6?w=400&h=500&fit=crop' },
+  { name: 'Spring Morning', desc: 'Tulips, hyacinths, daffodils', price: '£38', img: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=400&h=500&fit=crop' },
   { name: 'Bespoke Creation', desc: 'Designed around your brief', price: 'From £60', img: 'https://images.unsplash.com/photo-1548142813-c348350df52b?w=400&h=500&fit=crop' },
 ]
 
@@ -291,8 +291,8 @@ export default function FloristOSDemoPage() {
               {/* 4 seasonal showcase images */}
               <div className="reveal-up grid grid-cols-4 gap-3 mb-10" style={{ animationDelay: '0.5s' }}>
                 {[
-                  'https://images.unsplash.com/photo-1490750967868-88df5691cc13?w=200&h=200&fit=crop',
-                  'https://images.unsplash.com/photo-1487530811015-780c53a9f71b?w=200&h=200&fit=crop',
+                  'https://images.unsplash.com/photo-1567696153798-9111f9cd3d0d?w=200&h=200&fit=crop',
+                  'https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?w=200&h=200&fit=crop',
                   'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=200&h=200&fit=crop',
                   'https://images.unsplash.com/photo-1548142813-c348350df52b?w=200&h=200&fit=crop',
                 ].map((src, i) => (
@@ -325,7 +325,7 @@ export default function FloristOSDemoPage() {
 
             {/* Hero image */}
             <div className="reveal-right image-reveal rounded-2xl overflow-hidden hidden md:block" style={{ animationDelay: '0.2s' }}>
-              <Image src="https://images.unsplash.com/photo-1487530811015-780c53a9f71b?w=900&h=1100&fit=crop"
+              <Image src="https://images.unsplash.com/photo-1462275646964-a0e3386b89fa?w=900&h=1100&fit=crop"
                 alt="Fresh seasonal bouquet from Petal & Stem"
                 className="w-full h-[680px] object-cover" width={1200} height={800} />
             </div>

@@ -74,7 +74,7 @@ const rooms = [
     currency: 'GBP',
     maxGuests: 2,
     amenities: ['WiFi', 'Minibar', 'Safe', 'Bathtub', 'Terrace', 'Fireplace', 'Butler', 'Concierge', 'View'],
-    image: 'https://images.unsplash.com/photo-1551882547-ff40c4a49f52?w=900',
+    image: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=900',
     available: false,
   },
 ]

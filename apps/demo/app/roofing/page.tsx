@@ -95,7 +95,7 @@ const services = [
     desc: 'Same-day emergency call-outs for storm damage, leaks and urgent structural issues.',
     price: 'From £200',
     icon: '⚡',
-    image: 'https://images.unsplash.com/photo-1533779183510-8f55a55f3a6d?w=600&h=400&fit=crop',
+    image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&h=400&fit=crop',
   },
 ]
 
@@ -136,7 +136,7 @@ const portfolio = [
   { src: 'https://images.unsplash.com/photo-1513584684374-8bab748fbf90?w=800&h=600&fit=crop', label: 'Chimney Restoration' },
   { src: 'https://images.unsplash.com/photo-1604014237800-1c9102c219da?w=800&h=600&fit=crop', label: 'Velux Installation' },
   { src: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=600&fit=crop', label: 'Detached House Re-Tiling' },
-  { src: 'https://images.unsplash.com/photo-1533779183510-8f55a55f3a6d?w=800&h=600&fit=crop', label: 'Storm Damage Repair' },
+  { src: 'https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=800&h=600&fit=crop', label: 'Storm Damage Repair' },
 ]
 
 const reviews: Review[] = [
@@ -434,7 +434,7 @@ function Hero() {
             style={{ animationDelay: '0.5s' }}
           >
             {[
-              { label: 'Before', src: 'https://images.unsplash.com/photo-1533779183510-8f55a55f3a6d?w=300&h=200&fit=crop' },
+              { label: 'Before', src: 'https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?w=300&h=200&fit=crop' },
               { label: 'After', src: 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=300&h=200&fit=crop' },
               { label: 'After', src: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&h=200&fit=crop' },
             ].map((img, i) => (

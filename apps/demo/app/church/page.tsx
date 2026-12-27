@@ -124,7 +124,7 @@ const teamMembers = [
   { name: 'Rev. Daniel Wright', role: 'Senior Pastor', image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&h=200&fit=crop&facepad=3' },
   { name: 'Rachel Scott', role: 'Associate Pastor', image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop&facepad=3' },
   { name: 'Tom Ashby', role: 'Youth & Families', image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop&facepad=3' },
-  { name: 'Grace Okonkwo', role: 'Community Outreach', image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=200&h=200&fit=crop&facepad=3' },
+  { name: 'Grace Okonkwo', role: 'Community Outreach', image: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=200&h=200&fit=crop&facepad=3' },
 ]
 
 const reviews: Review[] = [

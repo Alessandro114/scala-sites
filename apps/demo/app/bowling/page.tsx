@@ -142,7 +142,7 @@ const parties = [
 // ─────────────────────────────────────────────
 const gallery = [
   { src: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=700&h=500&fit=crop', label: 'The Lanes' },
-  { src: 'https://images.unsplash.com/photo-1484519716377-82e40cc0c636?w=700&h=900&fit=crop', label: 'Neon Night', tall: true },
+  { src: 'https://images.unsplash.com/photo-1570872626485-d8ffea69f463?w=700&h=900&fit=crop', label: 'Neon Night', tall: true },
   { src: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=700&h=500&fit=crop', label: 'Arcade Zone' },
   { src: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=700&h=500&fit=crop', label: 'Party Time' },
   { src: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=700&h=900&fit=crop', label: 'Laser Tag', tall: true },

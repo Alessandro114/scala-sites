@@ -301,7 +301,7 @@ const BODY_HTML = `
 
 <footer class="site-footer">
   <div class="wrap">
-    <p>S.C.A.L.A. AI OS · <a href="mailto:ale@get-scala.com">ale@get-scala.com</a> · <a href="https://get-scala.com">get-scala.com</a></p>
+    <p>S.C.A.L.A. Sistema Operativo AI · <a href="mailto:ale@get-scala.com">ale@get-scala.com</a> · <a href="https://get-scala.com">get-scala.com</a></p>
     <p style="margin-top:6px;">Proposta riservata a ImmobilCapital · dicembre 2026 · valida fino al 31/01/2027 · prezzi IVA esclusa</p>
     <p style="margin-top:6px;">Descrive il servizio come funziona al 16/12/2026. S.C.A.L.A. è una ditta individuale (P.IVA 14153960969, Milano). Dati dimostrativi usati nella demo: inventati.</p>
   </div>
