@@ -86,7 +86,7 @@ const barbers = [
 const gallery = [
   { src: 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&h=700&fit=crop', label: 'Classic Cut' },
   { src: 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&h=400&fit=crop', label: 'The Shop' },
-  { src: 'https://images.unsplash.com/photo-1517832606299-7ae9b720a9b4?w=600&h=400&fit=crop', label: 'Precision Fade' },
+  { src: 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&h=400&fit=crop', label: 'Precision Fade' },
   { src: 'https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&h=700&fit=crop', label: 'Beard Craft' },
   { src: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&h=400&fit=crop', label: 'Hot Towel' },
   { src: 'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=600&h=400&fit=crop', label: 'Tools of the Trade' },

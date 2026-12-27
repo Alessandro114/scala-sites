@@ -9,7 +9,7 @@ import './labrace.css'
 const orgJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'S.C.A.L.A. AI OS',
+  name: 'S.C.A.L.A. Sistema Operativo AI',
   alternateName: 'DineOS',
   description:
     'DineOS è il verticale AI di S.C.A.L.A. per ristoranti e hospitality: prenotazioni H24, no-show management, yield management camere, pipeline eventi, food cost, SARA WhatsApp.',
@@ -524,7 +524,7 @@ const BODY_HTML = `
 <!-- ═══════ FOOTER ═══════ -->
 <footer class="site-footer">
   <div class="wrap">
-    <p>S.C.A.L.A. AI OS · <a href="mailto:ale@get-scala.com">ale@get-scala.com</a> · <a href="https://get-scala.com">get-scala.com</a></p>
+    <p>S.C.A.L.A. Sistema Operativo AI · <a href="mailto:ale@get-scala.com">ale@get-scala.com</a> · <a href="https://get-scala.com">get-scala.com</a></p>
     <p style="margin-top:6px;">Proposta riservata a La Brace · settembre 2026 · prezzi IVA esclusa</p>
   </div>
 </footer>

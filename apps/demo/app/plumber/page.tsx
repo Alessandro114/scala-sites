@@ -104,7 +104,7 @@ const projects = [
     location: 'Clapham, SW4',
     desc: 'Full gut and refurbishment of a period bathroom — new suite, tiling, heated towel rail.',
     before: 'https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=600&h=400&fit=crop',
-    after: 'https://images.unsplash.com/photo-1552566628-f0a4c69a02ca?w=600&h=400&fit=crop',
+    after: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&h=400&fit=crop',
     duration: '5 days',
   },
   {

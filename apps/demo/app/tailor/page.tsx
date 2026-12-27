@@ -96,8 +96,8 @@ const processSteps = [
 const gallery = [
   { src: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=600&h=800&fit=crop', label: 'Grey Chalk Stripe', large: true },
   { src: 'https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600&h=400&fit=crop', label: 'Navy Herringbone' },
-  { src: 'https://images.unsplash.com/photo-1594938298603-c8148c4b4357?w=600&h=400&fit=crop', label: 'Ivory Wedding' },
-  { src: 'https://images.unsplash.com/photo-1598808503746-f34cfb96fef9?w=600&h=800&fit=crop', label: 'Black Tie', large: true },
+  { src: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=600&h=400&fit=crop', label: 'Ivory Wedding' },
+  { src: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=600&h=800&fit=crop', label: 'Black Tie', large: true },
   { src: 'https://images.unsplash.com/photo-1622470953794-aa9c70b0fb9d?w=600&h=400&fit=crop', label: 'Summer Linen' },
   { src: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&h=400&fit=crop', label: 'Cashmere Overcoat' },
 ]

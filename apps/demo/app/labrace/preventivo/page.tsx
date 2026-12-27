@@ -182,7 +182,7 @@ export default function PreventivoLaBracePage() {
 
       {/* Footer */}
       <div className="doc-footer">
-        <p>Preventivo preparato da Alessandro Binda · <a href="mailto:ale@get-scala.com">ale@get-scala.com</a> · S.C.A.L.A. AI OS</p>
+        <p>Preventivo preparato da Alessandro Binda · <a href="mailto:ale@get-scala.com">ale@get-scala.com</a> · S.C.A.L.A. Sistema Operativo AI</p>
         <p>Valido fino al <strong>15 ottobre 2026</strong>. I dati ROI sono stime basate su bilancio Osteria Del Conte SRL (P.IVA 00570240143) e benchmark hospitality italiani — i numeri reali dipendono dai vostri KPI attuali che verificheremo insieme nelle prime settimane.</p>
         <p><a href="/labrace">← Torna alla presentazione</a></p>
       </div>

@@ -70,9 +70,9 @@ const siteConfig: SiteConfig = {
 const classes = [
   { name: 'Ballet', level: 'All levels', desc: 'Classical technique, posture, grace and musicality. From absolute beginners to advanced.', image: 'https://images.unsplash.com/photo-1518834107812-67b0b7c58434?w=600&h=400&fit=crop', color: C.magenta },
   { name: 'Contemporary', level: 'Intermediate+', desc: 'Fluid movement, floorwork and expressive choreography rooted in modern dance theory.', image: 'https://images.unsplash.com/photo-1547153760-18fc86324498?w=600&h=400&fit=crop', color: C.purple },
-  { name: 'Hip Hop', level: 'Beginner–Advanced', desc: 'Street style, breaking, locking and popping. High energy and great fun.', image: 'https://images.unsplash.com/photo-1559386483-73f5a7f60d35?w=600&h=400&fit=crop', color: C.gold },
+  { name: 'Hip Hop', level: 'Beginner–Advanced', desc: 'Street style, breaking, locking and popping. High energy and great fun.', image: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=400&fit=crop', color: C.gold },
   { name: 'Salsa', level: 'All levels', desc: 'Cuban-style salsa, footwork, turns and partner work. Social dancing at its finest.', image: 'https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?w=600&h=400&fit=crop', color: C.magenta },
-  { name: 'Tap', level: 'All levels', desc: 'Rhythmic footwork, syncopation and percussive technique on hardwood floors.', image: 'https://images.unsplash.com/photo-1535525153412-5a042b7c6de6?w=600&h=400&fit=crop', color: C.purple },
+  { name: 'Tap', level: 'All levels', desc: 'Rhythmic footwork, syncopation and percussive technique on hardwood floors.', image: 'https://images.unsplash.com/photo-1547153760-18fc86324498?w=600&h=400&fit=crop', color: C.purple },
   { name: 'Kids Classes', level: 'Ages 4–14', desc: 'Fun, age-appropriate classes building coordination, confidence and love of movement.', image: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=600&h=400&fit=crop', color: C.gold },
 ]
 
@@ -603,9 +603,9 @@ export default function DanceOSPage() {
             {[
               { src: 'https://images.unsplash.com/photo-1518834107812-67b0b7c58434?w=600&h=800&fit=crop', span: 'row-span-2' },
               { src: 'https://images.unsplash.com/photo-1547153760-18fc86324498?w=600&h=400&fit=crop', span: '' },
-              { src: 'https://images.unsplash.com/photo-1559386483-73f5a7f60d35?w=600&h=400&fit=crop', span: '' },
+              { src: 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=400&fit=crop', span: '' },
               { src: 'https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?w=600&h=400&fit=crop', span: '' },
-              { src: 'https://images.unsplash.com/photo-1535525153412-5a042b7c6de6?w=600&h=800&fit=crop', span: 'row-span-2' },
+              { src: 'https://images.unsplash.com/photo-1547153760-18fc86324498?w=600&h=800&fit=crop', span: 'row-span-2' },
               { src: 'https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=600&h=400&fit=crop', span: '' },
             ].map((img, i) => (
               <div

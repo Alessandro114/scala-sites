@@ -95,7 +95,7 @@ const galleryImages = [
   { src: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&h=500&fit=crop', label: 'Latte Art' },
   { src: 'https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=500&h=500&fit=crop', label: 'Our Beans' },
   { src: 'https://images.unsplash.com/photo-1519972064555-542444e71b54?w=700&h=500&fit=crop', label: 'Community', wide: false },
-  { src: 'https://images.unsplash.com/photo-1485808191679-5f86510bd652?w=500&h=500&fit=crop', label: 'Workshop Space' },
+  { src: 'https://images.unsplash.com/photo-1567521464027-f127ff144326?w=500&h=500&fit=crop', label: 'Workshop Space' },
 ]
 
 const loyaltyPerks = [

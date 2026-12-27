@@ -115,8 +115,8 @@ const services = [
 const beforeAfterItems = [
   { id: '1', service: 'Balayage', beforeImage: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400', afterImage: 'https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=400', description: 'Natural sun-kissed balayage on dark brunette', stylistName: 'Elena Rivera' },
   { id: '2', service: 'Keratin', beforeImage: 'https://images.unsplash.com/photo-1492106087820-71f1a00d2b11?w=400', afterImage: 'https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=400', description: 'Keratin smoothing on curly hair — 3 months of frizz-free', stylistName: 'Chloe White' },
-  { id: '3', service: 'Color Correction', beforeImage: 'https://images.unsplash.com/photo-1554519934-e32b1bc7b7b3?w=400', afterImage: 'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=400', description: 'Box dye correction to natural-looking copper', stylistName: 'Elena Rivera' },
-  { id: '4', service: 'Precision Cut', beforeImage: 'https://images.unsplash.com/photo-1595959183082-7b570b7e1e2b?w=400', afterImage: 'https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=400', description: 'Modern textured bob transformation', stylistName: 'Matt Taylor' },
+  { id: '3', service: 'Color Correction', beforeImage: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400', afterImage: 'https://images.unsplash.com/photo-1580618672591-eb180b1a973f?w=400', description: 'Box dye correction to natural-looking copper', stylistName: 'Elena Rivera' },
+  { id: '4', service: 'Precision Cut', beforeImage: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400', afterImage: 'https://images.unsplash.com/photo-1634449571010-02389ed0f9b0?w=400', description: 'Modern textured bob transformation', stylistName: 'Matt Taylor' },
 ]
 
 const reviews = [

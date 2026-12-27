@@ -157,10 +157,10 @@ const menu: PizzaItem[] = [
 // ─────────────────────────────────────────────
 const gallery = [
   { src: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=700&h=900&fit=crop', label: 'The Oven Room', tall: true },
-  { src: 'https://images.unsplash.com/photo-1571407970349-bc81e71e6774?w=600&h=400&fit=crop', label: 'Dough Stretching' },
+  { src: 'https://images.unsplash.com/photo-1549590143-d5855148a9d5?w=600&h=400&fit=crop', label: 'Dough Stretching' },
   { src: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&h=400&fit=crop', label: 'Out of the Oven' },
   { src: 'https://images.unsplash.com/photo-1579751626657-72bc17010498?w=700&h=900&fit=crop', label: 'San Marzano Crush', tall: true },
-  { src: 'https://images.unsplash.com/photo-1605043795524-b1f4d8e89a29?w=600&h=400&fit=crop', label: 'The Slice' },
+  { src: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&h=400&fit=crop', label: 'The Slice' },
   { src: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&h=400&fit=crop', label: 'Truffle Special' },
   { src: 'https://images.unsplash.com/photo-1506354666786-959d6d497f1a?w=600&h=400&fit=crop', label: 'Chef at Work' },
   { src: 'https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=600&h=400&fit=crop', label: 'Margherita Close-Up' },
@@ -281,7 +281,7 @@ export default function PizzeriaPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
 
       {/* Global keyframes */}
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @keyframes steam-rise {
           0%   { transform: translateY(0) scaleX(1) translateX(0); opacity: 0.6; }
           40%  { transform: translateY(-60px) scaleX(1.3) translateX(8px); opacity: 0.4; }
@@ -309,7 +309,7 @@ export default function PizzeriaPage() {
           clip-path: inset(0 0 0 0) !important;
           transition: clip-path 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
-      `}</style>
+      ` }} />
 
       <Navbar />
 

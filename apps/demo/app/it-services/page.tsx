@@ -242,7 +242,7 @@ function Hero() {
         {Array.from({ length: 14 }).map((_, col) => {
           const delay = `${col * 0.7}s`
           const duration = `${6 + col * 0.4}s`
-          const chars = Array.from({ length: 20 }, () => CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]).join('\n')
+          const chars = Array.from({ length: 20 }, (_, i) => CODE_CHARS[(col * 31 + i * 17 + i * i * 7) % CODE_CHARS.length]).join('\n')
           return (
             <div key={col} className="code-column" style={{
               left: `${col * 7.2}%`,

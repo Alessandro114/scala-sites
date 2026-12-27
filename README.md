@@ -270,7 +270,7 @@ Open `http://localhost:3099`. Pick a vertical. Customize. Ship.
 
 ## Want AI superpowers?
 
-These templates work perfectly standalone. But if you want AI-powered booking, WhatsApp automation, CRM, and analytics — check out **[SCALA AI OS](https://get-scala.com)**. From €97/mo.
+These templates work perfectly standalone. But if you want AI-powered booking, WhatsApp automation, CRM, and analytics — check out **[S.C.A.L.A.](https://get-scala.com)**. From €97/mo.
 
 ---
 

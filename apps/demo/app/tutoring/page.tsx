@@ -74,8 +74,8 @@ const siteConfig: SiteConfig = {
 const subjects = [
   { icon: '∑', name: 'Mathematics', sub: 'GCSE · A-Level · University · Entrance', color: C.navy, image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&h=400&fit=crop' },
   { icon: '✒', name: 'English', sub: 'Literature · Language · Essay Writing · 11+', color: C.red, image: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600&h=400&fit=crop' },
-  { icon: '⚗', name: 'Sciences', sub: 'Physics · Chemistry · Biology · STEM', color: C.navyLight, image: 'https://images.unsplash.com/photo-1532094349884-543559153189?w=600&h=400&fit=crop' },
-  { icon: '🌐', name: 'Languages', sub: 'French · Spanish · German · Mandarin', color: C.navy, image: 'https://images.unsplash.com/photo-1434030216411-0b793f4b6f72?w=600&h=400&fit=crop' },
+  { icon: '⚗', name: 'Sciences', sub: 'Physics · Chemistry · Biology · STEM', color: C.navyLight, image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&h=400&fit=crop' },
+  { icon: '🌐', name: 'Languages', sub: 'French · Spanish · German · Mandarin', color: C.navy, image: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600&h=400&fit=crop' },
   { icon: '♪', name: 'Music Theory', sub: 'Grade 1–8 · ABRSM · Trinity · Composition', color: C.red, image: 'https://images.unsplash.com/photo-1507838153414-b4b713384a76?w=600&h=400&fit=crop' },
   { icon: '🎓', name: 'Entrance Exams', sub: '11+ · 13+ · SAT · UKISET · Common Entrance', color: C.navyLight, image: 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=600&h=400&fit=crop' },
 ]

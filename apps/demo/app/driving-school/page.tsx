@@ -71,7 +71,7 @@ const instructors = [
     passRate: '96%',
     exp: '9 years',
     specialty: 'Automatic & Motorway lessons',
-    img: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=400&h=400&fit=crop&facepad=3',
+    img: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop&facepad=3',
   },
   {
     name: 'Tom Whitfield',

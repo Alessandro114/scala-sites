@@ -183,7 +183,7 @@ const breweryTours = [
     name: 'Brew Day Tour',
     desc: 'Join the team on an active brew day. See the mash tun, the fermenters, the cold room. Includes a flight of 4 beers. 90 minutes.',
     price: 35,
-    image: 'https://images.unsplash.com/photo-1559818438-7b4f2f4e4d3c?w=600&h=400&fit=crop',
+    image: 'https://images.unsplash.com/photo-1612528443702-f6741f70a049?w=600&h=400&fit=crop',
     freq: 'Every Saturday 11am',
     spots: 12,
   },

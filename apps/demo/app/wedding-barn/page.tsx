@@ -137,7 +137,7 @@ const vendors = [
   {
     id: '3',
     name: 'Wild & Woven Florals',
-    photo: 'https://images.unsplash.com/photo-1490750967868-88df5691cc49?w=600',
+    photo: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=600',
     category: 'Florist' as const,
     rating: 5.0,
     reviewCount: 64,

@@ -74,7 +74,7 @@ const pitches = [
     desc: 'Hardstanding pitches with 16A electric hookup. Perfect for small campers and those with electric cool boxes.',
     amenities: ['16A hookup', 'Hardstanding base', 'Drive-on access', 'Waste disposal'],
     color: C.skyDim,
-    img: 'https://images.unsplash.com/photo-1587523049840-69de6be29a1b?w=700&h=500&fit=crop',
+    img: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=700&h=500&fit=crop',
   },
   {
     name: 'Glamping Bell Tent',
@@ -106,7 +106,7 @@ const pitches = [
     desc: 'Level hardstanding campervan pitches with 16A hookup, grey water disposal, and a dedicated motorhome point.',
     amenities: ['16A electric', 'Grey water disposal', 'Motorhome fresh water', 'Chemical toilet point'],
     color: C.forestLight,
-    img: 'https://images.unsplash.com/photo-1596443976234-fb3b9b9caba5?w=700&h=500&fit=crop',
+    img: 'https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=700&h=500&fit=crop',
   },
 ]
 
@@ -127,7 +127,7 @@ const facilities = [
 // ─────────────────────────────────────────────
 const activities = [
   { name: 'Hiking', desc: '8 waymarked trails from the site gate — 3km to 18km. Maps from reception.', img: 'https://images.unsplash.com/photo-1551632811-561732d1e306?w=600&h=400&fit=crop' },
-  { name: 'Fishing', desc: '2-acre wild pond stocked with carp. Day permits from £12. Rods available to hire.', img: 'https://images.unsplash.com/photo-1504198453319-5ce911bafcde?w=600&h=400&fit=crop' },
+  { name: 'Fishing', desc: '2-acre wild pond stocked with carp. Day permits from £12. Rods available to hire.', img: 'https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=600&h=400&fit=crop' },
   { name: 'Cycling', desc: 'Bike hire on site — adult, child and e-bike. 3 designated routes from 8km.', img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop' },
   { name: 'Star Gazing', desc: 'We sit in a Dark Sky area. Join our Friday guided star gazing sessions — free for guests.', img: 'https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?w=600&h=400&fit=crop' },
 ]

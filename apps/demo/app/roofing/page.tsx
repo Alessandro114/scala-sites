@@ -67,7 +67,7 @@ const services = [
     desc: 'Full re-roofing, ridge tile repairs, broken tile replacement and partial re-roofing.',
     price: 'From £5,000',
     icon: '△',
-    image: 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=600&h=400&fit=crop',
+    image: 'https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?w=600&h=400&fit=crop',
   },
   {
     name: 'Guttering',
@@ -95,7 +95,7 @@ const services = [
     desc: 'Same-day emergency call-outs for storm damage, leaks and urgent structural issues.',
     price: 'From £200',
     icon: '⚡',
-    image: 'https://images.unsplash.com/photo-1533779183510-8f55a55f3a6d?w=600&h=400&fit=crop',
+    image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&h=400&fit=crop',
   },
 ]
 
@@ -131,12 +131,12 @@ const materials = [
 ]
 
 const portfolio = [
-  { src: 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=800&h=600&fit=crop', label: 'Victorian Terrace Re-Roof', before: true },
+  { src: 'https://images.unsplash.com/photo-1430285561322-7808604715df?w=800&h=600&fit=crop', label: 'Victorian Terrace Re-Roof', before: true },
   { src: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=600&fit=crop', label: 'Commercial Flat Roof' },
   { src: 'https://images.unsplash.com/photo-1513584684374-8bab748fbf90?w=800&h=600&fit=crop', label: 'Chimney Restoration' },
   { src: 'https://images.unsplash.com/photo-1604014237800-1c9102c219da?w=800&h=600&fit=crop', label: 'Velux Installation' },
   { src: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=600&fit=crop', label: 'Detached House Re-Tiling' },
-  { src: 'https://images.unsplash.com/photo-1533779183510-8f55a55f3a6d?w=800&h=600&fit=crop', label: 'Storm Damage Repair' },
+  { src: 'https://images.unsplash.com/photo-1632759145351-1d592919f522?w=800&h=600&fit=crop', label: 'Storm Damage Repair' },
 ]
 
 const reviews: Review[] = [
@@ -323,7 +323,7 @@ function Hero() {
 
       {/* Background image with dark overlay */}
       <div className="absolute inset-0">
-        <Image src="https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=1800&h=1200&fit=crop&q=85"
+        <Image src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?w=1800&h=1200&fit=crop&q=85"
           alt="SteelCap Roofing — professional roofing services"
           className="w-full h-full object-cover"
           style={{ opacity: 0.15 }} width={1200} height={800} />
@@ -434,8 +434,8 @@ function Hero() {
             style={{ animationDelay: '0.5s' }}
           >
             {[
-              { label: 'Before', src: 'https://images.unsplash.com/photo-1533779183510-8f55a55f3a6d?w=300&h=200&fit=crop' },
-              { label: 'After', src: 'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=300&h=200&fit=crop' },
+              { label: 'Before', src: 'https://images.unsplash.com/photo-1635424824849-1b09bdcc55b1?w=300&h=200&fit=crop' },
+              { label: 'After', src: 'https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=300&h=200&fit=crop' },
               { label: 'After', src: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&h=200&fit=crop' },
             ].map((img, i) => (
               <div key={i} className="relative flex-shrink-0 rounded-lg overflow-hidden" style={{ width: 120, height: 80 }}>

@@ -287,7 +287,7 @@ export default function HomeClient() {
             <span>{t('footer.poweredBy')}</span>
             <a href="https://get-scala.com" target="_blank" rel="noopener noreferrer"
               className="font-medium hover:text-white transition-colors" style={{ color: 'rgba(255,255,255,0.5)' }}>
-              SCALA AI OS
+              S.C.A.L.A.
             </a>
           </div>
         </div>

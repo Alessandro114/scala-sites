@@ -85,7 +85,7 @@ const services = [
     name: 'Irrigation',
     desc: 'Automated drip and pop-up irrigation systems. Smart controllers linked to weather forecasts.',
     icon: '💧',
-    image: 'https://images.unsplash.com/photo-1597502004047-c01f96e91ea0?w=400&h=300&fit=crop',
+    image: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=400&h=300&fit=crop',
   },
   {
     name: 'Tree Surgery',
@@ -97,7 +97,7 @@ const services = [
     name: 'Maintenance',
     desc: 'Regular garden care throughout the year. From weekly cuts to full seasonal programs.',
     icon: '✂️',
-    image: 'https://images.unsplash.com/photo-1562424409-35ee25bfbd52?w=400&h=300&fit=crop',
+    image: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400&h=300&fit=crop',
   },
 ]
 
@@ -107,8 +107,8 @@ const portfolioImages = [
   { src: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop', label: 'Formal Lawn' },
   { src: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=1000&fit=crop', label: 'Terrace & Pergola', large: true },
   { src: 'https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=600&h=400&fit=crop', label: 'Wildflower Meadow' },
-  { src: 'https://images.unsplash.com/photo-1597502004047-c01f96e91ea0?w=600&h=400&fit=crop', label: 'Water Feature' },
-  { src: 'https://images.unsplash.com/photo-1562424409-35ee25bfbd52?w=600&h=400&fit=crop', label: 'Topiary Collection' },
+  { src: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&h=400&fit=crop', label: 'Water Feature' },
+  { src: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=600&h=400&fit=crop', label: 'Topiary Collection' },
   { src: 'https://images.unsplash.com/photo-1588286840104-8957b019727f?w=600&h=400&fit=crop', label: 'Shaded Walkway' },
 ]
 

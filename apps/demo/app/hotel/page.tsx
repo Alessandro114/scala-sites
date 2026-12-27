@@ -114,7 +114,7 @@ const experiences = [
     id: '4',
     title: 'Thames Sunset Cruise',
     description: 'A private yacht departs from Chelsea Harbour for a two-hour cruise at golden hour. Curated canapés, vintage champagne and London\'s most iconic skyline by water.',
-    image: 'https://images.unsplash.com/photo-1488747279002-2c0e0f396b33?w=800',
+    image: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?w=800',
     duration: '2 hrs',
     price: 380,
     currency: 'GBP',

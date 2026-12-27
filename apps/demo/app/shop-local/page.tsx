@@ -36,7 +36,7 @@ const todaysSpecials = [
     description: 'Stone-milled wheat, 72-hour cold ferment. Baked fresh from 7 AM. Limited — 18 loaves daily.',
     price: 7.50,
     unit: 'each',
-    image: 'https://images.unsplash.com/photo-1549931319-a545dcf3bc7c?w=600',
+    image: 'https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=600',
     badge: 'Baked Today',
     badgeColor: '#2d5016',
     stockLeft: 6,

@@ -205,13 +205,13 @@ function PageCurl() {
       style={{ width: 40, height: 40 }}
     >
       <svg viewBox="0 0 40 40" fill="none">
-        <style>{`
+        <style dangerouslySetInnerHTML={{ __html: `
           @keyframes curl {
             0%, 100% { d: path("M40,40 L40,20 Q40,40 20,40 Z"); opacity: 0.3; }
             50% { d: path("M40,40 L40,10 Q38,38 10,40 Z"); opacity: 0.6; }
           }
           .curl-path { animation: curl 2.5s ease-in-out infinite; }
-        `}</style>
+        ` }} />
         <path d="M40,40 L40,20 Q40,40 20,40 Z" fill={C.leather} opacity="0.3" className="curl-path" />
         <path d="M40,40 L40,20 Q30,30 20,40 Z" fill={C.parchmentDeep} opacity="0.5" />
       </svg>
@@ -298,7 +298,7 @@ export default function BookOSDemoPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .serif { font-family: Georgia, 'Times New Roman', serif; }
         .book-card { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease; }
         .book-card:hover { transform: translateY(-8px); box-shadow: 0 20px 48px rgba(30,41,59,0.12); }
@@ -307,7 +307,7 @@ export default function BookOSDemoPage() {
           50% { transform: rotate(2deg); }
         }
         .bookmark { animation: bookmark-sway 3s ease-in-out infinite; transform-origin: top center; }
-      `}</style>
+      ` }} />
 
       <Navbar />
 

@@ -471,12 +471,12 @@ function PropertyHero() {
       </div>
 
       {/* Responsive: show floating cards stacked on mobile */}
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @media (max-width: 768px) {
           .property-hero-grid { grid-template-columns: 1fr !important; }
           .property-hero-grid > div:last-child { display: none !important; }
         }
-      `}</style>
+      ` }} />
     </section>
   )
 }

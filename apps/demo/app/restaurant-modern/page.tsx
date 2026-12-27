@@ -339,7 +339,7 @@ const reviews: Review[] = [
 
 const galleryImages: GalleryImage[] = [
   {
-    src: 'https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=800&h=600&fit=crop',
+    src: 'https://images.unsplash.com/photo-1559410545-0bdcd187e0a6?w=800&h=600&fit=crop',
     alt: 'Precision plated sashimi course',
     width: 800,
     height: 600,
@@ -360,7 +360,7 @@ const galleryImages: GalleryImage[] = [
     category: 'Drinks',
   },
   {
-    src: 'https://images.unsplash.com/photo-1545397934-c2d4b1eca5f0?w=800&h=600&fit=crop',
+    src: 'https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=800&h=600&fit=crop',
     alt: 'Minimalist dining room',
     width: 800,
     height: 600,
@@ -586,7 +586,7 @@ function PhilosophySection() {
         </div>
         <div className="relative">
           <div className="aspect-[3/4] overflow-hidden">
-            <Image src="https://images.unsplash.com/photo-1617196034183-421b4040ed20?w=800&h=1067&fit=crop"
+            <Image src="https://images.unsplash.com/photo-1559410545-0bdcd187e0a6?w=800&h=1067&fit=crop"
               alt="Chef Yuki Tanaka at work"
               className="w-full h-full object-cover grayscale contrast-110" width={1200} height={800} />
           </div>

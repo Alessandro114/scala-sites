@@ -89,7 +89,7 @@ const lessons = [
     desc: 'Improve your stance, turning technique and wave selection. For those who can stand up consistently.',
     level: 'Can stand up on a board',
     color: C.sunsetLight,
-    image: 'https://images.unsplash.com/photo-1455264745730-cb3b76250f47?w=600&h=400&fit=crop',
+    image: 'https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=600&h=400&fit=crop',
   },
   {
     name: 'Advanced Lesson',
@@ -134,7 +134,7 @@ const instructors = [
 
 const galleryImages = [
   { src: 'https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=800&h=1000&fit=crop', large: true, label: 'Fistral at Dawn' },
-  { src: 'https://images.unsplash.com/photo-1455264745730-cb3b76250f47?w=600&h=400&fit=crop', label: 'Cutback' },
+  { src: 'https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=600&h=400&fit=crop', label: 'Cutback' },
   { src: 'https://images.unsplash.com/photo-1559825481-12a05cc00344?w=600&h=400&fit=crop', label: 'Tube Riding' },
   { src: 'https://images.unsplash.com/photo-1473116763249-2faaef81ccda?w=800&h=1000&fit=crop', large: true, label: 'Sunset Set' },
   { src: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&h=400&fit=crop', label: 'Empty Lineup' },
@@ -251,7 +251,7 @@ export default function SurfOSPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @keyframes wave-rise {
           0%, 100% { d: path("M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z"); }
           50% { d: path("M0,20 C240,60 480,10 720,30 C960,50 1200,15 1440,25 L1440,80 L0,80 Z"); }
@@ -274,7 +274,7 @@ export default function SurfOSPage() {
         .hero-line-4 { animation: hero-fade-up 0.8s 0.45s cubic-bezier(0.16,1,0.3,1) both; }
         .lesson-card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(249,115,22,0.2); }
         .lesson-card { transition: transform 0.35s ease, box-shadow 0.35s ease; }
-      `}</style>
+      ` }} />
 
       <div className="scroll-progress" style={{ background: `linear-gradient(90deg, ${C.sunset}, ${C.seafoam})` }} />
       <Navbar />

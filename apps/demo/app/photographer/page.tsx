@@ -347,7 +347,7 @@ export default function PhotographerPage() {
       />
 
       {/* Global keyframes */}
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         @keyframes spin {
           from { transform: rotate(0deg); }
           to   { transform: rotate(360deg); }
@@ -371,7 +371,7 @@ export default function PhotographerPage() {
           clip-path: inset(0 0 0 0) !important;
           transition: clip-path 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
-      `}</style>
+      ` }} />
 
       <Navbar />
 
