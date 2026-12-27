@@ -157,7 +157,7 @@ const menu: PizzaItem[] = [
 // ─────────────────────────────────────────────
 const gallery = [
   { src: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=700&h=900&fit=crop', label: 'The Oven Room', tall: true },
-  { src: 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&h=400&fit=crop', label: 'Dough Stretching' },
+  { src: 'https://images.unsplash.com/photo-1549590143-d5855148a9d5?w=600&h=400&fit=crop', label: 'Dough Stretching' },
   { src: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&h=400&fit=crop', label: 'Out of the Oven' },
   { src: 'https://images.unsplash.com/photo-1579751626657-72bc17010498?w=700&h=900&fit=crop', label: 'San Marzano Crush', tall: true },
   { src: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&h=400&fit=crop', label: 'The Slice' },

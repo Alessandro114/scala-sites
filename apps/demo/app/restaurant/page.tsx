@@ -115,7 +115,7 @@ const menuItems: BentoMenuItem[] = [
     desc: 'Oven-roasted sea bass, cherry tomatoes, olives',
     price: 24,
     tags: ['gluten-free'],
-    image: 'https://images.unsplash.com/photo-1544148103-0773bf10d330?w=400&h=400&fit=crop',
+    image: 'https://images.unsplash.com/photo-1510130387422-82bed34b37e9?w=400&h=400&fit=crop',
   },
   {
     name: 'Tiramisu della Casa',

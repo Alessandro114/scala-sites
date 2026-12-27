@@ -66,7 +66,7 @@ const products = [
     category: 'Ready-to-Wear',
     price: 395,
     originalPrice: null,
-    image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600',
+    image: 'https://images.unsplash.com/photo-1551854838-212c50b4c184?w=600',
   },
   {
     id: '2',
@@ -122,7 +122,7 @@ const products = [
     category: 'Homeware',
     price: 98,
     originalPrice: null,
-    image: 'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600',
+    image: 'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=600',
   },
 ]
 

@@ -113,7 +113,7 @@ const portfolio = [
   { src: 'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&h=800&fit=crop', label: 'Kitchen Transform', large: true },
   { src: 'https://images.unsplash.com/photo-1505691723518-36a5ac3be353?w=600&h=400&fit=crop', label: 'Bedroom Scheme' },
   { src: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&h=400&fit=crop', label: 'Bathroom Tiles' },
-  { src: 'https://images.unsplash.com/photo-1523413363574-c30aa1c2a516?w=600&h=400&fit=crop', label: 'Venetian Plaster' },
+  { src: 'https://images.unsplash.com/photo-1533035353720-f1c6a75cd8ab?w=600&h=400&fit=crop', label: 'Venetian Plaster' },
   { src: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&h=400&fit=crop', label: 'Garden Room' },
 ]
 
