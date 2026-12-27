@@ -39,7 +39,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.mahogany, accentColor: C.bloodRed },
   contact: {
     phone: '+44 1905 612 334',
-    email: 'hello@holtsbutchers.co.uk',
+    email: 'hello@holtsbutchers.example',
     whatsapp: '+441905612334',
     address: "14 High Street, Worcester WR1 2EQ",
     coordinates: { lat: 52.1920, lng: -2.2211 },
@@ -197,7 +197,7 @@ const butcherJsonLd = {
   description: 'Traditional family butchers since 1954. Premium beef, pork, lamb, poultry and game from local farms.',
   url: 'https://holtsbutchers.example.com',
   telephone: '+44 1905 612 334',
-  email: 'hello@holtsbutchers.co.uk',
+  email: 'hello@holtsbutchers.example',
   image: 'https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=1200&h=630&fit=crop',
   address: {
     '@type': 'PostalAddress',

@@ -53,7 +53,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.avocado, accentColor: C.berry },
   contact: {
     phone: '+44 20 7946 4100',
-    email: 'hello@nourishbylena.com',
+    email: 'hello@nourishbylena.example',
     whatsapp: '+442079464100',
     address: '8 King Street, Covent Garden, London WC2E 8JD',
     coordinates: { lat: 51.5118, lng: -0.1239 },
@@ -189,7 +189,7 @@ const jsonLd = {
   description: 'Registered nutritionist in London specialising in weight management, sports nutrition, gut health and plant-based diets.',
   url: 'https://nourishbylena.example.com',
   telephone: '+44 20 7946 4100',
-  email: 'hello@nourishbylena.com',
+  email: 'hello@nourishbylena.example',
   address: { '@type': 'PostalAddress', streetAddress: '8 King Street, Covent Garden', addressLocality: 'London', postalCode: 'WC2E 8JD', addressCountry: 'GB' },
   geo: { '@type': 'GeoCoordinates', latitude: 51.5118, longitude: -0.1239 },
   priceRange: '££',
@@ -504,7 +504,7 @@ export default function NutritionistPage() {
                 { label: 'Location', detail: '8 King Street, Covent Garden, WC2E 8JD' },
                 { label: 'Online', detail: 'Video sessions available UK-wide' },
                 { label: 'Hours', detail: 'Mon–Fri 8am–7pm · Sat 9am–2pm' },
-                { label: 'Contact', detail: 'hello@nourishbylena.com · +44 20 7946 4100' },
+                { label: 'Contact', detail: 'hello@nourishbylena.example · +44 20 7946 4100' },
               ].map((info) => (
                 <div key={info.label} className="flex gap-4">
                   <div className="w-1 rounded-full flex-shrink-0" style={{ background: C.avocado, minHeight: 36 }} />

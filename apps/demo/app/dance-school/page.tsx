@@ -49,7 +49,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.purple, accentColor: C.magenta },
   contact: {
     phone: '+44 20 7946 2233',
-    email: 'info@rhythmstudio.com',
+    email: 'info@rhythmstudio.example',
     whatsapp: '+442079462233',
     address: '77 Brick Lane, Shoreditch, London E1 6QL',
     coordinates: { lat: 51.5225, lng: -0.0717 },
@@ -140,7 +140,7 @@ const localBusinessJsonLd = {
   description: 'Professional dance school in Shoreditch, London offering ballet, contemporary, hip hop, salsa, tap and kids classes.',
   url: 'https://rhythmstudio.example.com',
   telephone: '+44 20 7946 2233',
-  email: 'info@rhythmstudio.com',
+  email: 'info@rhythmstudio.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '77 Brick Lane',

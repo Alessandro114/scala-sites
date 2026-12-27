@@ -44,7 +44,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.forestGreen, accentColor: C.earth },
   contact: {
     phone: '+44 1865 123 456',
-    email: 'hello@greencraft-gardens.example.com',
+    email: 'hello@greencraft-gardens.example.example',
     whatsapp: '+441865123456',
     address: '4 Plantation Row, Oxford OX2 6QS',
     coordinates: { lat: 51.7549, lng: -1.2553 },
@@ -200,7 +200,7 @@ const localBusinessJsonLd = {
   description: 'Award-winning landscape design and garden maintenance in Oxford and the Cotswolds.',
   url: 'https://greencraft-gardens.example.com',
   telephone: '+44 1865 123 456',
-  email: 'hello@greencraft-gardens.example.com',
+  email: 'hello@greencraft-gardens.example.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '4 Plantation Row',

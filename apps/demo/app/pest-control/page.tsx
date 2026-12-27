@@ -44,7 +44,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.darkGreen, accentColor: C.safeGreen },
   contact: {
     phone: '+44 800 456 7890',
-    email: 'emergency@shieldpest.example.com',
+    email: 'emergency@shieldpest.example.example',
     whatsapp: '+448004567890',
     address: '7 Vermin Lane, Birmingham B12 0AT',
     coordinates: { lat: 52.4862, lng: -1.8904 },
@@ -184,7 +184,7 @@ const localBusinessJsonLd = {
   description: 'BPCA-certified pest control for homes and businesses across the Midlands. 24/7 emergency service.',
   url: 'https://shieldpest.example.com',
   telephone: '+44 800 456 7890',
-  email: 'emergency@shieldpest.example.com',
+  email: 'emergency@shieldpest.example.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '7 Vermin Lane',

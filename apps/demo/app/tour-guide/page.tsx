@@ -46,7 +46,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.charcoal, accentColor: C.terra },
   contact: {
     phone: '+39 06 9876 5432',
-    email: 'marco@romeguide.it',
+    email: 'marco@romeguide.example',
     whatsapp: '+390698765432',
     address: 'Piazza Navona area, Rome, Italy',
     coordinates: { lat: 41.8986, lng: 12.4768 },
@@ -125,7 +125,7 @@ const tourJsonLd = {
   description: 'Expert local tour guide in Rome. Walking tours, food tastings, night tours, and private guided experiences.',
   url: 'https://marcorusso.example.com',
   telephone: '+39 06 9876 5432',
-  email: 'marco@romeguide.it',
+  email: 'marco@romeguide.example',
   image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800',
   priceRange: '£–£££',
   address: {

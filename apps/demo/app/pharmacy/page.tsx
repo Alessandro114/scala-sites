@@ -50,7 +50,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.green, accentColor: C.charcoal },
   contact: {
     phone: '+44 20 7946 6600',
-    email: 'hello@greenleafpharmacy.com',
+    email: 'hello@greenleafpharmacy.example',
     whatsapp: '+442079466600',
     address: '45 High Street, Islington, London N1 8EQ',
     coordinates: { lat: 51.536, lng: -0.104 },
@@ -185,7 +185,7 @@ const jsonLd = {
   description: 'Trusted community pharmacy in Islington, London. NHS prescriptions, travel vaccinations, health checks, and free delivery.',
   url: 'https://greenleafpharmacy.example.com',
   telephone: '+44 20 7946 6600',
-  email: 'hello@greenleafpharmacy.com',
+  email: 'hello@greenleafpharmacy.example',
   address: { '@type': 'PostalAddress', streetAddress: '45 High Street, Islington', addressLocality: 'London', postalCode: 'N1 8EQ', addressCountry: 'GB' },
   geo: { '@type': 'GeoCoordinates', latitude: 51.536, longitude: -0.104 },
   priceRange: '£',
@@ -539,7 +539,7 @@ export default function PharmacyPage() {
           {[
             { label: 'Visit Us', detail: '45 High Street, Islington, London N1 8EQ', icon: '◈' },
             { label: 'Call Us', detail: '+44 20 7946 6600', icon: '◈' },
-            { label: 'Email', detail: 'hello@greenleafpharmacy.com', icon: '◈' },
+            { label: 'Email', detail: 'hello@greenleafpharmacy.example', icon: '◈' },
           ].map((contact) => (
             <div key={contact.label} className="flex items-start gap-4 p-6 rounded-2xl bg-white" style={{ border: `1px solid ${C.greenMid}` }}>
               <span className="text-xl" style={S.green}>{contact.icon}</span>

@@ -49,7 +49,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.navy, accentColor: C.coral },
   contact: {
     phone: '+44 20 7946 1200',
-    email: 'hello@horizonstravel.com',
+    email: 'hello@horizonstravel.example',
     whatsapp: '+442079461200',
     address: '18 Regent Street, London W1B 5TR',
     coordinates: { lat: 51.5099, lng: -0.1337 },
@@ -153,7 +153,7 @@ const travelJsonLd = {
   description: 'Expert travel consultants crafting tailor-made holidays worldwide.',
   url: 'https://horizonstravel.example.com',
   telephone: '+44 20 7946 1200',
-  email: 'hello@horizonstravel.com',
+  email: 'hello@horizonstravel.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '18 Regent Street',

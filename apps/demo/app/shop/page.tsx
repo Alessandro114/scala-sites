@@ -214,7 +214,7 @@ const siteConfig = {
   name: 'MAISON',
   tagline: '14 Marylebone High Street, London W1U 4QU',
   phone: '+44 20 7935 4820',
-  email: 'hello@maisonlondon.co.uk',
+  email: 'hello@maisonlondon.example',
   address: '14 Marylebone High Street, London W1U 4QU',
   social: { instagram: '#', facebook: '#' },
 }
@@ -331,7 +331,7 @@ export default function ShopPage() {
               description: 'A considered edit of fashion, accessories and homeware. Marylebone, London.',
               url: 'https://maison.example.com',
               telephone: '+44 20 7935 4820',
-              email: 'hello@maisonlondon.co.uk',
+              email: 'hello@maisonlondon.example',
               address: {
                 '@type': 'PostalAddress',
                 streetAddress: '14 Marylebone High Street',

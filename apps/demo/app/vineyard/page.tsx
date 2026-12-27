@@ -39,7 +39,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.vine, accentColor: C.gold },
   contact: {
     phone: '+44 1483 770 512',
-    email: 'cellars@ashwoodwinery.co.uk',
+    email: 'cellars@ashwoodwinery.example',
     whatsapp: '+441483770512',
     address: 'Ashwood Estate, Shamley Green, Surrey GU5 0SX',
     coordinates: { lat: 51.2117, lng: -0.5428 },
@@ -209,7 +209,7 @@ const vineyardJsonLd = {
   description: 'Award-winning estate winery in Surrey. Vineyard tours, tastings, wine club, and private events since 1876.',
   url: 'https://ashwoodwinery.example.com',
   telephone: '+44 1483 770 512',
-  email: 'cellars@ashwoodwinery.co.uk',
+  email: 'cellars@ashwoodwinery.example',
   image: 'https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=1200&h=630&fit=crop',
   address: {
     '@type': 'PostalAddress',

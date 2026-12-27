@@ -54,7 +54,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.sunset, accentColor: C.seafoam },
   contact: {
     phone: '+44 1637 123456',
-    email: 'surf@waverider.com',
+    email: 'surf@waverider.example',
     whatsapp: '+441637123456',
     address: 'Fistral Beach, Newquay, Cornwall TR7 1HY',
     coordinates: { lat: 50.4095, lng: -5.0956 },
@@ -175,7 +175,7 @@ const localBusinessJsonLd = {
   description: 'ISA-certified surf school at Fistral Beach, Newquay, Cornwall. Lessons, camps and equipment rental.',
   url: 'https://waverider.example.com',
   telephone: '+44 1637 123456',
-  email: 'surf@waverider.com',
+  email: 'surf@waverider.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Fistral Beach',

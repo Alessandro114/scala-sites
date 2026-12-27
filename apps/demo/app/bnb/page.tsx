@@ -42,7 +42,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.peat, accentColor: C.wood },
   contact: {
     phone: '+44 1789 740 312',
-    email: 'stay@willowbrookbnb.com',
+    email: 'stay@willowbrookbnb.example',
     whatsapp: '+441789740312',
     address: 'Church Lane, Long Compton, Warwickshire CV36 5JR',
     coordinates: { lat: 52.0341, lng: -1.6432 },
@@ -204,7 +204,7 @@ const jsonLd = {
   description: 'A charming countryside bed & breakfast in Warwickshire with farm breakfast and garden rooms.',
   url: 'https://willowbrookbnb.example.com',
   telephone: '+44 1789 740 312',
-  email: 'stay@willowbrookbnb.com',
+  email: 'stay@willowbrookbnb.example',
   priceRange: '££',
   image: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1200&h=630&fit=crop',
   address: { '@type': 'PostalAddress', streetAddress: 'Church Lane, Long Compton', addressLocality: 'Warwickshire', postalCode: 'CV36 5JR', addressCountry: 'GB' },

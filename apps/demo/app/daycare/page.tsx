@@ -48,7 +48,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.lavDark, accentColor: C.mintDark },
   contact: {
     phone: '+44 20 7946 0880',
-    email: 'hello@littlestarsnursery.co.uk',
+    email: 'hello@littlestarsnursery.example',
     whatsapp: '+442079460880',
     address: '14 Primrose Hill Road, Primrose Hill, London NW1 8JL',
     coordinates: { lat: 51.5430, lng: -0.1600 },
@@ -1077,7 +1077,7 @@ export default function DaycarePage() {
               {[
                 { label: 'Address', value: '14 Primrose Hill Road, Primrose Hill, London NW1 8JL' },
                 { label: 'Phone',   value: '+44 20 7946 0880' },
-                { label: 'Email',   value: 'hello@littlestarsnursery.co.uk' },
+                { label: 'Email',   value: 'hello@littlestarsnursery.example' },
                 { label: 'Hours',   value: 'Mon–Fri 7:30am–6:30pm, 51 weeks/year' },
               ].map((info) => (
                 <div key={info.label} className="flex gap-4 items-start">

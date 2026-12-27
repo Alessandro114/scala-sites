@@ -54,7 +54,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.charcoal, accentColor: C.gold },
   contact: {
     phone: '+44 20 3344 5566',
-    email: 'studio@atelierlumiere.com',
+    email: 'studio@atelierlumiere.example',
     whatsapp: '+442033445566',
     address: '7 Chiltern Street, Marylebone, London W1U 7PX',
     coordinates: { lat: 51.5205, lng: -0.1567 },
@@ -107,7 +107,7 @@ const localBusinessJsonLd = {
   description: 'Award-winning interior design studio creating bespoke residential and commercial spaces in London.',
   url: 'https://atelierlumiere.example.com',
   telephone: '+44 20 3344 5566',
-  email: 'studio@atelierlumiere.com',
+  email: 'studio@atelierlumiere.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '7 Chiltern Street, Marylebone',
@@ -598,7 +598,7 @@ export default function InteriorOSDemoPage() {
               {[
                 { label: 'Studio', value: '7 Chiltern Street, Marylebone, London W1U 7PX' },
                 { label: 'Phone', value: '+44 20 3344 5566' },
-                { label: 'Email', value: 'studio@atelierlumiere.com' },
+                { label: 'Email', value: 'studio@atelierlumiere.example' },
                 { label: 'Hours', value: 'Mon–Fri 09:00–18:00 · By appointment' },
               ].map((info) => (
                 <div key={info.label} className="flex gap-4 items-start">

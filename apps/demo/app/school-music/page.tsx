@@ -273,7 +273,7 @@ const siteConfig = {
   name: 'Resonance Music Academy',
   tagline: 'Learn any instrument — expert tuition in Islington, London',
   phone: '+44 20 7704 3300',
-  email: 'hello@resonanceacademy.example.com',
+  email: 'hello@resonanceacademy.example.example',
   address: '27 Upper Street, Islington, London N1 0PQ',
   social: { instagram: '#resonanceacademy', facebook: '#' },
 }
@@ -650,7 +650,7 @@ const musicSchoolJsonLd = {
   description: 'Expert music tuition in Islington — guitar, piano, violin, drums, singing. 96% exam pass rate. Trial lessons available.',
   url: 'https://resonanceacademy.example.com',
   telephone: '+44 20 7704 3300',
-  email: 'hello@resonanceacademy.example.com',
+  email: 'hello@resonanceacademy.example.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '27 Upper Street',

@@ -43,7 +43,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.charcoal, accentColor: C.coral },
   contact: {
     phone: '+44 20 7123 4567',
-    email: 'hello@harbourworks.com',
+    email: 'hello@harbourworks.example',
     whatsapp: '+442071234567',
     address: '32 Shad Thames, Bermondsey, London SE1 2YG',
     coordinates: { lat: 51.5036, lng: -0.075 },
@@ -1378,7 +1378,7 @@ export default function CoworkOSDemoPage() {
                 },
                 {
                   label: 'Email',
-                  value: 'hello@harbourworks.com',
+                  value: 'hello@harbourworks.example',
                   sub: 'We reply within 2 hours',
                 },
               ].map((info) => (

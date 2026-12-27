@@ -34,7 +34,8 @@
     "cat.Travel": "Viajes",
     "cat.Retail": "Comercio",
     "cat.Community": "Comunidad",
-    "search.placeholder": "Busca por oficio: bakery, vet, hotel…"
+    "search.placeholder": "Busca por oficio: bakery, vet, hotel…",
+    "gallery.all": "Las {n} plantillas en GitHub"
   },
   "tag": {
     "restaurant": "Restaurante clásico con reservas y carta",

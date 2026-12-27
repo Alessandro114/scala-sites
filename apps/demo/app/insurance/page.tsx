@@ -47,7 +47,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.trustBlue, accentColor: C.secGreen },
   contact: {
     phone: '+44 1234 567 890',
-    email: 'advice@meridianinsurance.com',
+    email: 'advice@meridianinsurance.example',
     whatsapp: '+441234567890',
     address: '12 Market Square, Bristol BS1 1EQ',
     coordinates: { lat: 51.4545, lng: -2.5879 },
@@ -119,7 +119,7 @@ const insureJsonLd = {
   description: 'Independent insurance brokers with 50 years of expertise.',
   url: 'https://meridianinsurance.example.com',
   telephone: '+44 1234 567 890',
-  email: 'advice@meridianinsurance.com',
+  email: 'advice@meridianinsurance.example',
   foundingDate: '1974',
   address: {
     '@type': 'PostalAddress',

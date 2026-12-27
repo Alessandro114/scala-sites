@@ -218,7 +218,7 @@ const siteConfig = {
   name: 'The Meridian Grand',
   tagline: 'Mayfair, London — Refined hospitality since 1923',
   phone: '+44 20 7123 9000',
-  email: 'reservations@meridian-grand.com',
+  email: 'reservations@meridian-grand.example',
   address: '14 Berkeley Square, Mayfair, London W1J 6BR',
   social: { instagram: '#', facebook: '#' },
 }
@@ -244,7 +244,7 @@ const hotelJsonLd = {
   name: 'The Meridian Grand',
   description: 'A singular address in Mayfair — where understated luxury meets the warmth of a private home. London\'s most discreet five-star experience.',
   telephone: '+44 20 7123 9000',
-  email: 'reservations@meridian-grand.com',
+  email: 'reservations@meridian-grand.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '14 Berkeley Square',

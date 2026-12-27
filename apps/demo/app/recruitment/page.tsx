@@ -51,7 +51,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.navyDeep, accentColor: C.purple },
   contact: {
     phone: '+44 20 3456 7890',
-    email: 'hello@talentbridge.com',
+    email: 'hello@talentbridge.example',
     whatsapp: '+442034567890',
     address: '15 Bishopsgate, London EC2N 3AR',
     coordinates: { lat: 51.5155, lng: -0.0803 },
@@ -106,7 +106,7 @@ const localBusinessJsonLd = {
   description: 'Expert recruitment agency specialising in permanent, contract, and executive search across 15 industries.',
   url: 'https://talentbridge.example.com',
   telephone: '+44 20 3456 7890',
-  email: 'hello@talentbridge.com',
+  email: 'hello@talentbridge.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '15 Bishopsgate',
@@ -207,7 +207,7 @@ function NetworkAnimation() {
   ]
 
   return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden">
+    <div className="absolute inset-0 pointer-events-none overflow-hidden hidden md:block opacity-20">
       <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
         <defs>
           <style>{`
@@ -715,7 +715,7 @@ export default function RecruitOSDemoPage() {
             <div className="space-y-5">
               {[
                 { label: 'Phone', value: '+44 20 3456 7890' },
-                { label: 'Email', value: 'hello@talentbridge.com' },
+                { label: 'Email', value: 'hello@talentbridge.example' },
                 { label: 'Address', value: '15 Bishopsgate, London EC2N 3AR' },
                 { label: 'Hours', value: 'Mon–Fri 08:00–18:00' },
               ].map((info) => (

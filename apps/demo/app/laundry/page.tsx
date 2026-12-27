@@ -52,7 +52,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.blue, accentColor: C.mint },
   contact: {
     phone: '+44 20 7946 1122',
-    email: 'hello@freshpress.com',
+    email: 'hello@freshpress.example',
     whatsapp: '+442079461122',
     address: '18 Laundry Lane, Shoreditch, London E1 6RF',
     coordinates: { lat: 51.5227, lng: -0.0760 },
@@ -141,7 +141,7 @@ const localBusinessJsonLd = {
   description: 'Professional laundry, dry cleaning and ironing with free collection and delivery in London.',
   url: 'https://freshpress.example.com',
   telephone: '+44 20 7946 1122',
-  email: 'hello@freshpress.com',
+  email: 'hello@freshpress.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '18 Laundry Lane, Shoreditch',

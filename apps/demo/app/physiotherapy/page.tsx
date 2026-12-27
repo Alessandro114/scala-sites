@@ -49,7 +49,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.blue, accentColor: C.teal },
   contact: {
     phone: '+44 20 7946 2400',
-    email: 'hello@peakformphysio.com',
+    email: 'hello@peakformphysio.example',
     whatsapp: '+442079462400',
     address: '14 Harley Street, London W1G 9PH',
     coordinates: { lat: 51.5196, lng: -0.1479 },
@@ -184,7 +184,7 @@ const jsonLd = {
   description: 'HCPC-registered physiotherapy clinic on Harley Street, London.',
   url: 'https://peakformphysio.example.com',
   telephone: '+44 20 7946 2400',
-  email: 'hello@peakformphysio.com',
+  email: 'hello@peakformphysio.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '14 Harley Street',

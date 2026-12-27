@@ -39,7 +39,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.charcoal, accentColor: C.red },
   contact: {
     phone: '+44 20 7946 0211',
-    email: 'info@velohub.com',
+    email: 'info@velohub.example',
     whatsapp: '+442079460211',
     address: '88 Cycle Lane, Hackney, London E8 3QE',
     coordinates: { lat: 51.5372, lng: -0.0554 },
@@ -164,7 +164,7 @@ const businessJsonLd = {
   description: 'Premium bike shop and workshop in Hackney, London. Road, MTB, e-bikes, urban, kids and accessories.',
   url: 'https://velohub.example.com',
   telephone: '+44 20 7946 0211',
-  email: 'info@velohub.com',
+  email: 'info@velohub.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '88 Cycle Lane',

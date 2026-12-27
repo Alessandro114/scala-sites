@@ -35,7 +35,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.mahogany, accentColor: C.gold },
   contact: {
     phone: '+44 20 7946 0445',
-    email: 'gents@castellos.example.com',
+    email: 'gents@castellos.example.example',
     whatsapp: '+442079460445',
     address: '7 Marlborough Road, Kensington, London W8 4PH',
     coordinates: { lat: 51.5010, lng: -0.1910 },
@@ -518,7 +518,7 @@ export default function BarberOSDemoPage() {
                 { label: 'Hours', detail: 'Mon–Fri 09:00–19:00 | Sat 08:00–18:00 | Sun closed' },
                 { label: 'Location', detail: '7 Marlborough Road, Kensington W8 4PH' },
                 { label: 'Walk-ins', detail: 'Welcome — chairs permitting' },
-                { label: 'Contact', detail: '+44 20 7946 0445 | gents@castellos.example.com' },
+                { label: 'Contact', detail: '+44 20 7946 0445 | gents@castellos.example.example' },
               ].map((info) => (
                 <div key={info.label} className="flex gap-4 items-start">
                   <div className="w-1 min-h-[40px] rounded-full flex-shrink-0" style={{ backgroundColor: `${C.gold}44` }} />

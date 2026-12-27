@@ -40,7 +40,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.dark, accentColor: C.gold },
   contact: {
     phone: '+44 20 7946 0444',
-    email: 'hello@thevelvetscreen.com',
+    email: 'hello@thevelvetscreen.example',
     whatsapp: '+442079460444',
     address: '12 Picture Lane, Bloomsbury, London WC1A 2TB',
     coordinates: { lat: 51.5197, lng: -0.1227 },
@@ -192,7 +192,7 @@ const jsonLd = {
   description: 'An independent boutique cinema with 4 screens in Bloomsbury, London.',
   url: 'https://thevelvetscreen.example.com',
   telephone: '+44 20 7946 0444',
-  email: 'hello@thevelvetscreen.com',
+  email: 'hello@thevelvetscreen.example',
   priceRange: '££',
   image: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1200&h=630&fit=crop',
   address: { '@type': 'PostalAddress', streetAddress: '12 Picture Lane, Bloomsbury', addressLocality: 'London', postalCode: 'WC1A 2TB', addressCountry: 'GB' },

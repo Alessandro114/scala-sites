@@ -34,7 +34,8 @@
     "cat.Travel": "Viaggi",
     "cat.Retail": "Negozi",
     "cat.Community": "Comunità",
-    "search.placeholder": "Cerca per mestiere: bakery, vet, hotel…"
+    "search.placeholder": "Cerca per mestiere: bakery, vet, hotel…",
+    "gallery.all": "Tutti i {n} modelli su GitHub"
   },
   "tag": {
     "restaurant": "Ristorante classico con prenotazioni e menu",

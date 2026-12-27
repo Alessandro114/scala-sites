@@ -42,7 +42,7 @@ const siteConfig: SiteConfig = {
   },
   contact: {
     phone: '+44 20 7405 8800',
-    email: 'enquiries@greyandhart.example.com',
+    email: 'enquiries@greyandhart.example.example',
     whatsapp: '+442074058800',
     address: '4 Gray\'s Inn Square, Holborn, London WC1R 5AH',
     coordinates: { lat: 51.5193, lng: -0.1127 },
@@ -431,7 +431,7 @@ const greyHartJsonLd = {
   description: 'Specialist IP law firm in Holborn. Advice on patents, trade marks, copyright, licensing, and IP litigation for innovators, brands, and creative businesses.',
   url: 'https://greyandhart.example.com',
   telephone: '+44 20 7405 8800',
-  email: 'enquiries@greyandhart.example.com',
+  email: 'enquiries@greyandhart.example.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '4 Gray\'s Inn Square, Holborn',

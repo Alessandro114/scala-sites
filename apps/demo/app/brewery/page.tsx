@@ -40,7 +40,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.charcoal, accentColor: C.copper },
   contact: {
     phone: '+44 20 7946 0998',
-    email: 'tap@irongatebrew.com',
+    email: 'tap@irongatebrew.example',
     whatsapp: '+442079460998',
     address: '12 Maltby Street, London SE1 3PA',
     coordinates: { lat: 51.4988, lng: -0.0779 },

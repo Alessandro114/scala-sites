@@ -219,7 +219,7 @@ const siteConfig = {
   name: 'Iron Republic CrossFit',
   tagline: 'Community. Coaching. Results. — Shoreditch, London',
   phone: '+44 20 7613 0044',
-  email: 'hello@yourdomain.com',
+  email: 'hello@yourdomain.example',
   address: '7 Corsham Street, Shoreditch, London N1 6DR',
   social: { instagram: '#', facebook: '#' },
 }
@@ -230,7 +230,7 @@ const gymJsonLd = {
   name: 'Iron Republic CrossFit',
   description: 'Elite coaching, smart programming, and a community that shows up for you. Shoreditch, London.',
   telephone: '+44 20 7613 0044',
-  email: 'hello@yourdomain.com',
+  email: 'hello@yourdomain.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '7 Corsham Street, Shoreditch',

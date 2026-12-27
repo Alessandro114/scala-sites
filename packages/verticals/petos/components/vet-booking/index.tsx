@@ -67,12 +67,12 @@ export function VetBooking({ vets, onBook }: VetBookingProps) {
             style={{ borderColor: 'var(--color-border)', background: 'var(--color-surface)' }}
           >
             {/* Photo */}
-            <div className="h-64 relative">
+            <div className={vet.photo ? 'h-64 relative' : 'relative px-6 pt-6'}>
               {vet.photo ? (
                 <Image src={vet.photo} alt={vet.name} className="w-full h-full object-cover" width={1200} height={800} />
               ) : (
                 <div
-                  className="w-full h-full flex items-center justify-center text-5xl font-bold"
+                  className="w-16 h-16 rounded-full flex items-center justify-center text-xl font-bold"
                   style={{ background: 'var(--color-secondary)', color: 'var(--color-text-muted)' }}
                 >
                   {vet.name.replace(/^(Dr|Prof|Mr|Mrs|Ms)\.?\s+/, '').split(' ').map(n => n[0]).join('')}

@@ -264,7 +264,7 @@ const siteConfig = {
   name: 'Oakwood Barn',
   tagline: 'Rustic wedding venue in the heart of Hampshire',
   phone: '+44 1962 555 234',
-  email: 'weddings@oakwoodbarn.example.com',
+  email: 'weddings@oakwoodbarn.example.example',
   address: 'Oakwood Farm, Itchen Valley, Hampshire SO21 1RQ',
   social: { instagram: '#oakwoodbarn', facebook: '#' },
 }
@@ -533,7 +533,7 @@ const localBusinessJsonLd = {
   description: 'Rustic wedding venue in the heart of Hampshire — 17th-century estate with four breathtaking spaces.',
   url: 'https://oakwoodbarn.example.com',
   telephone: '+44 1962 555 234',
-  email: 'weddings@oakwoodbarn.example.com',
+  email: 'weddings@oakwoodbarn.example.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Oakwood Farm, Itchen Valley',

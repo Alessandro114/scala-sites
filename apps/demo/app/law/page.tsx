@@ -42,7 +42,7 @@ const siteConfig: SiteConfig = {
   },
   contact: {
     phone: '+44 20 7353 4400',
-    email: 'enquiries@chambersandsterling.com',
+    email: 'enquiries@chambersandsterling.example',
     whatsapp: '+442073534400',
     address: '1 Temple Avenue, London EC4Y 0HA',
     coordinates: { lat: 51.5117, lng: -0.1093 },
@@ -391,7 +391,7 @@ const sterlingJsonLd = {
   description: 'Distinguished full-service law firm at 1 Temple Avenue, London. Corporate, Litigation, Real Estate, Employment, IP and Private Client counsel.',
   url: 'https://chambersandsterling.example.com',
   telephone: '+44 20 7353 4400',
-  email: 'enquiries@chambersandsterling.com',
+  email: 'enquiries@chambersandsterling.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '1 Temple Avenue',

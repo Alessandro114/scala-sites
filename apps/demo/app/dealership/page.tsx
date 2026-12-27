@@ -182,7 +182,7 @@ const siteConfig = {
   name: 'AutoSelect',
   tagline: 'Certified Pre-Owned Vehicles — East London',
   phone: '+44 20 7946 0851',
-  email: 'sales@autoselect.example.com',
+  email: 'sales@autoselect.example.example',
   address: '240 Mile End Road, London E1 4LJ',
   social: { instagram: '#', facebook: '#' },
 }
@@ -295,7 +295,7 @@ const dealershipJsonLd = {
   name: 'AutoSelect',
   description: '200+ certified pre-owned vehicles. Transparent pricing, flexible finance, and zero-pressure service in East London.',
   telephone: '+44 20 7946 0851',
-  email: 'sales@autoselect.example.com',
+  email: 'sales@autoselect.example.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '240 Mile End Road',

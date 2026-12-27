@@ -42,7 +42,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.ink, accentColor: C.red },
   contact: {
     phone: '+44 20 7946 0112',
-    email: 'reserve@ryo-sushi.com',
+    email: 'reserve@ryo-sushi.example',
     whatsapp: '+442079460112',
     address: '7 Beak Street, Soho, London W1F 9SB',
     coordinates: { lat: 51.5126, lng: -0.1403 },

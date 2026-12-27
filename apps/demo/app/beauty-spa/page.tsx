@@ -19,7 +19,7 @@ const localBusinessJsonLd = {
   description: 'World-class massage, facials, and body rituals expertly crafted for complete renewal in Chelsea, London.',
   url: 'https://serenityspa.example.com',
   telephone: '+44 20 7351 4820',
-  email: 'hello@serenityspa.com',
+  email: 'hello@serenityspa.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '14 Cale Street',
@@ -155,7 +155,7 @@ const siteConfig = {
   name: 'Serenity Spa & Wellness',
   tagline: 'A sanctuary of calm in the heart of Chelsea, London',
   phone: '+44 20 7351 4820',
-  email: 'hello@yourdomain.com',
+  email: 'hello@yourdomain.example',
   address: '14 Cale Street, Chelsea, London SW3 3QU',
   social: { instagram: '#', facebook: '#' },
 }

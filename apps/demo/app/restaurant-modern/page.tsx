@@ -37,7 +37,7 @@ const siteConfig: SiteConfig = {
   },
   contact: {
     phone: '+44 20 7946 0311',
-    email: 'reservations@nori-london.com',
+    email: 'reservations@nori-london.example',
     whatsapp: '+442079460311',
     address: '18 Heddon Street, London W1B 4BG',
     coordinates: { lat: 51.5113, lng: -0.1406 },
@@ -367,25 +367,11 @@ const galleryImages: GalleryImage[] = [
     category: 'Interior',
   },
   {
-    src: 'https://images.unsplash.com/photo-1559410545-0bdcd187e0a6?w=800&h=600&fit=crop',
-    alt: 'Chef at the counter',
-    width: 800,
-    height: 600,
-    category: 'Kitchen',
-  },
-  {
     src: 'https://images.unsplash.com/photo-1551218808-94e220e084d2?w=800&h=600&fit=crop',
     alt: 'Matcha dessert plating',
     width: 800,
     height: 600,
     category: 'Food',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&h=600&fit=crop',
-    alt: 'Black ceramic tableware',
-    width: 800,
-    height: 600,
-    category: 'Interior',
   },
   {
     src: 'https://images.unsplash.com/photo-1574484284002-952d92456975?w=800&h=600&fit=crop',
@@ -676,7 +662,7 @@ const noriJsonLd = {
   description: 'Omakase and seasonal kaiseki in the heart of Mayfair. NORI redefines Japanese fine dining with an emphasis on precision, provenance, and restraint.',
   url: 'https://nori-london.example.com',
   telephone: '+44 20 7946 0311',
-  email: 'reservations@nori-london.com',
+  email: 'reservations@nori-london.example',
   servesCuisine: 'Japanese',
   address: {
     '@type': 'PostalAddress',

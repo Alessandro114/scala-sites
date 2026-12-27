@@ -43,7 +43,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.midnight, accentColor: C.amber },
   contact: {
     phone: '+44 1608 643 218',
-    email: 'hello@starfieldcamping.com',
+    email: 'hello@starfieldcamping.example',
     whatsapp: '+441608643218',
     address: 'Starfield Farm, Bourton Road, Chipping Norton, Oxfordshire OX7 6SA',
     coordinates: { lat: 51.9387, lng: -1.5424 },
@@ -219,7 +219,7 @@ const jsonLd = {
   description: 'Award-winning campsite in the Cotswolds — tent pitches, glamping, shepherd\'s huts, and campervan hookups.',
   url: 'https://starfieldcamping.example.com',
   telephone: '+44 1608 643 218',
-  email: 'hello@starfieldcamping.com',
+  email: 'hello@starfieldcamping.example',
   priceRange: '£',
   image: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=1200&h=630&fit=crop',
   address: { '@type': 'PostalAddress', streetAddress: 'Starfield Farm, Bourton Road', addressLocality: 'Chipping Norton', postalCode: 'OX7 6SA', addressCountry: 'GB' },

@@ -53,7 +53,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.navy, accentColor: C.blue },
   contact: {
     phone: '+44 20 7946 5500',
-    email: 'hello@spinalaxis.com',
+    email: 'hello@spinalaxis.example',
     whatsapp: '+442079465500',
     address: '32 Wimpole Street, London W1G 8YN',
     coordinates: { lat: 51.52, lng: -0.149 },
@@ -167,7 +167,7 @@ const jsonLd = {
   description: 'GCC-registered chiropractic clinic in London. Back pain, neck pain, sciatica, headaches, and sports injuries.',
   url: 'https://spinalaxis.example.com',
   telephone: '+44 20 7946 5500',
-  email: 'hello@spinalaxis.com',
+  email: 'hello@spinalaxis.example',
   address: { '@type': 'PostalAddress', streetAddress: '32 Wimpole Street', addressLocality: 'London', postalCode: 'W1G 8YN', addressCountry: 'GB' },
   geo: { '@type': 'GeoCoordinates', latitude: 51.52, longitude: -0.149 },
   priceRange: '££',

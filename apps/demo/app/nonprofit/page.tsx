@@ -41,7 +41,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.amber, accentColor: C.impactRed },
   contact: {
     phone: '+44 20 7946 0200',
-    email: 'hello@brightfutures.org',
+    email: 'hello@brightfutures.example',
     whatsapp: '+442079460200',
     address: '88 Old Street, London EC1V 9AX',
     coordinates: { lat: 51.5262, lng: -0.0880 },
@@ -210,7 +210,7 @@ const nonprofitJsonLd = {
   description: 'Community charity empowering people through education, health, environment, and community programs.',
   url: 'https://brightfutures.example.org',
   telephone: '+44 20 7946 0200',
-  email: 'hello@brightfutures.org',
+  email: 'hello@brightfutures.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '88 Old Street',

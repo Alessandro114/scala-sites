@@ -21,7 +21,7 @@ const siteConfig: SiteConfig = {
   },
   contact: {
     phone: '+44 20 7946 0382',
-    email: 'hello@orbitdigital.example.com',
+    email: 'hello@orbitdigital.example.example',
     whatsapp: '+442079460382',
     address: '14 Ingestre Place, Soho, London W1F 0JL',
     coordinates: { lat: 51.5133, lng: -0.1367 },
@@ -674,7 +674,7 @@ const agencyJsonLd = {
   description: 'Award-winning digital marketing agency in Soho. Paid media, SEO, brand strategy, and creative production for ambitious brands.',
   url: 'https://orbitdigital.example.com',
   telephone: '+44 20 7946 0382',
-  email: 'hello@orbitdigital.example.com',
+  email: 'hello@orbitdigital.example.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '14 Ingestre Place, Soho',

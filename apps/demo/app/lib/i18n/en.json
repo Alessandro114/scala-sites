@@ -34,7 +34,8 @@
     "cat.Travel": "Travel",
     "cat.Retail": "Retail",
     "cat.Community": "Community",
-    "search.placeholder": "Search by trade: bakery, vet, hotel…"
+    "search.placeholder": "Search by trade: bakery, vet, hotel…",
+    "gallery.all": "All {n} templates on GitHub"
   },
   "tag": {
     "restaurant": "Classic restaurant with bookings & menu",

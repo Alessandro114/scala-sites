@@ -309,7 +309,7 @@ const siteConfig = {
   name: 'Harley Health Clinic',
   tagline: 'Expert private healthcare in the heart of London',
   phone: '+44 20 7946 0800',
-  email: 'appointments@harleyhealth.example.com',
+  email: 'appointments@harleyhealth.example.example',
   address: '45 Harley Street, London W1G 8QR',
   social: { instagram: '#', facebook: '#' },
 }
@@ -320,7 +320,7 @@ const clinicJsonLd = {
   name: 'Harley Health Clinic',
   description: 'Expert private healthcare in the heart of London. Same-day appointments available. All major insurers accepted.',
   telephone: '+44 20 7946 0800',
-  email: 'appointments@harleyhealth.example.com',
+  email: 'appointments@harleyhealth.example.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '45 Harley Street',

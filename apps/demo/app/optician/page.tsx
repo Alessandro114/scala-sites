@@ -43,7 +43,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.navy, accentColor: C.gold },
   contact: {
     phone: '+44 20 7123 4567',
-    email: 'hello@clearvision.example.com',
+    email: 'hello@clearvision.example.example',
     whatsapp: '+442071234567',
     address: '14 Kensington High Street, London W8 4PT',
     coordinates: { lat: 51.5008, lng: -0.1929 },
@@ -249,7 +249,7 @@ const localBusinessJsonLd = {
   description: 'Expert eye care — comprehensive eye exams, designer frames, contact lenses, and emergency eye care in London.',
   url: 'https://clearvision.example.com',
   telephone: '+44 20 7123 4567',
-  email: 'hello@clearvision.example.com',
+  email: 'hello@clearvision.example.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '14 Kensington High Street',

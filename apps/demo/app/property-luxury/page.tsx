@@ -53,7 +53,7 @@ const featuredProperties = [
     area: 'Mayfair',
     price: '£32,000/month',
     beds: 4, baths: 4, sqft: '3,444',
-    image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&h=600&fit=crop',
+    image: 'https://images.unsplash.com/photo-1560448204-603b3fc33ddc?w=900&h=600&fit=crop',
   },
   {
     id: '5',
@@ -103,7 +103,7 @@ const siteConfig = {
   name: 'Mayfair & Partners',
   tagline: 'Ultra-Prime Real Estate — Prime Central London Since 1987',
   phone: '+44 20 7493 8000',
-  email: 'prime@mayfairandpartners.com',
+  email: 'prime@mayfairandpartners.example',
   address: '40 Berkeley Square, Mayfair, London W1J 5AL',
   social: { instagram: '#', facebook: '#' },
 }
@@ -736,7 +736,7 @@ const propertyJsonLd = {
   name: 'Mayfair & Partners',
   description: 'Ultra-Prime Real Estate Since 1987. Discreet sales, lettings, and property management for prime central London.',
   telephone: '+44 20 7493 8000',
-  email: 'prime@mayfairandpartners.com',
+  email: 'prime@mayfairandpartners.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '40 Berkeley Square',

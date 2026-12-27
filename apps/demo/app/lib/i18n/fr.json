@@ -34,7 +34,8 @@
     "cat.Travel": "Voyages",
     "cat.Retail": "Commerce",
     "cat.Community": "Communauté",
-    "search.placeholder": "Rechercher un métier : bakery, vet, hotel…"
+    "search.placeholder": "Rechercher un métier : bakery, vet, hotel…",
+    "gallery.all": "Les {n} modèles sur GitHub"
   },
   "tag": {
     "restaurant": "Restaurant classique avec réservations et carte",

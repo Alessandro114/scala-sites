@@ -40,7 +40,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.navy, accentColor: C.orange },
   contact: {
     phone: '+44 20 3456 7890',
-    email: 'info@swiftplumbing.com',
+    email: 'info@swiftplumbing.example',
     whatsapp: '+442034567890',
     address: '18 Tooley Street, Bermondsey, London SE1 2TH',
     coordinates: { lat: 51.5045, lng: -0.0865 },
@@ -1322,9 +1322,9 @@ export default function PlumberOSDemoPage() {
                 },
                 {
                   label: 'Email',
-                  value: 'info@swiftplumbing.com',
+                  value: 'info@swiftplumbing.example',
                   sub: 'For quotes and non-urgent enquiries',
-                  href: 'mailto:info@swiftplumbing.com',
+                  href: 'mailto:info@swiftplumbing.example',
                 },
               ].map((contact) => (
                 <a

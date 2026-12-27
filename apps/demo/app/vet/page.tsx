@@ -183,7 +183,7 @@ const siteConfig = {
   name: 'Pawsitive Care Veterinary',
   tagline: 'Caring for your family — paws and all',
   phone: '+44 20 8332 5500',
-  email: 'hello@pawsitivecarevet.co.uk',
+  email: 'hello@pawsitivecarevet.example',
   address: '22 Richmond Road, London TW1 3AB',
   social: { instagram: '#', facebook: '#' },
 }
@@ -197,7 +197,7 @@ const vetLocalBusinessJsonLd = {
   description: 'Expert veterinary care in Richmond — routine check-ups to complex surgery, 24/7 emergency service.',
   url: 'https://pawsitivecarevet.example.com',
   telephone: '+44 20 8332 5500',
-  email: 'hello@pawsitivecarevet.co.uk',
+  email: 'hello@pawsitivecarevet.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '22 Richmond Road',

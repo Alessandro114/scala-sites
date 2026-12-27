@@ -35,7 +35,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.black, accentColor: C.blood },
   contact: {
     phone: '+44 20 7946 0333',
-    email: 'studio@inkwell.example.com',
+    email: 'studio@inkwell.example.example',
     whatsapp: '+442079460333',
     address: '14 Coldharbour Lane, Brixton, London SE5 9NR',
     coordinates: { lat: 51.4628, lng: -0.1063 },

@@ -55,7 +55,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.ink, accentColor: C.leather },
   contact: {
     phone: '+44 20 7234 5678',
-    email: 'hello@chapterandverse.com',
+    email: 'hello@chapterandverse.example',
     whatsapp: '+442072345678',
     address: '22 Museum Street, Bloomsbury, London WC1A 1JT',
     coordinates: { lat: 51.5193, lng: -0.1256 },
@@ -108,7 +108,7 @@ const localBusinessJsonLd = {
   description: 'Independent bookshop in Bloomsbury, London. Est. 1985. 20,000+ titles, book club, author events, café.',
   url: 'https://chapterandverse.example.com',
   telephone: '+44 20 7234 5678',
-  email: 'hello@chapterandverse.com',
+  email: 'hello@chapterandverse.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '22 Museum Street',
@@ -789,7 +789,7 @@ export default function BookOSDemoPage() {
               {[
                 { label: 'Address', value: '22 Museum Street, Bloomsbury, London WC1A 1JT' },
                 { label: 'Phone', value: '+44 20 7234 5678' },
-                { label: 'Email', value: 'hello@chapterandverse.com' },
+                { label: 'Email', value: 'hello@chapterandverse.example' },
                 { label: 'Hours', value: 'Mon–Sat 09:00–19:00 · Sun 11:00–17:00' },
               ].map((info) => (
                 <div key={info.label} className="flex gap-4 items-start">

@@ -46,7 +46,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.charcoal, accentColor: C.gold },
   contact: {
     phone: '+39 02 1234 5678',
-    email: 'segreteria@notaioferretti.it',
+    email: 'segreteria@notaioferretti.example',
     whatsapp: '+390212345678',
     address: 'Via Montenapoleone 12, 20121 Milano',
     coordinates: { lat: 45.4654, lng: 9.1859 },
@@ -126,7 +126,7 @@ const notaryJsonLd = {
   description: 'Studio notarile a Milano. Atti immobiliari, successioni, costituzione societaria.',
   url: 'https://notaioferretti.example.com',
   telephone: '+39 02 1234 5678',
-  email: 'segreteria@notaioferretti.it',
+  email: 'segreteria@notaioferretti.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Via Montenapoleone 12',
@@ -532,7 +532,7 @@ export default function NotaryPage() {
               {[
                 { label: 'Orari', detail: 'Lun–Ven 09:00–18:00' },
                 { label: 'Telefono', detail: '+39 02 1234 5678' },
-                { label: 'Email', detail: 'segreteria@notaioferretti.it' },
+                { label: 'Email', detail: 'segreteria@notaioferretti.example' },
                 { label: 'Lingue', detail: 'Italiano · English · Français' },
               ].map((info) => (
                 <div key={info.label} className="flex gap-4 items-start">

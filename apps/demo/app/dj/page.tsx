@@ -54,7 +54,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.cyan, accentColor: C.magenta },
   contact: {
     phone: '+44 7700 900123',
-    email: 'book@djnexus.com',
+    email: 'book@djnexus.example',
     whatsapp: '+447700900123',
     address: 'London, UK (available UK-wide + international)',
     coordinates: { lat: 51.5074, lng: -0.1278 },
@@ -136,7 +136,7 @@ const localBusinessJsonLd = {
   description: 'Professional DJ based in London available for clubs, weddings, corporate events and festivals.',
   url: 'https://djnexus.example.com',
   telephone: '+44 7700 900123',
-  email: 'book@djnexus.com',
+  email: 'book@djnexus.example',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'London',

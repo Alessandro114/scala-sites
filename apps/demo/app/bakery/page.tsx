@@ -39,7 +39,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.chocolate, accentColor: C.golden },
   contact: {
     phone: '+44 20 7946 0321',
-    email: 'hello@lamaisondupain.com',
+    email: 'hello@lamaisondupain.example',
     whatsapp: '+442079460321',
     address: '18 Marylebone Lane, London W1U 2PF',
     coordinates: { lat: 51.5183, lng: -0.1502 },
@@ -279,7 +279,7 @@ const bakeryJsonLd = {
   description: 'Artisan bakery baking fresh sourdoughs, croissants, and celebration cakes daily since 1962.',
   url: 'https://lamaisondupain.example.com',
   telephone: '+44 20 7946 0321',
-  email: 'hello@lamaisondupain.com',
+  email: 'hello@lamaisondupain.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '18 Marylebone Lane',
@@ -511,16 +511,6 @@ export default function BakeryPage() {
               className="steam-wisp"
               style={{ width: 10, height: 20, marginBottom: 8, animationDelay: '1.6s' }}
             />
-            <div
-              style={{
-                marginLeft: 8,
-                fontSize: '2.5rem',
-                lineHeight: 1,
-                filter: 'drop-shadow(0 4px 8px rgba(201,148,26,0.3))',
-              }}
-            >
-              🍞
-            </div>
           </div>
 
           <div className="anim-fade-up anim-delay-4 flex flex-wrap gap-4">

@@ -34,7 +34,8 @@
     "cat.Travel": "Viagens",
     "cat.Retail": "Comércio",
     "cat.Community": "Comunidade",
-    "search.placeholder": "Pesquise por ofício: bakery, vet, hotel…"
+    "search.placeholder": "Pesquise por ofício: bakery, vet, hotel…",
+    "gallery.all": "Todos os {n} modelos no GitHub"
   },
   "tag": {
     "restaurant": "Restaurante clássico com reservas e ementa",

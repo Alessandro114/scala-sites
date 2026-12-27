@@ -19,7 +19,7 @@ const localBusinessJsonLd = {
   description: 'ICAEW and ACCA chartered accountants at Canary Wharf. Tax planning, business advisory, annual accounts, payroll, VAT and company formation.',
   url: 'https://sterlingandcole.example.com',
   telephone: '+44 20 7418 8200',
-  email: 'enquiries@sterlingandcole.com',
+  email: 'enquiries@sterlingandcole.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'One Canada Square',
@@ -90,7 +90,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: '#1e3a5f', accentColor: '#c9a84c' },
   contact: {
     phone: '+44 20 7418 8200',
-    email: 'enquiries@sterlingandcole.com',
+    email: 'enquiries@sterlingandcole.example',
     whatsapp: '+442074188200',
     address: 'One Canada Square, Canary Wharf, London E14 5AB',
     coordinates: { lat: 51.5055, lng: -0.0194 },

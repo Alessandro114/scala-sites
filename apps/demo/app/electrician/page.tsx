@@ -43,7 +43,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.black, accentColor: C.blue },
   contact: {
     phone: '+44 800 123 4567',
-    email: 'jobs@voltpro.example.com',
+    email: 'jobs@voltpro.example.example',
     whatsapp: '+448001234567',
     address: '22 Industrial Way, Manchester M12 6FT',
     coordinates: { lat: 53.4808, lng: -2.2426 },
@@ -160,7 +160,7 @@ const localBusinessJsonLd = {
   description: 'NICEIC approved electricians in Manchester. Rewiring, fuse box upgrades, EV charger installation, fire alarms, and 24/7 emergency call-out.',
   url: 'https://voltpro.example.com',
   telephone: '+44 800 123 4567',
-  email: 'jobs@voltpro.example.com',
+  email: 'jobs@voltpro.example.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '22 Industrial Way',

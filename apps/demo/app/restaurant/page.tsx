@@ -42,7 +42,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.dark, accentColor: C.amber },
   contact: {
     phone: '+44 20 7946 0958',
-    email: 'info@thegardenkitchen.com',
+    email: 'info@thegardenkitchen.example',
     whatsapp: '+442079460958',
     address: '42 Neal Street, Mayfair, London W1K 3PS',
     coordinates: { lat: 51.5094, lng: -0.1478 },
@@ -300,7 +300,7 @@ const restaurantJsonLd = {
   description: 'Traditional Italian cuisine in the heart of Mayfair, London.',
   url: 'https://thegardenkitchen.example.com',
   telephone: '+44 20 7946 0958',
-  email: 'info@thegardenkitchen.com',
+  email: 'info@thegardenkitchen.example',
   servesCuisine: 'Italian',
   address: {
     '@type': 'PostalAddress',

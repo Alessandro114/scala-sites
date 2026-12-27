@@ -51,7 +51,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.ink, accentColor: C.cyan },
   contact: {
     phone: '+44 20 7890 1234',
-    email: 'orders@chromapress.com',
+    email: 'orders@chromapress.example',
     whatsapp: '+442078901234',
     address: '28 Whitechapel Road, London E1 1EW',
     coordinates: { lat: 51.5175, lng: -0.0680 },
@@ -104,7 +104,7 @@ const localBusinessJsonLd = {
   description: 'Professional printing services for business cards, flyers, brochures, banners, and packaging.',
   url: 'https://chromapress.example.com',
   telephone: '+44 20 7890 1234',
-  email: 'orders@chromapress.com',
+  email: 'orders@chromapress.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '28 Whitechapel Road',
@@ -660,7 +660,7 @@ export default function PrintOSDemoPage() {
             <div className="space-y-5">
               {[
                 { label: 'Phone', value: '+44 20 7890 1234' },
-                { label: 'Email', value: 'orders@chromapress.com' },
+                { label: 'Email', value: 'orders@chromapress.example' },
                 { label: 'Studio', value: '28 Whitechapel Road, London E1 1EW' },
                 { label: 'Hours', value: 'Mon–Fri 08:00–18:00 · Sat 09:00–14:00' },
               ].map((info) => (

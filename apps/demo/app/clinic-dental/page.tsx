@@ -27,7 +27,7 @@ const siteConfig: SiteConfig = {
   },
   contact: {
     phone: '+44 20 7946 0593',
-    email: 'hello@smilestudio.example.com',
+    email: 'hello@smilestudio.example.example',
     whatsapp: '+442079460593',
     address: '48 King\'s Road, Chelsea, London SW3 4UD',
     coordinates: { lat: 51.4876, lng: -0.1679 },
@@ -365,7 +365,7 @@ export default function ClinicDentalDemo() {
               description: 'Modern dentistry in Chelsea. GDC registered, 0% finance, same-day emergency appointments.',
               url: 'https://smilestudio.example.com',
               telephone: '+44 20 7946 0593',
-              email: 'hello@smilestudio.example.com',
+              email: 'hello@smilestudio.example.example',
               address: {
                 '@type': 'PostalAddress',
                 streetAddress: "48 King's Road",

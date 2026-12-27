@@ -1,9 +1,8 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
 
-import { verticals, CATEGORIES, type Category } from './lib/catalog'
+import { verticals, featured } from './lib/catalog'
 import { tagline } from './lib/i18n'
 import { useLang } from './components/lang-provider'
 import { LangSwitcher } from './components/lang-switcher'
@@ -12,15 +11,6 @@ import { EcosystemBar } from './components/ecosystem-bar'
 
 export default function HomeClient() {
   const { lang, t } = useLang()
-  const [active, setActive] = useState<Category>('All')
-
-  const [query, setQuery] = useState('')
-  const q = query.trim().toLowerCase()
-
-  const filtered = verticals.filter((v) =>
-    (active === 'All' || v.category === active) &&
-    (!q || `${v.name} ${v.slug} ${v.category} ${v.tagline} ${tagline(lang, v.slug, v.tagline)}`.toLowerCase().includes(q)))
-
   return (
     <div className="min-h-screen" style={{ background: '#0B1120' }}>
       {/* ── NAV ── */}
@@ -29,7 +19,7 @@ export default function HomeClient() {
         <div className="flex items-center gap-3">
           <div className="w-7 h-7 rounded-lg flex items-center justify-center text-[#0B1120] text-xs font-bold"
             style={{ background: 'linear-gradient(135deg,#D4AF37,#E6C24A)' }}>S</div>
-          <span className="text-white font-semibold tracking-tight whitespace-nowrap">S.C.A.L.A. Sites</span>
+          <span className="text-white font-semibold tracking-tight whitespace-nowrap"><span className="hidden min-[420px]:inline">S.C.A.L.A. </span>Sites</span>
         </div>
         <div className="flex items-center gap-4">
           <a href="https://get-scala.com" target="_blank" rel="noopener noreferrer"
@@ -60,51 +50,17 @@ export default function HomeClient() {
       <header className="pt-28 pb-10 px-4 sm:px-6 text-center">
         <div className="max-w-3xl mx-auto">
           <h1 className="text-4xl sm:text-6xl font-extrabold text-white leading-tight mb-5" style={{ letterSpacing: '-0.03em' }}>
-            <span className="block">{t('hero.title1', { n: verticals.length })}</span>
+            <span className="block">{t('hero.title1', { n: featured.length })}</span>
             <span className="block" style={{ color: '#D4AF37' }}>{t('hero.title2')}</span>
           </h1>
           <p className="text-base sm:text-lg mb-8" style={{ color: '#CBD5E1', lineHeight: 1.7 }}>{t('hero.sub')}</p>
-          <label htmlFor="tpl-search" className="block text-sm font-semibold text-left mb-2" style={{ color: '#E2E8F0' }}>
-            {t('search.placeholder')}
-          </label>
-          <input
-            id="tpl-search"
-            type="search"
-            value={query}
-            maxLength={60}
-            onChange={(e) => setQuery(e.target.value)}
-            className="w-full min-h-[52px] rounded-xl px-4 text-base text-white outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
-            style={{ background: '#111827', border: '1px solid #475569' }}
-          />
         </div>
       </header>
-
-      {/* ── FILTERS: wrap, so none is hidden off screen ── */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap justify-center gap-2" role="group" aria-label={t('filter.all')}>
-        {CATEGORIES.map((cat) => {
-          const isActive = active === cat
-          return (
-            <button
-              key={cat}
-              type="button"
-              aria-pressed={isActive}
-              onClick={() => setActive(cat)}
-              className="min-h-[44px] px-4 rounded-full text-sm font-semibold"
-              style={isActive
-                ? { background: '#D4AF37', color: '#0B1120', border: '1px solid #D4AF37' }
-                : { background: 'transparent', color: '#E2E8F0', border: '1px solid #475569' }}
-            >
-              {cat === 'All' ? t('filter.all') : t(`cat.${cat}`)}
-              <span className="ml-2">{cat === 'All' ? verticals.length : verticals.filter((v) => v.category === cat).length}</span>
-            </button>
-          )
-        })}
-      </div>
 
       {/* ── GRID ── */}
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((v, i) => (
+          {featured.map((v, i) => (
             <Link
               key={v.slug}
               href={v.slug}
@@ -124,9 +80,13 @@ export default function HomeClient() {
           ))}
         </div>
 
-        {filtered.length === 0 && (
-          <div className="text-center py-24" role="status" style={{ color: '#CBD5E1' }}>{t('filter.empty')}</div>
-        )}
+        <p className="text-center mt-10">
+          <a href="https://github.com/Alessandro114/scala-sites" target="_blank" rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] items-center rounded-xl px-6 text-sm font-semibold"
+            style={{ border: '1px solid #475569', color: '#E2E8F0' }}>
+            {t('gallery.all', { n: verticals.length })}
+          </a>
+        </p>
       </main>
 
       {/* ── PLATFORM BANNER ── */}

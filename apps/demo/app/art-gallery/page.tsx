@@ -37,7 +37,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.frameBlack, accentColor: C.accentRed },
   contact: {
     phone: '+44 20 7946 0811',
-    email: 'visit@meridiangallery.com',
+    email: 'visit@meridiangallery.example',
     whatsapp: '+442079460811',
     address: '24 Davies Street, Mayfair, London W1K 3DB',
     coordinates: { lat: 51.5119, lng: -0.1481 },
@@ -225,7 +225,7 @@ const galleryJsonLd = {
   description: 'Contemporary art gallery in Mayfair, London. Exhibitions, permanent collection, workshops, and events.',
   url: 'https://meridiangallery.example.com',
   telephone: '+44 20 7946 0811',
-  email: 'visit@meridiangallery.com',
+  email: 'visit@meridiangallery.example',
   image: 'https://images.unsplash.com/photo-1501472312651-726afe119ff1?w=1200&h=630&fit=crop',
   address: {
     '@type': 'PostalAddress',

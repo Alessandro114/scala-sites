@@ -37,7 +37,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.ocean, accentColor: C.turquoise },
   contact: {
     phone: '+44 20 7946 0112',
-    email: 'info@aquaclearpools.com',
+    email: 'info@aquaclearpools.example',
     whatsapp: '+442079460112',
     address: '18 Riverside Drive, Richmond, London TW9 1EH',
     coordinates: { lat: 51.4613, lng: -0.3037 },
@@ -184,7 +184,7 @@ const businessJsonLd = {
   description: 'Professional pool cleaning, chemical balancing, equipment repair and renovation services in London and Surrey.',
   url: 'https://aquaclearpools.example.com',
   telephone: '+44 20 7946 0112',
-  email: 'info@aquaclearpools.com',
+  email: 'info@aquaclearpools.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '18 Riverside Drive',

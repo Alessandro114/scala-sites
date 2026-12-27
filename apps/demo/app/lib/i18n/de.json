@@ -34,7 +34,8 @@
     "cat.Travel": "Reisen",
     "cat.Retail": "Einzelhandel",
     "cat.Community": "Gemeinschaft",
-    "search.placeholder": "Nach Branche suchen: bakery, vet, hotel…"
+    "search.placeholder": "Nach Branche suchen: bakery, vet, hotel…",
+    "gallery.all": "Alle {n} Vorlagen auf GitHub"
   },
   "tag": {
     "restaurant": "Klassisches Restaurant mit Reservierung und Speisekarte",

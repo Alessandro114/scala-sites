@@ -53,7 +53,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.navy, accentColor: C.yellow },
   contact: {
     phone: '+44 20 7946 3344',
-    email: 'hello@brightpath.com',
+    email: 'hello@brightpath.example',
     whatsapp: '+442079463344',
     address: '12 Scholar Street, Bloomsbury, London WC1A 1AA',
     coordinates: { lat: 51.5204, lng: -0.1265 },
@@ -142,7 +142,7 @@ const localBusinessJsonLd = {
   description: 'Expert 1-to-1 tutoring for all subjects and ages in London.',
   url: 'https://brightpath.example.com',
   telephone: '+44 20 7946 3344',
-  email: 'hello@brightpath.com',
+  email: 'hello@brightpath.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '12 Scholar Street, Bloomsbury',
@@ -271,45 +271,6 @@ export default function TutorOSPage() {
           className="absolute top-0 bottom-0 pointer-events-none hidden md:block"
           style={{ left: '7.5%', width: 2, backgroundColor: `${C.red}55` }}
         />
-
-        {/* Floating subject pills */}
-        {[
-          { text: 'Maths', top: '12%', right: '12%', color: C.navy, r: '-5deg', r2: '3deg' },
-          { text: 'English', top: '25%', right: '5%', color: C.red, r: '4deg', r2: '-2deg' },
-          { text: 'Physics', top: '65%', right: '15%', color: C.navyLight, r: '-3deg', r2: '5deg' },
-          { text: 'French', top: '80%', right: '4%', color: C.navy, r: '6deg', r2: '-4deg' },
-          { text: '11+ Prep', top: '40%', right: '8%', color: C.red, r: '-7deg', r2: '2deg' },
-        ].map((pill, i) => (
-          <div
-            key={i}
-            className="absolute pointer-events-none hidden md:block px-4 py-2 rounded font-bold text-sm shadow-md"
-            style={{
-              top: pill.top,
-              right: pill.right,
-              backgroundColor: pill.color,
-              color: C.white,
-              animation: `subject-float ${4 + i * 0.5}s ${i * 0.4}s ease-in-out infinite`,
-              ['--r' as string]: pill.r,
-              ['--r2' as string]: pill.r2,
-            }}
-          >
-            {pill.text}
-          </div>
-        ))}
-
-        {/* Pencil decorative */}
-        <div
-          className="absolute pointer-events-none hidden md:block"
-          style={{
-            right: '28%',
-            top: '10%',
-            fontSize: 80,
-            transform: 'rotate(-20deg)',
-            animation: 'pencil-bob 3s ease-in-out infinite',
-          }}
-        >
-          ✏️
-        </div>
 
         <div className="max-w-7xl mx-auto px-6 md:px-24 relative z-10 w-full">
           {/* Subject floating pills (mobile) */}
