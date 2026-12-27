@@ -19,7 +19,7 @@ const localBusinessJsonLd = {
   description: 'Professional luxury cleaning for Knightsbridge, Chelsea, and Kensington. Fully vetted, insured, and trusted by 2,400+ London households.',
   url: 'https://pristine-cleaning.example.com',
   telephone: '+44 20 7589 4400',
-  email: 'hello@pristine-cleaning.example.example',
+  email: 'hello@pristine-cleaning.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '18 Brompton Road',
@@ -235,7 +235,7 @@ const siteConfig = {
   name: 'Pristine — Luxury Home & Office Cleaning',
   tagline: 'Impeccable cleaning for London\'s finest homes',
   phone: '+44 20 7589 4400',
-  email: 'hello@pristine-cleaning.example.example',
+  email: 'hello@pristine-cleaning.example',
   address: '18 Brompton Road, Knightsbridge, London SW3 1HX',
   social: { instagram: '#', facebook: '#' },
 }

@@ -41,7 +41,7 @@ export function MenuSection({ categories, locale = 'en', currency = 'EUR', showI
         <h2 className="text-4xl font-bold text-center mb-4">{t('menu.title', locale)}</h2>
 
         {/* Category tabs */}
-        <div className="flex overflow-x-auto gap-2 justify-center mb-6 pb-2">
+        <div className="flex flex-wrap gap-2 justify-center mb-6 pb-2">
           {sortedCategories.map(cat => (
             <button
               key={cat.id}

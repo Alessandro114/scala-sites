@@ -22,7 +22,7 @@ const localBusinessJsonLd = {
   description: 'Premium cars, transparent pricing, expert service on Brompton Road, London.',
   url: 'https://kensingtonmotors.example.com',
   telephone: '+44 20 7946 0320',
-  email: 'enquiries@kensingtonmotors.example.example',
+  email: 'enquiries@kensingtonmotors.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '120 Brompton Road',
@@ -133,7 +133,7 @@ const siteConfig = {
   name: 'Kensington Motors',
   tagline: 'Premium cars. Transparent pricing. Expert service.',
   phone: '+44 20 7946 0320',
-  email: 'enquiries@kensingtonmotors.example.example',
+  email: 'enquiries@kensingtonmotors.example',
   address: '120 Brompton Road, London SW3 1JJ',
   social: { instagram: '#', facebook: '#' },
 }
@@ -339,7 +339,7 @@ function AutoHero() {
         }}
       >
         {/* Left: copy */}
-        <div>
+        <div style={{ minWidth: 0 }}>
           <p
             style={{
               color: 'rgba(201,168,76,0.7)',
@@ -472,6 +472,7 @@ function AutoHero() {
           <div
             style={{
               display: 'flex',
+              flexWrap: 'wrap',
               gap: '0',
               borderTop: '1px solid rgba(201,168,76,0.12)',
               paddingTop: '24px',

@@ -89,7 +89,7 @@ const testimonials = [
   },
   {
     quote: 'Sebastian structured the acquisition of our London portfolio — six properties across Mayfair and Knightsbridge — with flawless coordination. He understood our privacy requirements without a single briefing note.',
-    name: 'Nadia Al-Fayed',
+    name: 'Nadia Farouk',
     detail: 'Acquired: £47m Portfolio, 6 Properties',
   },
   {
@@ -554,7 +554,7 @@ function ServicesBento() {
         </div>
 
         {/* Bento grid */}
-        <div className="bento-grid stagger-children">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 stagger-children">
           {services.map((s) => (
             <div
               key={s.title}
@@ -663,6 +663,7 @@ function TestimonialsStacked() {
                 >
                   {t.name}
                 </p>
+                <p className="text-xs" style={{ color: C.charcoal }}>Sample review</p>
                 <p className="text-xs tracking-wide" style={{ color: C.gold }}>
                   {t.detail}
                 </p>
@@ -714,7 +715,7 @@ function ConsultationBooking() {
 
           {/* Right widget */}
           <div className="reveal-right">
-            <BookingWidget
+            <BookingWidget accentColor="#6b5520"
               locale="en"
               showGuestCount={false}
               accentColor={C.gold}

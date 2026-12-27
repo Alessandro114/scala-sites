@@ -637,7 +637,7 @@ function BookingSection() {
             </div>
           </div>
           <div>
-            <BookingWidget
+            <BookingWidget accentColor="#7a5c10"
               locale="en"
               slots={mockSlots}
               socialProof={{ count: 128, label: 'covers reserved this week' }}

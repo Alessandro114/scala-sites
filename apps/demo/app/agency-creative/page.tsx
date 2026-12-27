@@ -27,7 +27,7 @@ const siteConfig: SiteConfig = {
   },
   contact: {
     phone: '+44 20 7946 0570',
-    email: 'hello@fluxcreative.example.example',
+    email: 'hello@fluxcreative.example',
     whatsapp: '+442079460570',
     address: '32 Charlotte Street, Fitzrovia, London W1T 2NB',
     coordinates: { lat: 51.5198, lng: -0.1356 },
@@ -484,7 +484,7 @@ const fluxJsonLd = {
   description: 'Independent brand and content agency in Fitzrovia. We build distinctive brand identities, run retainer content programmes, and deliver creative direction that converts.',
   url: 'https://fluxcreative.example.com',
   telephone: '+44 20 7946 0570',
-  email: 'hello@fluxcreative.example.example',
+  email: 'hello@fluxcreative.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '32 Charlotte Street, Fitzrovia',

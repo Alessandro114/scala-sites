@@ -1158,7 +1158,7 @@ export default function BakeryPage() {
             ))}
           </div>
           <div>
-            <BookingWidget
+            <BookingWidget accentColor="#5a3015"
               locale="en"
               slots={mockSlots}
               socialProof={{ count: 142, label: 'cake consultations this season' }}

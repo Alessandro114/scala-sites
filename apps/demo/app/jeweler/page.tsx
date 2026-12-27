@@ -36,7 +36,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.black, accentColor: C.gold },
   contact: {
     phone: '+44 20 7946 0202',
-    email: 'studio@lumiere-jewels.example.example',
+    email: 'studio@lumiere-jewels.example',
     whatsapp: '+442079460202',
     address: '22 Bruton Street, Mayfair, London W1J 6QA',
     coordinates: { lat: 51.5117, lng: -0.1468 },

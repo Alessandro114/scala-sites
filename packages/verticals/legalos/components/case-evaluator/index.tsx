@@ -332,7 +332,8 @@ export function CaseEvaluator({
                     fontSize: '0.65rem',
                     fontWeight: i === step ? 700 : 400,
                     color: i === step ? 'var(--color-text)' : 'var(--color-text-muted)',
-                    whiteSpace: 'nowrap',
+                    textAlign: 'center',
+                    maxWidth: '4.5rem',
                   }}
                 >
                   {label}
@@ -341,7 +342,7 @@ export function CaseEvaluator({
               {i < STEPS.length - 1 && (
                 <div
                   style={{
-                    width: '60px',
+                    width: 'clamp(8px, 4vw, 60px)',
                     height: '2px',
                     background: i < step ? 'var(--color-primary)' : 'var(--color-border)',
                     margin: '0 4px',

@@ -623,7 +623,7 @@ export default function BookOSDemoPage() {
                 key={event.title}
                 className="reveal-up rounded-xl p-7 cursor-pointer group transition-all duration-300"
                 style={{
-                  backgroundColor: C.leather ?? C.inkMid,
+                  backgroundColor: '#3a1d07',
                   border: `1px solid ${event.col}33`,
                   animationDelay: `${i * 0.1}s`,
                 }}
@@ -632,19 +632,19 @@ export default function BookOSDemoPage() {
               >
                 <div className="flex justify-between items-start mb-5">
                   <div>
-                    <div className="text-xs tracking-widest uppercase mb-1" style={{ color: event.col }}>{event.type}</div>
+                    <div className="text-xs tracking-widest uppercase mb-1" style={{ color: '#ffd9a8' }}>{event.type}</div>
                     <div className="text-sm font-bold" style={S.white}>{event.date} · {event.time}</div>
                   </div>
                   <span
                     className="text-[10px] tracking-widest uppercase px-2 py-1 rounded-full flex-shrink-0"
-                    style={{ backgroundColor: `${event.col}22`, color: event.col }}
+                    style={{ backgroundColor: 'rgba(255,255,255,0.1)', color: '#ffd9a8' }}
                   >
                     {event.seats}
                   </span>
                 </div>
                 <h3 className="text-base font-semibold serif mb-3" style={S.white}>{event.title}</h3>
-                <p className="text-sm leading-relaxed" style={{ color: `${C.white}66` }}>{event.desc}</p>
-                <div className="mt-6 text-xs tracking-widest uppercase font-semibold transition-colors duration-300" style={{ color: event.col }}>
+                <p className="text-sm leading-relaxed" style={{ color: '#f5ede1' }}>{event.desc}</p>
+                <div className="mt-6 text-xs tracking-widest uppercase font-semibold transition-colors duration-300" style={{ color: '#ffd9a8' }}>
                   Book a Place &rarr;
                 </div>
               </div>
@@ -780,7 +780,7 @@ export default function BookOSDemoPage() {
           <div className="reveal-left">
             <p className="text-xs tracking-widest uppercase mb-4" style={S.leather}>Stay Connected</p>
             <h2 className="text-4xl md:text-5xl font-light serif mb-8" style={S.white}>
-              Never Miss an<br />Event or New Title
+              Reserve Your<br />Event Place
             </h2>
             <p className="text-base font-light leading-relaxed mb-10" style={{ color: `${C.white}77` }}>
               Our weekly newsletter covers new arrivals, staff picks, upcoming events, and exclusive offers for subscribers. Written by booksellers, for readers.
@@ -803,7 +803,7 @@ export default function BookOSDemoPage() {
             </div>
           </div>
           <div className="reveal-right">
-            <BookingWidget
+            <BookingWidget accentColor="#8b4513"
               locale="en"
               slots={mockSlots}
               socialProof={{ count: 28, label: 'event tickets booked this week' }}

@@ -16,7 +16,7 @@ const localBusinessJsonLd = {
   description: 'SLA-backed contract cleaning for City of London offices, retail spaces, and mixed-use developments.',
   url: 'https://sparkforce.example.com',
   telephone: '+44 20 7638 9200',
-  email: 'contracts@sparkforce.example.example',
+  email: 'contracts@sparkforce.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '1 Bartholomew Lane',
@@ -197,7 +197,7 @@ const siteConfig = {
   name: 'SparkForce Commercial Cleaning',
   tagline: 'Contract cleaning for the City of London',
   phone: '+44 20 7638 9200',
-  email: 'contracts@sparkforce.example.example',
+  email: 'contracts@sparkforce.example',
   address: '1 Bartholomew Lane, City of London EC2N 2AX',
   social: { instagram: '#', facebook: '#', linkedin: '#' },
 }

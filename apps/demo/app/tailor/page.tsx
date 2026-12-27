@@ -35,7 +35,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.navy, accentColor: C.gold },
   contact: {
     phone: '+44 20 7946 0881',
-    email: 'fitting@ashworthandsons.example.example',
+    email: 'fitting@ashworthandsons.example',
     whatsapp: '+442079460881',
     address: '34 Savile Row, Mayfair, London W1S 3PT',
     coordinates: { lat: 51.5112, lng: -0.1407 },

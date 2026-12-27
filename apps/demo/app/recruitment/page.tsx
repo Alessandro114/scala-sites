@@ -733,7 +733,7 @@ export default function RecruitOSDemoPage() {
             </div>
           </div>
           <div className="reveal-right">
-            <BookingWidget
+            <BookingWidget accentColor="#6d28d9"
               locale="en"
               slots={mockSlots}
               socialProof={{ count: 128, label: 'consultations booked this month' }}

@@ -481,7 +481,7 @@ export default function PhysiotherapyPage() {
             </div>
           </div>
           <div className="reveal-right">
-            <BookingWidget locale="en" slots={mockSlots} socialProof={{ count: 213, label: 'appointments booked this month' }} vertical="physioos"
+            <BookingWidget accentColor="#0f766e" locale="en" slots={mockSlots} socialProof={{ count: 213, label: 'appointments booked this month' }} vertical="physioos"
               onSubmit={async () => { await new Promise((r) => setTimeout(r, 1000)) }} />
           </div>
         </div>

@@ -506,7 +506,7 @@ export default function TutorOSPage() {
             </div>
           </div>
           <div className="reveal-right">
-            <BookingWidget
+            <BookingWidget accentColor="#1e3a5f"
               locale="en"
               slots={mockSlots}
               socialProof={{ count: 1200, label: 'students already enrolled' }}

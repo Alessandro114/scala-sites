@@ -201,7 +201,7 @@ const siteConfig = {
   name: 'Creature Comforts Veterinary',
   tagline: 'Specialist care for exotic & small animals — Hampstead, London',
   phone: '+44 20 7435 8822',
-  email: 'hello@creaturecomforts.example.example',
+  email: 'hello@creaturecomforts.example',
   address: '18 Pond Street, Hampstead, London NW3 2PN',
   social: { instagram: '#creaturecomfortsvet', facebook: '#' },
 }
@@ -484,7 +484,7 @@ const exoticVetJsonLd = {
   description: "London's leading exotic and small animal veterinary clinic — reptiles, birds, rabbits, and small mammals. 24/7 emergency specialist care.",
   url: 'https://creaturecomforts.example.com',
   telephone: '+44 20 7435 8822',
-  email: 'hello@creaturecomforts.example.example',
+  email: 'hello@creaturecomforts.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '18 Pond Street',
