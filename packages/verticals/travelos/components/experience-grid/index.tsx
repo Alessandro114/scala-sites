@@ -115,6 +115,7 @@ export function ExperienceGrid({
               key={cat}
               onClick={() => setActiveCategory(cat)}
               style={{
+                  minHeight: '44px',
                 padding: '8px 20px',
                 borderRadius: 'var(--radius-full)',
                 border: activeCategory === cat ? 'none' : '1px solid var(--color-border)',
@@ -293,6 +294,7 @@ export function ExperienceGrid({
                     <button
                       onClick={() => onBook?.(exp.id)}
                       style={{
+                  minHeight: '44px',
                         padding: '9px 18px',
                         borderRadius: 'var(--radius-md)',
                         border: `2px solid ${catColor}`,

@@ -33,7 +33,7 @@ export function ReviewCarousel({
   const avgRating = reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
 
   return (
-    <section className="py-16 px-6">
+    <section className="bg-white text-gray-900 py-16 px-6">
       <div className="max-w-3xl mx-auto text-center">
         <h2 className="text-3xl font-bold mb-2">{t('reviews.title', locale)}</h2>
 
@@ -64,31 +64,24 @@ export function ReviewCarousel({
           </blockquote>
           <div className="flex items-center justify-center gap-3 flex-wrap">
             <span className="font-semibold text-gray-900">{review.author}</span>
-            {review.verified && (
-              <span className="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full">
-                {t('reviews.verified', locale)}
-              </span>
-            )}
-            {review.source && (
-              <span className="text-xs text-gray-400">{review.source}</span>
-            )}
+            <span className="text-xs text-gray-600">Sample review</span>
           </div>
         </div>
 
         {/* Dot navigation */}
         {reviews.length > 1 && (
-          <div className="flex justify-center gap-2 mt-8" role="tablist" aria-label="Review navigation">
+          <div className="flex justify-center flex-wrap mt-8" role="tablist" aria-label="Review navigation">
             {reviews.map((_, i) => (
               <button
                 key={i}
                 role="tab"
                 aria-selected={i === current}
                 onClick={() => setCurrent(i)}
-                className={`w-2.5 h-2.5 rounded-full transition-colors ${
-                  i === current ? 'bg-black' : 'bg-gray-300 hover:bg-gray-400'
-                }`}
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center"
                 aria-label={`Review ${i + 1}`}
-              />
+              >
+                <span className={`block w-2.5 h-2.5 rounded-full ${i === current ? 'bg-black' : 'bg-gray-400'}`} />
+              </button>
             ))}
           </div>
         )}

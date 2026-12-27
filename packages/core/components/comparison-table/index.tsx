@@ -47,7 +47,7 @@ const DEFAULT_ROWS: ComparisonRow[] = [
   {
     feature: 'Setup & Running Cost',
     scala: 'From €97/month, live same day, no IT needed',
-    traditional: '€500-2,000/month across 5+ fragmented tools',
+    traditional: 'Several separate tools and bills',
   },
 ]
 
@@ -66,18 +66,18 @@ export function ComparisonTable({
           id="comparison-heading"
           className={`text-2xl sm:text-3xl font-bold text-center mb-3 ${textClassName}`}
         >
-          How does SCALA {verticalName} compare to traditional tools?
+          How does S.C.A.L.A. compare to traditional tools?
         </h2>
-        <p className="text-center text-gray-500 mb-10 text-sm">
+        <p className={`text-center mb-10 text-sm opacity-80 ${textClassName}`}>
           See why businesses switch from fragmented software to one AI platform.
         </p>
 
         {/* Table */}
-        <div className="overflow-x-auto rounded-xl border border-gray-200 shadow-sm">
+        <div className="hidden sm:block overflow-x-auto rounded-xl border border-gray-200 shadow-sm">
           <table
             className="w-full text-sm"
             role="table"
-            aria-label={`SCALA ${verticalName} vs Traditional Tools comparison`}
+            aria-label={`S.C.A.L.A. ${verticalName} vs Traditional Tools comparison`}
           >
             <thead>
               <tr className="border-b border-gray-200" style={{ background: accentColor }}>
@@ -91,7 +91,7 @@ export function ComparisonTable({
                   className="text-left px-5 py-4 font-semibold text-white w-1/3"
                   scope="col"
                 >
-                  SCALA {verticalName}
+                  S.C.A.L.A.
                 </th>
                 <th
                   className="text-left px-5 py-4 font-semibold text-white w-1/3"
@@ -116,7 +116,7 @@ export function ComparisonTable({
                       {row.scala}
                     </span>
                   </td>
-                  <td className="px-5 py-4 text-gray-400">
+                  <td className="px-5 py-4 text-gray-600">
                     <span className="flex items-start gap-2">
                       <svg className="w-4 h-4 mt-0.5 flex-shrink-0 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -130,16 +130,27 @@ export function ComparisonTable({
           </table>
         </div>
 
+        {/* Narrow screens: one card per row, nothing hidden sideways */}
+        <ul className="sm:hidden space-y-3">
+          {rows.map((row, i) => (
+            <li key={i} className="rounded-xl border border-gray-200 bg-white p-4 text-sm text-left">
+              <p className="font-semibold text-gray-900 mb-2">{row.feature}</p>
+              <p className="text-gray-700 mb-1"><strong>S.C.A.L.A.:</strong> {row.scala}</p>
+              <p className="text-gray-600"><strong>Traditional tools:</strong> {row.traditional}</p>
+            </li>
+          ))}
+        </ul>
+
         {/* CTA below table */}
         <div className="text-center mt-8">
           <a
             href="https://get-scala.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold text-white transition-opacity hover:opacity-90"
+            className="inline-flex items-center gap-2 min-h-[44px] px-6 py-3 rounded-lg text-sm font-semibold text-white transition-opacity hover:opacity-90"
             style={{ background: accentColor }}
           >
-            See SCALA {verticalName} in action
+            See S.C.A.L.A. in action
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>

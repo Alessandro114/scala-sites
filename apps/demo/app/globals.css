@@ -239,14 +239,14 @@ body {
 .bento-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: 200px;
+  grid-auto-rows: minmax(200px, auto);
   gap: 16px;
 }
 .bento-grid > *:nth-child(1) { grid-column: span 2; grid-row: span 2; }
 .bento-grid > *:nth-child(4) { grid-column: span 2; }
 .bento-grid > *:nth-child(7) { grid-column: span 2; grid-row: span 2; }
 @media (max-width: 768px) {
-  .bento-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
+  .bento-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: minmax(160px, auto); }
   .bento-grid > * { grid-column: span 1 !important; grid-row: span 1 !important; }
   .bento-grid > *:nth-child(1) { grid-column: span 2; }
 }

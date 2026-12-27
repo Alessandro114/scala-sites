@@ -124,6 +124,7 @@ export function RoomShowcase({
                 key={t}
                 onClick={() => setActiveType(t)}
                 style={{
+                  minHeight: '44px',
                   padding: '8px 22px',
                   borderRadius: 'var(--radius-full)',
                   border: activeType === t ? 'none' : '1px solid var(--color-border)',
@@ -294,6 +295,7 @@ export function RoomShowcase({
                     onClick={() => room.available && onBook?.(room.id)}
                     disabled={!room.available}
                     style={{
+                  minHeight: '44px',
                       padding: '10px 22px',
                       borderRadius: 'var(--radius-md)',
                       border: 'none',

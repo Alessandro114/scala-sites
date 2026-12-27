@@ -36,20 +36,20 @@ export default function HomeClient() {
   return (
     <div className="min-h-screen" style={{ background: '#0B1120' }}>
       {/* ── NAV ── */}
-      <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4"
+      <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-6 py-3"
         style={{ background: 'rgba(11,17,32,0.8)', backdropFilter: 'blur(12px)', borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
         <div className="flex items-center gap-3">
           <div className="w-7 h-7 rounded-lg flex items-center justify-center text-[#0B1120] text-xs font-bold"
             style={{ background: 'linear-gradient(135deg,#D4AF37,#E6C24A)' }}>S</div>
-          <span className="text-white font-semibold tracking-tight">SCALA Sites</span>
+          <span className="text-white font-semibold tracking-tight whitespace-nowrap">S.C.A.L.A. Sites</span>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4">
           <a href="https://get-scala.com" target="_blank" rel="noopener noreferrer"
-            className="text-sm font-medium transition-colors"
+            className="hidden sm:inline-flex min-h-[44px] items-center text-sm font-medium transition-colors"
             style={{ color: 'rgba(255,255,255,0.6)' }}>
             {t('nav.platform')}
           </a>
-          <Link href="/pricing" className="text-sm font-medium transition-colors" style={{ color: 'rgba(255,255,255,0.6)' }}>
+          <Link href="/pricing" className="inline-flex min-h-[44px] items-center text-sm font-medium transition-colors" style={{ color: 'rgba(255,255,255,0.6)' }}>
             {t('nav.pricing')}
           </Link>
           <LangSwitcher />
@@ -57,7 +57,7 @@ export default function HomeClient() {
             href="https://github.com/Alessandro114/scala-sites"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-white transition-all hover:opacity-90"
+            className="hidden sm:flex min-h-[44px] items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-white transition-all hover:opacity-90"
             style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.15)' }}
           >
             <svg viewBox="0 0 16 16" className="w-4 h-4 fill-white" aria-hidden="true">
@@ -158,7 +158,7 @@ export default function HomeClient() {
                 <button
                   key={cat}
                   onClick={() => setActive(cat)}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
+                  className={`min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
                     isActive ? 'text-white scale-105' : 'hover:opacity-80'
                   }`}
                   style={
@@ -215,12 +215,12 @@ export default function HomeClient() {
                 <h3 className="text-sm font-bold text-white mb-1 leading-tight group-hover:text-[#F3DE8A] transition-colors">
                   {v.name}
                 </h3>
-                <p className="text-xs leading-relaxed" style={{ color: 'rgba(255,255,255,0.45)' }}>
+                <p className="text-xs leading-relaxed" style={{ color: 'rgba(255,255,255,0.75)' }}>
                   {tagline(lang, v.slug, v.tagline)}
                 </p>
                 <div className="mt-3 flex items-center gap-1.5">
                   <div className="w-1.5 h-1.5 rounded-full" style={{ background: v.colorEnd }} />
-                  <span className="text-[10px] font-medium" style={{ color: 'rgba(255,255,255,0.3)' }}>
+                  <span className="text-xs font-medium" style={{ color: 'rgba(255,255,255,0.65)' }}>
                     {t('card.view')}
                   </span>
                 </div>
@@ -271,12 +271,12 @@ export default function HomeClient() {
       <footer className="border-t px-6 py-8" style={{ borderColor: 'rgba(255,255,255,0.07)' }}>
         <div className="max-w-6xl mx-auto mb-6"><EcosystemBar /></div>
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs"
-          style={{ color: 'rgba(255,255,255,0.3)' }}>
-          <div className="flex items-center gap-4">
-            <span>SCALA Sites</span>
+          style={{ color: 'rgba(255,255,255,0.65)' }}>
+          <div className="flex flex-wrap items-center gap-4">
+            <span>S.C.A.L.A. Sites</span>
             <span style={{ color: 'rgba(255,255,255,0.12)' }}>·</span>
             <a href="https://github.com/Alessandro114/scala-sites" target="_blank" rel="noopener noreferrer"
-              className="hover:text-white transition-colors">GitHub</a>
+              className="inline-flex min-h-[44px] items-center hover:text-white transition-colors">GitHub</a>
             <span style={{ color: 'rgba(255,255,255,0.12)' }}>·</span>
             <span>{t('footer.licensed')}</span>
           </div>

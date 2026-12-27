@@ -37,9 +37,9 @@ export default function PricingPage() {
     <div className="min-h-screen text-white" style={{ background: '#080c14' }}>
       <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4"
         style={{ background: 'rgba(8,12,20,0.8)', backdropFilter: 'blur(12px)', borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
-        <Link href="/" className="flex items-center gap-3">
+        <Link href="/" className="flex min-h-[44px] items-center gap-3 whitespace-nowrap">
           <span className="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold" style={{ ...gradient, color: '#0B1120' }}>S</span>
-          <span className="font-semibold tracking-tight">SCALA Sites</span>
+          <span className="font-semibold tracking-tight">S.C.A.L.A. Sites</span>
         </Link>
         <div className="flex items-center gap-3">
           <a href="https://get-scala.com" target="_blank" rel="noopener noreferrer" className="hidden sm:inline text-sm font-medium" style={muted}>
@@ -78,7 +78,7 @@ export default function PricingPage() {
               </ul>
               {pl.cta && (
                 <a href={pl.href} target="_blank" rel="noopener noreferrer"
-                  className="text-center px-4 py-2.5 rounded-xl text-sm font-semibold"
+                  className="inline-flex min-h-[44px] items-center justify-center text-center px-4 py-2.5 rounded-xl text-sm font-semibold"
                   style={pl.accent ? { ...gradient, color: '#0B1120' } : { background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)', color: 'rgba(255,255,255,0.9)' }}>
                   {p(pl.cta)}
                 </a>
@@ -161,8 +161,8 @@ export default function PricingPage() {
         <div className="rounded-3xl p-10 text-center" style={{ background: 'linear-gradient(135deg,#0B1120,#111827 50%,#0a1628)', border: '1px solid rgba(212,175,55,0.25)' }}>
           <h2 className="text-2xl sm:text-3xl font-bold mb-6">{p('cta.title')}</h2>
           <div className="flex flex-wrap justify-center gap-4">
-            <a href={CONTACT} target="_blank" rel="noopener noreferrer" className="px-6 py-3 rounded-xl text-sm font-semibold" style={{ ...gradient, color: '#0B1120' }}>{p('cta.primary')}</a>
-            <Link href="/" className="px-6 py-3 rounded-xl text-sm font-semibold" style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)' }}>{p('cta.secondary')}</Link>
+            <a href={CONTACT} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center px-6 py-3 rounded-xl text-sm font-semibold" style={{ ...gradient, color: '#0B1120' }}>{p('cta.primary')}</a>
+            <Link href="/" className="inline-flex min-h-[44px] items-center px-6 py-3 rounded-xl text-sm font-semibold" style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)' }}>{p('cta.secondary')}</Link>
           </div>
         </div>
       </section>

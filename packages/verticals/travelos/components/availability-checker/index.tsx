@@ -17,9 +17,10 @@ interface AvailabilityCheckerProps {
   minDate?: string
 }
 
-function InputLabel({ children }: { children: React.ReactNode }) {
+function InputLabel({ children, htmlFor }: { children: React.ReactNode; htmlFor?: string }) {
   return (
     <label
+      htmlFor={htmlFor}
       style={{
         display: 'block',
         fontSize: '0.7rem',
@@ -37,6 +38,7 @@ function InputLabel({ children }: { children: React.ReactNode }) {
 
 const inputStyle: React.CSSProperties = {
   width: '100%',
+  minHeight: '44px',
   padding: '10px 14px',
   borderRadius: 'var(--radius-md)',
   border: '1px solid var(--color-border)',
@@ -162,9 +164,10 @@ export function AvailabilityChecker({
           >
             {/* Check-in */}
             <div>
-              <InputLabel>Check-in</InputLabel>
+              <InputLabel htmlFor="av-in">Check-in</InputLabel>
               <input
                 type="date"
+                id="av-in"
                 value={checkIn}
                 min={minDate || today}
                 onChange={e => handleCheckInChange(e.target.value)}
@@ -174,9 +177,10 @@ export function AvailabilityChecker({
 
             {/* Check-out */}
             <div>
-              <InputLabel>Check-out</InputLabel>
+              <InputLabel htmlFor="av-out">Check-out</InputLabel>
               <input
                 type="date"
+                id="av-out"
                 value={checkOut}
                 min={checkIn || today}
                 onChange={e => { setCheckOut(e.target.value); setSearched(false) }}
@@ -189,10 +193,11 @@ export function AvailabilityChecker({
               <InputLabel>Guests</InputLabel>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <button
+                  aria-label="Fewer guests"
                   onClick={() => setGuests(g => Math.max(1, g - 1))}
                   style={{
-                    width: '36px',
-                    height: '38px',
+                    width: '44px',
+                    height: '44px',
                     borderRadius: 'var(--radius-md)',
                     border: '1px solid var(--color-border)',
                     background: 'var(--color-secondary)',
@@ -219,10 +224,11 @@ export function AvailabilityChecker({
                   {guests} {guests === 1 ? 'Guest' : 'Guests'}
                 </div>
                 <button
+                  aria-label="More guests"
                   onClick={() => setGuests(g => Math.min(10, g + 1))}
                   style={{
-                    width: '36px',
-                    height: '38px',
+                    width: '44px',
+                    height: '44px',
                     borderRadius: 'var(--radius-md)',
                     border: '1px solid var(--color-border)',
                     background: 'var(--color-secondary)',
@@ -243,9 +249,10 @@ export function AvailabilityChecker({
             {/* Room type */}
             {roomTypes.length > 0 && (
               <div>
-                <InputLabel>Room Type</InputLabel>
+                <InputLabel htmlFor="av-room">Room Type</InputLabel>
                 <select
-                  value={roomType}
+                  id="av-room"
+                value={roomType}
                   onChange={e => { setRoomType(e.target.value); setSearched(false) }}
                   style={{ ...inputStyle, color: '#0f172a' }}
                 >
@@ -263,6 +270,7 @@ export function AvailabilityChecker({
                 onClick={handleSearch}
                 disabled={isSearching}
                 style={{
+                  minHeight: '44px',
                   width: '100%',
                   padding: '11px 24px',
                   borderRadius: 'var(--radius-md)',

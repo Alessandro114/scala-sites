@@ -25,8 +25,8 @@ const C = {
   gold: '#c9a84c',
   cream: '#f5ede1',
   creamDark: '#e8ddd0',
-  warmGray: '#a89a88',
-  textMuted: '#8a7e6e',
+  warmGray: '#d8cfc2',
+  textMuted: '#b8ad9d',
 } as const
 
 // ─────────────────────────────────────────────
@@ -638,7 +638,7 @@ export default function DineOSDemoPage() {
                       <div
                         className="absolute inset-0"
                         style={{
-                          background: `linear-gradient(to top, ${C.dark}ee 0%, ${C.dark}88 40%, transparent 100%)`,
+                          background: `linear-gradient(to top, ${C.dark}f5 0%, ${C.dark}dd 60%, ${C.dark}77 100%)`,
                         }}
                       />
                     </>
@@ -871,14 +871,6 @@ export default function DineOSDemoPage() {
         style={S.sectionDark}
       >
         <div className="max-w-3xl mx-auto">
-          <div className="text-center mb-12 reveal-up">
-            <p className="text-xs tracking-[0.4em] uppercase mb-4" style={S.amber}>
-              Questions
-            </p>
-            <h2 className="text-4xl md:text-5xl font-extralight" style={S.cream}>
-              Frequently Asked
-            </h2>
-          </div>
           <div className="reveal-up" style={{ animationDelay: '0.1s' }}>
             <FAQAccordion items={faqs} verticalName="DineOS" locale="en" />
           </div>

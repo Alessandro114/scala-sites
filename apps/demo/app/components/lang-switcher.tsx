@@ -12,7 +12,7 @@ export function LangSwitcher() {
         value={lang}
         onChange={(e) => isLang(e.target.value) && setLang(e.target.value)}
         aria-label={t('aria.langSwitch')}
-        className="text-sm font-medium rounded-lg px-2 py-2 cursor-pointer"
+        className="text-sm font-medium min-h-[44px] rounded-lg px-2 py-2 cursor-pointer"
         style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.15)', color: '#fff' }}
       >
         {LANGS.map((l) => (

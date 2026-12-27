@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useId } from 'react'
 import type { BookingSlot, Locale } from '../../lib/types'
 import { t } from '../../lib/i18n'
 import { trackBooking, trackBookingComplete } from '../../lib/analytics'
@@ -30,7 +30,6 @@ export function BookingWidget({
   onSubmit,
   showGuestCount = true,
   maxGuests = 10,
-  socialProof,
   vertical = 'general',
   accentColor = '#000',
 }: BookingWidgetProps) {
@@ -43,6 +42,7 @@ export function BookingWidget({
   const [notes, setNotes] = useState('')
   const [step, setStep] = useState<'form' | 'confirming' | 'done'>('form')
 
+  const id = useId()
   const availableSlots = slots.filter(s => s.date === date && s.available)
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -61,7 +61,7 @@ export function BookingWidget({
 
   if (step === 'done') {
     return (
-      <div className="bg-white rounded-2xl shadow-xl p-8 text-center max-w-md mx-auto">
+      <div className="bg-white text-gray-900 rounded-2xl shadow-xl p-8 text-center max-w-md mx-auto">
         <div className="text-5xl mb-4 text-green-500">&#10003;</div>
         <h3 className="text-2xl font-bold mb-2">{t('booking.confirmed', locale)}</h3>
         <p className="text-gray-600">{t('booking.whatsappReminder', locale)}</p>
@@ -70,22 +70,17 @@ export function BookingWidget({
   }
 
   return (
-    <div className="bg-white rounded-2xl shadow-xl p-6 md:p-8 max-w-md mx-auto">
+    <div className="bg-white text-gray-900 [color-scheme:light] rounded-2xl shadow-xl p-6 md:p-8 max-w-md mx-auto">
       <h3 className="text-2xl font-bold mb-6">{t('booking.title', locale)}</h3>
-
-      {socialProof && (
-        <div className="mb-4 px-4 py-2 bg-green-50 border border-green-200 rounded-lg text-sm text-green-800 text-center">
-          {socialProof.count}+ {socialProof.label}
-        </div>
-      )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Date */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor={`${id}-date`} className="block text-sm font-medium text-gray-700 mb-1">
             {t('booking.date', locale)}
           </label>
           <input
+            id={`${id}-date`}
             type="date"
             required
             value={date}
@@ -107,7 +102,7 @@ export function BookingWidget({
                   key={slot.id}
                   type="button"
                   onClick={() => setTime(slot.time)}
-                  className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  className={`min-h-[44px] px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                     time === slot.time
                       ? 'bg-black text-white'
                       : 'bg-gray-100 text-gray-800 hover:bg-gray-200'
@@ -130,6 +125,7 @@ export function BookingWidget({
             </label>
             <input
               type="time"
+              aria-label={t('booking.time', locale)}
               required
               value={time}
               onChange={e => setTime(e.target.value)}
@@ -147,16 +143,18 @@ export function BookingWidget({
             <div className="flex items-center gap-4">
               <button
                 type="button"
+                aria-label="Fewer guests"
                 onClick={() => setGuests(Math.max(1, guests - 1))}
-                className="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center text-lg hover:bg-gray-100 transition-colors"
+                className="w-11 h-11 rounded-full border border-gray-300 flex items-center justify-center text-lg hover:bg-gray-100 transition-colors"
               >
                 -
               </button>
               <span className="text-xl font-semibold w-8 text-center">{guests}</span>
               <button
                 type="button"
+                aria-label="More guests"
                 onClick={() => setGuests(Math.min(maxGuests, guests + 1))}
-                className="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center text-lg hover:bg-gray-100 transition-colors"
+                className="w-11 h-11 rounded-full border border-gray-300 flex items-center justify-center text-lg hover:bg-gray-100 transition-colors"
               >
                 +
               </button>
@@ -166,10 +164,11 @@ export function BookingWidget({
 
         {/* Name */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor={`${id}-name`} className="block text-sm font-medium text-gray-700 mb-1">
             {t('booking.name', locale)}
           </label>
           <input
+            id={`${id}-name`}
             type="text"
             required
             value={name}
@@ -180,10 +179,11 @@ export function BookingWidget({
 
         {/* Phone */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor={`${id}-phone`} className="block text-sm font-medium text-gray-700 mb-1">
             {t('booking.phone', locale)}
           </label>
           <input
+            id={`${id}-phone`}
             type="tel"
             required
             value={phone}
@@ -194,10 +194,11 @@ export function BookingWidget({
 
         {/* Notes */}
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor={`${id}-notes`} className="block text-sm font-medium text-gray-700 mb-1">
             {t('booking.notes', locale)}
           </label>
           <textarea
+            id={`${id}-notes`}
             value={notes}
             onChange={e => setNotes(e.target.value)}
             rows={2}

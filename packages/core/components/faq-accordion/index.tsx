@@ -64,7 +64,7 @@ export function FAQAccordion({
         accentColor={accentColor}
       />
 
-      <section className="py-16 px-6" aria-label="Frequently Asked Questions">
+      <section className="bg-white text-gray-900 py-16 px-6" aria-label="Frequently Asked Questions">
         <div className="max-w-3xl mx-auto">
           {/* Question-format H2 heading — AEO/Donnelly element C */}
           <h2 className="text-3xl font-bold text-center mb-3">{title}</h2>
