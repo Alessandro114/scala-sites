@@ -19,7 +19,7 @@ interface AnswerBlockProps {
   bgClassName?: string
 }
 
-export function AnswerBlock({ productName, answer, accentColor = '#6c63ff', bgClassName = 'bg-gray-50' }: AnswerBlockProps) {
+export function AnswerBlock({ productName, answer, accentColor = '#5046e5', bgClassName = 'bg-gray-50' }: AnswerBlockProps) {
   return (
     <aside
       className={`${bgClassName} border-l-4 rounded-r-lg px-6 py-5 my-8 max-w-3xl mx-auto`}

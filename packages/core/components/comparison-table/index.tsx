@@ -54,7 +54,7 @@ const DEFAULT_ROWS: ComparisonRow[] = [
 export function ComparisonTable({
   verticalName,
   rows = DEFAULT_ROWS,
-  accentColor = '#6c63ff',
+  accentColor = '#5046e5',
   bgClassName = 'bg-white',
   textClassName = 'text-gray-900',
 }: ComparisonTableProps) {

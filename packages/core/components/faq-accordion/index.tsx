@@ -36,7 +36,7 @@ export function FAQAccordion({
   subHeading,
   verticalName,
   comparisonRows,
-  accentColor = '#6c63ff',
+  accentColor = '#5046e5',
   answerBlockText,
 }: FAQAccordionProps) {
   const [open, setOpen] = useState<number | null>(null)
