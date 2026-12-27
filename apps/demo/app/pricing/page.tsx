@@ -9,7 +9,7 @@ const GITHUB = 'https://github.com/Alessandro114/scala-sites'
 const PLATFORM = 'https://get-scala.com/en/pricing'
 const CONTACT = 'https://get-scala.com/en/contact'
 
-const muted = { color: 'rgba(255,255,255,0.55)' } as const
+const muted = { color: 'rgba(255,255,255,0.75)' } as const
 const card = { background: '#0B1120', border: '1px solid rgba(255,255,255,0.08)' } as const
 const gradient = { background: 'linear-gradient(135deg,#D4AF37,#E6C24A)' } as const
 
@@ -52,7 +52,7 @@ export default function PricingPage() {
       {/* HERO */}
       <header className="pt-32 pb-14 px-6 text-center">
         <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: '#F3DE8A' }}>{p('hero.eyebrow')}</p>
-        <h1 className="text-4xl sm:text-6xl font-extrabold leading-tight mb-6" style={{ letterSpacing: '-0.03em' }}>
+        <h1 className="text-4xl sm:text-6xl font-extrabold mb-6 [&>span]:pb-2 leading-[1.15]" style={{ letterSpacing: '-0.03em' }}>
           <span className="block">{p('hero.title1')}</span>
           <span className="block" style={{ background: 'linear-gradient(135deg,#D4AF37,#E6C24A 45%,#F3DE8A)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
             {p('hero.title2')}
@@ -65,10 +65,10 @@ export default function PricingPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-4">
           {PLANS.map((pl) => (
-            <div key={pl.id} className="rounded-2xl p-6 flex flex-col"
+            <div key={pl.id} className="relative rounded-2xl p-6 flex flex-col"
               style={pl.accent ? { ...card, border: '1px solid rgba(212,175,55,0.5)', background: 'linear-gradient(160deg,#0B1120,#0B1120)' } : card}>
               <h2 className="text-sm font-semibold uppercase tracking-wide mb-4" style={{ color: '#F3DE8A' }}>{p(`plan.${pl.id}.name`)}</h2>
-              {pl.accent && <span className="self-start -mt-2 mb-3 rounded-full px-3 py-1 text-xs font-bold" style={{ ...gradient, color: '#0B1120' }}>{p('plan.recommended')}</span>}
+              {pl.accent && <span className="absolute -top-3 left-5 rounded-full px-3 py-1 text-xs font-bold" style={{ ...gradient, color: '#0B1120' }}>{p('plan.recommended')}</span>}
               <div className="text-3xl font-extrabold">{p(`plan.${pl.id}.price`)}</div>
               {pl.id !== 'free' && <div className="text-xs mt-1 mb-5" style={muted}>{p(`plan.${pl.id}.note`)}</div>}
               {pl.id === 'free' && <div className="text-xs mt-1 mb-5" style={muted}>{p('plan.free.note')}</div>}

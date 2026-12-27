@@ -51,7 +51,7 @@ export function InstructorGrid({ instructors, onViewCourses }: InstructorGridPro
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-4xl font-bold"
                     style={{ color: 'var(--color-primary)' }}>
-                    {inst.name.split(' ').map(n => n[0]).join('')}
+                    {inst.name.replace(/^(Dr|Prof|Mr|Mrs|Ms)\.?\s+/, '').split(' ').map(n => n[0]).join('')}
                   </div>
                 )}
               </div>

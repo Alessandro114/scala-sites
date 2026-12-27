@@ -125,7 +125,7 @@ export function LawyerDirectory({
             const titleColors = TITLE_COLORS[lawyer.title] ?? TITLE_COLORS['Associate']
             const isExpanded = expanded === lawyer.id
             const initials = lawyer.name
-              .split(' ')
+              .replace(/^(Dr|Prof|Mr|Mrs|Ms)\.?\s+/, '').split(' ')
               .map((n) => n[0])
               .join('')
 

@@ -64,7 +64,7 @@ function Avatar({ name, photo, size = 88 }: { name: string; photo?: string; size
         style={{ width: size, height: size, borderRadius: '50%', objectFit: 'cover', display: 'block', flexShrink: 0 }} width={1200} height={800} />
     )
   }
-  const initials = name.split(' ').map(p => p[0]).slice(0, 2).join('').toUpperCase()
+  const initials = name.replace(/^(Dr|Prof|Mr|Mrs|Ms)\.?\s+/, '').split(' ').map(p => p[0]).slice(0, 2).join('').toUpperCase()
   return (
     <div
       style={{

@@ -35,7 +35,7 @@ export function AgentCard({ agents, whatsappNumber }: AgentCardProps) {
                 <Image src={agent.photo} alt={agent.name} className="w-full h-full object-cover" width={1200} height={800} />
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-5xl font-bold" style={{ color: 'var(--color-text-muted)', background: 'var(--color-secondary)' }}>
-                  {agent.name.split(' ').map(n => n[0]).join('')}
+                  {agent.name.replace(/^(Dr|Prof|Mr|Mrs|Ms)\.?\s+/, '').split(' ').map(n => n[0]).join('')}
                 </div>
               )}
             </div>

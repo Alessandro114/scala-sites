@@ -28,7 +28,7 @@ export function BookingWidget({
   locale = 'en',
   slots = [],
   onSubmit,
-  showGuestCount = true,
+  showGuestCount,
   maxGuests = 10,
   vertical = 'general',
   accentColor = '#000',
@@ -43,6 +43,7 @@ export function BookingWidget({
   const [step, setStep] = useState<'form' | 'confirming' | 'done'>('form')
 
   const id = useId()
+  const askGuests = showGuestCount ?? /^(dine|winebar|catering|event|bnb|travel|tour|vineyard|brewery|cafe|sushi)/.test(vertical)
   const availableSlots = slots.filter(s => s.date === date && s.available)
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -135,7 +136,7 @@ export function BookingWidget({
         ) : null}
 
         {/* Guest count */}
-        {showGuestCount && (
+        {askGuests && (
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               {t('booking.guests', locale)}
@@ -208,7 +209,7 @@ export function BookingWidget({
 
         <button
           type="submit"
-          disabled={step === 'confirming' || !date || !time || !name || !phone}
+          disabled={step === 'confirming'}
           style={{ backgroundColor: accentColor }}
           className="w-full py-4 rounded-lg font-semibold text-lg text-white transition-opacity disabled:opacity-50 disabled:cursor-not-allowed hover:opacity-90"
         >

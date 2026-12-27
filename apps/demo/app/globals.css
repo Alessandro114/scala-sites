@@ -327,3 +327,6 @@ section { overflow-x: clip; }
 
 /* I cerchi sfocati decorativi vanno ancorati (e tagliati) dentro la loro sezione. */
 section.overflow-hidden, section.grain { position: relative; }
+
+/* Menu a una colonna sui telefoni stretti: le due colonne tagliavano titoli ed etichette (27/12). */
+@media (max-width: 520px) { .bento-grid { grid-template-columns: 1fr; } .bento-grid > * { grid-column: span 1 !important; } }

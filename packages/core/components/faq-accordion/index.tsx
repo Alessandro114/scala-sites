@@ -57,13 +57,6 @@ export function FAQAccordion({
         />
       )}
 
-      {/* AEO: Comparison Table (Donnelly element F) — always shown; uses displayName */}
-      <ComparisonTable
-        verticalName={displayName}
-        rows={comparisonRows}
-        accentColor={accentColor}
-      />
-
       <section className="bg-white text-gray-900 py-16 px-6" aria-label="Frequently Asked Questions">
         <div className="max-w-3xl mx-auto">
           {/* Question-format H2 heading — AEO/Donnelly element C */}
@@ -116,6 +109,17 @@ export function FAQAccordion({
           </dl>
         </div>
       </section>
+      {/* AEO: comparison, after the FAQ and closed by default so it does not break the template */}
+      <details className="bg-white text-gray-900 border-t border-gray-200">
+        <summary className="cursor-pointer min-h-[44px] px-6 py-4 text-center text-sm font-semibold">
+          How does S.C.A.L.A. compare with separate tools?
+        </summary>
+        <ComparisonTable
+          verticalName={displayName}
+          rows={comparisonRows}
+          accentColor={accentColor}
+        />
+      </details>
     </>
   )
 }

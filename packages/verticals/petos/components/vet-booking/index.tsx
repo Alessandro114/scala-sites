@@ -75,7 +75,7 @@ export function VetBooking({ vets, onBook }: VetBookingProps) {
                   className="w-full h-full flex items-center justify-center text-5xl font-bold"
                   style={{ background: 'var(--color-secondary)', color: 'var(--color-text-muted)' }}
                 >
-                  {vet.name.split(' ').map(n => n[0]).join('')}
+                  {vet.name.replace(/^(Dr|Prof|Mr|Mrs|Ms)\.?\s+/, '').split(' ').map(n => n[0]).join('')}
                 </div>
               )}
               {vet.emergency24_7 && (
