@@ -69,7 +69,7 @@ export function VetBooking({ vets, onBook }: VetBookingProps) {
             {/* Photo */}
             <div className={vet.photo ? 'h-64 relative' : 'relative px-6 pt-6'}>
               {vet.photo ? (
-                <Image src={vet.photo} alt={vet.name} className="w-full h-full object-cover" width={1200} height={800} />
+                <Image src={vet.photo} alt={vet.name} className="w-full h-full object-cover object-top" width={1200} height={800} />
               ) : (
                 <div
                   className="w-16 h-16 rounded-full flex items-center justify-center text-xl font-bold"

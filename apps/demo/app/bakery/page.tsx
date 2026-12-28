@@ -112,8 +112,8 @@ const celebrationCakes = [
     image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&h=700&fit=crop',
   },
   {
-    name: 'Croquembouche',
-    desc: 'Classic French profiterole tower, caramel spun',
+    name: 'Strawberry Panna Cotta',
+    desc: 'Vanilla cream set in individual glass jars, topped with fresh strawberries.',
     image: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&h=700&fit=crop',
   },
   {
@@ -127,8 +127,8 @@ const celebrationCakes = [
     image: 'https://images.unsplash.com/photo-1569864358642-9d1684040f43?w=600&h=700&fit=crop',
   },
   {
-    name: 'Yule Log',
-    desc: 'Bûche de Noël, dark chocolate ganache bark',
+    name: 'Celebration Cake',
+    desc: 'Chocolate layers with piped buttercream roses, decorated to order.',
     image: 'https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?w=600&h=700&fit=crop',
   },
 ]

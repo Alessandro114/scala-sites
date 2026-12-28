@@ -72,24 +72,24 @@ const siteConfig: SiteConfig = {
 // DATA
 // ─────────────────────────────────────────────
 const subjects = [
-  { icon: '∑', name: 'Mathematics', sub: 'GCSE · A-Level · University · Entrance', color: C.navy, image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&h=400&fit=crop' },
-  { icon: '✒', name: 'English', sub: 'Literature · Language · Essay Writing · 11+', color: C.red, image: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600&h=400&fit=crop' },
-  { icon: '⚗', name: 'Sciences', sub: 'Physics · Chemistry · Biology · STEM', color: C.navyLight, image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&h=400&fit=crop' },
-  { icon: '🌐', name: 'Languages', sub: 'French · Spanish · German · Mandarin', color: C.navy, image: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600&h=400&fit=crop' },
-  { icon: '♪', name: 'Music Theory', sub: 'Grade 1–8 · ABRSM · Trinity · Composition', color: C.red, image: 'https://images.unsplash.com/photo-1507838153414-b4b713384a76?w=600&h=400&fit=crop' },
-  { icon: '🎓', name: 'Entrance Exams', sub: '11+ · 13+ · SAT · UKISET · Common Entrance', color: C.navyLight, image: 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=600&h=400&fit=crop' },
+  { icon: '', name: 'Mathematics', sub: 'GCSE · A-Level · University · Entrance', color: C.navy, image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&h=400&fit=crop' },
+  { icon: '', name: 'English', sub: 'Literature · Language · Essay Writing · 11+', color: C.red, image: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600&h=400&fit=crop' },
+  { icon: '', name: 'Sciences', sub: 'Physics · Chemistry · Biology · STEM', color: C.navyLight, image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&h=400&fit=crop' },
+  { icon: '', name: 'Languages', sub: 'French · Spanish · German · Mandarin', color: C.navy, image: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600&h=400&fit=crop' },
+  { icon: '', name: 'Music Theory', sub: 'Grade 1–8 · ABRSM · Trinity · Composition', color: C.red, image: 'https://images.unsplash.com/photo-1507838153414-b4b713384a76?w=600&h=400&fit=crop' },
+  { icon: '', name: 'Entrance Exams', sub: '11+ · 13+ · SAT · UKISET · Common Entrance', color: C.navyLight, image: 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=600&h=400&fit=crop' },
 ]
 
 const formats = [
-  { name: '1-to-1 In-Person', desc: 'Dedicated sessions at our Bloomsbury centre or at your home. Full focus, maximum progress.', icon: '👤', price: '£45/hr' },
-  { name: 'Small Group (2–4)', desc: 'Collaborative learning with peers at the same level. Excellent for exam preparation.', icon: '👥', price: '£25/hr' },
-  { name: 'Online Sessions', desc: 'Live tutoring via our interactive whiteboard platform. Available globally, same great tutors.', icon: '💻', price: '£35/hr' },
+  { name: '1-to-1 In-Person', desc: 'Dedicated sessions at our Bloomsbury centre or at your home. Full focus, maximum progress.', icon: '', price: '£45/hr' },
+  { name: 'Small Group (2–4)', desc: 'Collaborative learning with peers at the same level. Excellent for exam preparation.', icon: '', price: '£25/hr' },
+  { name: 'Online Sessions', desc: 'Live tutoring via our interactive whiteboard platform. Available globally, same great tutors.', icon: '', price: '£35/hr' },
 ]
 
 const tutors = [
-  { name: 'Dr. Sarah Chen', subjects: 'Maths · Physics', qual: 'PhD Cambridge · 12 years', image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&h=300&fit=crop&crop=face', rating: 5.0 },
-  { name: 'James Whitfield', subjects: 'English · History', qual: 'MA Oxford · 9 years', image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&crop=face', rating: 4.9 },
-  { name: 'Amara Diallo', subjects: 'Biology · Chemistry', qual: 'BSc Imperial · 7 years', image: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=300&h=300&fit=crop&crop=face', rating: 5.0 },
+  { name: 'Dr. Sarah Chen', subjects: 'Maths · Physics', qual: 'PhD Cambridge · 12 years', image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&h=300&fit=crop&crop=face', rating: 5.0 },
+  { name: 'James Whitfield', subjects: 'English · History', qual: 'MA Oxford · 9 years', image: 'https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=300&h=300&fit=crop&crop=face', rating: 4.9 },
+  { name: 'Amara Diallo', subjects: 'Biology · Chemistry', qual: 'BSc Imperial · 7 years', image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&h=300&fit=crop&crop=face', rating: 5.0 },
   { name: 'Marco Bernardi', subjects: 'French · Italian · Spanish', qual: 'MA Bologna · 14 years', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=face', rating: 4.8 },
 ]
 

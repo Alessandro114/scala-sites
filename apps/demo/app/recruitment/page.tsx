@@ -556,7 +556,7 @@ export default function RecruitOSDemoPage() {
                       Hot Role
                     </span>
                   )}
-                  <h4 className="font-semibold mb-1" style={S.white}>{job.title}</h4>
+                  <h4 className={`font-semibold mb-1 ${job.hot ? 'pr-24' : ''}`} style={S.white}>{job.title}</h4>
                   <p className="text-sm mb-3" style={S.slate}>{job.company}</p>
                   <div className="flex flex-wrap gap-3">
                     <span className="text-xs px-2 py-1 rounded" style={{ backgroundColor: `${C.green}15`, color: C.green }}>

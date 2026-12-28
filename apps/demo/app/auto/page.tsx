@@ -527,8 +527,8 @@ function AutoHero() {
 
         {/* Right: rotating badge */}
         <div
+          className="hidden md:flex"
           style={{
-            display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             gap: '20px',

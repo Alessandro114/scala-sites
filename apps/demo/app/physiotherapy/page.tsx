@@ -112,28 +112,28 @@ const team = [
     title: 'Lead Physiotherapist, MSc Sports Physio',
     credentials: 'HCPC · CSP · BASRaT',
     speciality: 'Sports Injury & Performance Rehab',
-    image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=500&fit=crop',
+    image: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=500&fit=crop',
   },
   {
     name: 'James Okafor',
     title: 'Senior Physiotherapist',
     credentials: 'HCPC · CSP',
     speciality: 'Musculoskeletal & Post-Surgery',
-    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=500&fit=crop',
+    image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=500&fit=crop',
   },
   {
     name: 'Dr. Emma Walsh',
     title: 'Pelvic Health Specialist',
     credentials: 'HCPC · CSP · POGP',
     speciality: "Women's Health & Pelvic Floor",
-    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=500&fit=crop',
+    image: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=400&h=500&fit=crop',
   },
   {
     name: 'Marcus Nduka',
     title: 'Neurological Physiotherapist',
     credentials: 'HCPC · ACPIN',
     speciality: 'Neuro Rehab & Vestibular',
-    image: 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=400&h=500&fit=crop',
+    image: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=400&h=500&fit=crop',
   },
 ]
 
