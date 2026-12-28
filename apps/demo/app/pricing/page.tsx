@@ -95,8 +95,8 @@ export default function PricingPage() {
       {/* ADD-ONS */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 pb-16">
         <h2 className="text-2xl font-bold mb-6 text-center">{p('addons.title')}</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {(['wa', 'voice', 'waapi'] as const).map((a) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {(['voice', 'waapi'] as const).map((a) => (
             <div key={a} className="rounded-xl p-5 text-center" style={card}>
               <div className="font-semibold mb-1">{p(`addons.${a}`)}</div>
               <div style={{ color: '#F3DE8A' }}>{p(`addons.${a}.price`)}</div>
