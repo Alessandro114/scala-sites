@@ -72,7 +72,10 @@ function renderPreview() {
   $('stale').hidden = true
   if (!site) { $('frame').srcdoc = sample; return null }
   try {
-    let html = renderSite({ ...site.s, editor_state: undefined }, { mode: 'preview' }).files['index.html']
+    // senza contatti l'anteprima mostra comunque il sito vero, con un numero di esempio solo qui
+    const none = noContact(), s = none ? { ...site.s, business: { ...site.s.business, phone: '+39 000 0000000' } } : site.s
+    if (none) { $('stale').textContent = 'Aggiungi telefono, WhatsApp o email: qui vedi un numero di esempio.'; $('stale').hidden = false }
+    let html = renderSite({ ...s, editor_state: undefined }, { mode: 'preview' }).files['index.html']
     for (const [p, u] of Object.entries(urls)) html = html.split(`src="${p}"`).join(`src="${u}"`)
     $('frame').srcdoc = html
     return null
@@ -103,6 +106,14 @@ function human(path) {
 }
 const jump = (path) => { const [id, label] = human(path); return `<button type="button" class="linkbtn" data-goto="${id}">${esc(label)}</button>` }
 const fromText = (e) => { const m = /^([\w.]+): (.*)$/.exec(e); return m ? `${jump(m[1])}: ${esc(m[2])}` : esc(e) }
+// righe compilate a meta': non si scartano in silenzio
+function halfRows() {
+  const out = []
+  st.hours.forEach((h, i) => { const msg = !h.days.length ? 'scegli almeno un giorno' : !h.opens || !h.closes ? 'scrivi apertura e chiusura' : ''; if (msg && (h.days.length || h.opens || h.closes)) out.push({ id: !h.days.length ? `day${i}` : (!h.opens ? 'ho' : 'hc') + i, label: `Orari, fascia ${i + 1}`, msg }) })
+  st.services.forEach((s, i) => { if (!s.name.trim() && (s.price?.trim() || s.description?.trim())) out.push({ id: 'sn' + i, label: `Voce ${i + 1}`, msg: 'scrivi il nome' }) })
+  return out
+}
+const noContact = () => ![st.phone, st.whatsapp, st.email].some((v) => v.trim())
 const noAlt = () => st.photos.map((p, i) => (p.alt.trim() ? null : i)).filter((i) => i != null)
 
 function renderReview(err) {
@@ -116,8 +127,11 @@ function renderReview(err) {
   const notes = site.notes.filter((n) => !n.startsWith('Recensioni'))
   if (notes.length) out.push(`<p><strong>Cosa manca (non lo inventiamo):</strong></p><ul>${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>`)
   const p = prepareExport(site.s, { assets, baseUrl: st.base_url || undefined })
-  if (noAlt().length) out.push(`<p class="err">Non si può ancora scaricare: descrivi ${noAlt().map((i) => `<button type="button" class="linkbtn" data-goto="pa${i}">la foto ${i + 1}</button>`).join(', ')}, oppure toglila.</p>`)
-  else if (p.errors.length) out.push(`<p class="err">Non si può ancora scaricare:</p><ul>${p.errors.map((e) => `<li>${fromText(e)}</li>`).join('')}</ul>`)
+  const half = halfRows()
+  if (half.length) out.push(`<p class="err">Da completare (o togliere):</p><ul>${half.map((h) => `<li><button type="button" class="linkbtn" data-goto="${h.id}">${h.label}</button>: ${h.msg}</li>`).join('')}</ul>`)
+  if (noContact()) out.push('<p class="err">Non si può ancora scaricare: scrivi un <button type="button" class="linkbtn" data-goto="phone">telefono, WhatsApp o email</button>.</p>')
+  else if (noAlt().length) out.push(`<p class="err">Non si può ancora scaricare: descrivi ${noAlt().map((i) => `<button type="button" class="linkbtn" data-goto="pa${i}">la foto ${i + 1}</button>`).join(', ')}, oppure toglila.</p>`)
+  else if (half.length) {} else if (p.errors.length) out.push(`<p class="err">Non si può ancora scaricare:</p><ul>${p.errors.map((e) => `<li>${fromText(e)}</li>`).join('')}</ul>`)
   else if (st.confirm_all && st.base_url) out.push('<p class="ok">Il sito è pronto da scaricare e Google potrà trovarlo.</p>')
   else out.push('<p>Puoi già scaricare una bozza. Per comparire su Google servono l’indirizzo del sito e la spunta qui sotto.</p>')
   el.innerHTML = out.join('')
@@ -139,14 +153,14 @@ function fieldError(id, msg) {
   $('e-' + id)?.remove()
   if (!msg) { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); return }
   el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', 'e-' + id)
-  el.insertAdjacentHTML('afterend', `<p class="err ferr" id="e-${id}">${esc(msg)}</p>`)
+  ;(el.closest('.days') ? el.closest('.days') : el).insertAdjacentHTML('afterend', `<p class="err ferr" id="e-${id}">${esc(msg)}</p>`)
 }
 const check = (id) => { const r = RULES[id]; if (r) { const v = $(id).value.trim(); fieldError(id, v && !r[0](v) ? r[1] : '') } }
 const goTo = (id) => { show(false); const el = $(id); if (!el) return; el.scrollIntoView({ block: 'center' }); el.focus() }
 function show(preview) { document.body.classList.toggle('pv', preview); $('tab-form').setAttribute('aria-pressed', !preview); $('tab-preview').setAttribute('aria-pressed', preview); if (preview) scrollTo(0, 0) }
 
 function hoursUI() {
-  $('hours').innerHTML = st.hours.map((h, i) => `<div class="hrow" data-i="${i}"><div class="days" role="group" aria-label="Giorni della fascia ${i + 1}">${DAYS.map((d) => `<label><input type="checkbox" data-k="day" data-d="${d}" ${h.days.includes(d) ? 'checked' : ''}> ${UI.it.days[d]}</label>`).join('')}</div>
+  $('hours').innerHTML = st.hours.map((h, i) => `<div class="hrow" data-i="${i}"><div class="days" role="group" aria-label="Giorni della fascia ${i + 1}">${DAYS.map((d) => `<label><input type="checkbox" data-k="day" ${d === DAYS[0] ? `id="day${i}"` : ''} data-d="${d}" ${h.days.includes(d) ? 'checked' : ''}> ${UI.it.days[d]}</label>`).join('')}</div>
   <div class="times"><div class="field"><label for="ho${i}">Apre</label><input id="ho${i}" type="time" data-k="opens" value="${esc(h.opens)}"></div><div class="field"><label for="hc${i}">Chiude</label><input id="hc${i}" type="time" data-k="closes" value="${esc(h.closes)}"></div><button type="button" class="btn btn-secondary" data-k="rm-hours">Togli</button></div></div>`).join('')
 }
 function servicesUI() {
@@ -192,6 +206,8 @@ document.addEventListener('input', (e) => {
   else if (t.id in st && t.id !== 'photos') { st[t.id] = t.value; if (t.id === 'template') { help(); st.theme = '' ; $('theme').value = '' } }
   else return
   $('msg').innerHTML = ''
+  if (row && (k === 'day' || k === 'opens' || k === 'closes' || k === 'sname')) row.querySelectorAll('.ferr').forEach((p) => { document.querySelector(`[aria-describedby="${p.id}"]`)?.removeAttribute('aria-invalid'); p.remove() })
+  if (['phone', 'whatsapp', 'email'].includes(t.id) && t.value.trim() && $('phone').getAttribute('aria-invalid') && !$('phone').value.trim()) fieldError('phone', '')
   if (t.id === 'phone') $('wa_phone').checked = hasWa()
   if (t.id === 'name' && t.value.trim()) fieldError('name', '')
   else if (t.getAttribute('aria-invalid')) check(t.id)
@@ -238,6 +254,9 @@ $('import').addEventListener('change', async (e) => {
 })
 function doExport() {
   if (!site) { fieldError('name', 'Scrivi il nome dell’attività'); return goTo('name') }
+  if (noContact()) { fieldError('phone', 'Scrivi un telefono, WhatsApp o email'); return goTo('phone') }
+  const half = halfRows()[0]
+  if (half) { fieldError(half.id, `${half.label}: ${half.msg}.`); return goTo(half.id) }
   if (noAlt().length) { const i = noAlt()[0]; fieldError('pa' + i, 'Descrivi la foto o toglila'); return goTo('pa' + i) }
   try {
     const r = buildExport(site.s, { assets, baseUrl: st.base_url || undefined })
