@@ -58,7 +58,7 @@ export default function PricingPage() {
             {p('hero.title2')}
           </span>
         </h1>
-        <p className="max-w-2xl mx-auto text-lg" style={{ ...muted, lineHeight: 1.7 }}>{p('hero.sub')}</p>
+        <p className="max-w-2xl mx-auto text-base sm:text-lg text-left sm:text-center" style={{ ...muted, lineHeight: 1.7 }}>{p('hero.sub')}</p>
       </header>
 
       {/* PLANS */}
@@ -90,7 +90,6 @@ export default function PricingPage() {
         <p className="text-center mt-6 text-sm">
           <a href={PLATFORM} target="_blank" rel="noopener noreferrer" style={{ color: '#F3DE8A' }}>{p('plan.compare')}</a>
         </p>
-        <p className="text-center mt-2 text-sm" style={muted}>{p('plan.vat')}</p>
       </section>
 
       {/* ADD-ONS */}
@@ -105,7 +104,7 @@ export default function PricingPage() {
             </div>
           ))}
         </div>
-        <p className="text-sm text-center mt-4" style={muted}>{p('addons.note')} {p('plan.vat')}</p>
+        <p className="text-sm text-center mt-4" style={muted}>{p('addons.note')}</p>
       </section>
 
       {/* WHY A PLATFORM */}

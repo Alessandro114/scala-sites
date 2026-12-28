@@ -280,6 +280,7 @@ export default function HotelDemo() {
     <div id="top" className="[&_.text-xs]:!text-sm" style={themeToStyleObject(theme) as React.CSSProperties}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(hotelJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(hotelFaqJsonLd) }} />
+      <style>{`#top :is(h1, h2) { font-family: var(--font-heading) !important; text-wrap: balance; }`}</style>
       <DemoHeader
         name="The Meridian Grand"
         color="#0f172a"
@@ -293,7 +294,7 @@ export default function HotelDemo() {
       >
         <div className="max-w-3xl">
           <h1 className="mb-6 text-4xl font-bold leading-tight md:text-6xl">The Meridian Grand</h1>
-          <p className="mb-10 text-lg leading-relaxed md:text-xl">A singular address in Mayfair — where understated luxury meets the warmth of a private home. London&apos;s most discreet five-star experience awaits.</p>
+          <p className="mb-10 text-lg leading-relaxed [text-wrap:balance] md:text-xl">A singular address in Mayfair — where understated luxury meets the warmth of a private home. London&apos;s most discreet five-star experience awaits.</p>
           <div className="flex flex-wrap justify-center gap-4">
             <a href="#availability" className="inline-flex min-h-[48px] items-center rounded-lg bg-white px-8 font-semibold text-black">Reserve a Room</a>
             <a href="#experiences" className="inline-flex min-h-[48px] items-center rounded-lg border-2 border-white px-8 font-semibold text-white">Explore Experiences</a>

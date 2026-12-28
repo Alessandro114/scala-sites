@@ -144,7 +144,6 @@ export function TestDriveBooking({
     return (
       <section style={{ padding: '64px 16px' }}>
         <div style={{ maxWidth: '560px', margin: '0 auto', textAlign: 'center', padding: '60px 40px', borderRadius: '20px', background: 'var(--color-surface)', border: '1px solid var(--color-border)' }}>
-          <div style={{ fontSize: '3.5rem', marginBottom: '16px' }}>✅</div>
           <h2 style={{ fontSize: '1.75rem', fontWeight: 700, marginBottom: '12px', fontFamily: 'var(--font-heading)' }}>
             Test Drive Booked!
           </h2>

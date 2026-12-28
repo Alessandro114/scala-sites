@@ -35,14 +35,6 @@ const CONDITION_COLORS: Record<string, { background: string; color: string }> = 
   Certified:  { background: '#16a34a', color: '#ffffff' },
 }
 
-const FUEL_ICONS: Record<string, string> = {
-  Petrol: '⛽',
-  Diesel: '⛽',
-  Electric: '⚡',
-  Hybrid: '🔋',
-  'Plug-in Hybrid': '🔋',
-}
-
 const ALL_BODY_STYLES = ['Sedan', 'SUV', 'Hatchback', 'Estate', 'Coupe', 'Convertible', 'Van']
 const ALL_FUELS = ['Petrol', 'Diesel', 'Electric', 'Hybrid', 'Plug-in Hybrid']
 const CONDITIONS = ['New', 'Used', 'Certified']
@@ -136,15 +128,16 @@ export function VehicleInventory({ vehicles, locale = 'en-GB', onViewDetails, on
           {showFilters ? 'Hide filters' : 'Show filters'}
         </button>
         <div className={showFilters ? 'vi-filters open' : 'vi-filters'} style={{
+          display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', columnGap: '32px', rowGap: '14px',
           background: 'var(--color-surface)',
           border: '1px solid var(--color-border)',
           borderRadius: '16px',
-          padding: '24px',
+          padding: '16px 20px',
           marginBottom: '32px',
         }}>
           {/* Row 1: Condition */}
-          <div style={{ marginBottom: '20px' }}>
-            <p style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--color-text-muted)', marginBottom: '10px' }}>Condition</p>
+          <div>
+            <p style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--color-text-muted)', marginBottom: '6px' }}>Condition</p>
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               {CONDITIONS.map(c => (
                 <button key={c} onClick={() => setConditions(prev => toggle(prev, c))} style={chipStyle(conditions.includes(c))}>
@@ -155,8 +148,8 @@ export function VehicleInventory({ vehicles, locale = 'en-GB', onViewDetails, on
           </div>
 
           {/* Row 2: Body Style */}
-          <div style={{ marginBottom: '20px' }}>
-            <p style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--color-text-muted)', marginBottom: '10px' }}>Body Style</p>
+          <div>
+            <p style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--color-text-muted)', marginBottom: '6px' }}>Body Style</p>
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               {ALL_BODY_STYLES.map(b => (
                 <button key={b} onClick={() => setBodyStyles(prev => toggle(prev, b))} style={chipStyle(bodyStyles.includes(b))}>
@@ -167,21 +160,21 @@ export function VehicleInventory({ vehicles, locale = 'en-GB', onViewDetails, on
           </div>
 
           {/* Row 3: Fuel Type */}
-          <div style={{ marginBottom: '20px' }}>
-            <p style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--color-text-muted)', marginBottom: '10px' }}>Fuel Type</p>
+          <div>
+            <p style={{ fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--color-text-muted)', marginBottom: '6px' }}>Fuel Type</p>
             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               {ALL_FUELS.map(f => (
                 <button key={f} onClick={() => setFuels(prev => toggle(prev, f))} style={chipStyle(fuels.includes(f))}>
-                  {FUEL_ICONS[f]} {f}
+                  {f}
                 </button>
               ))}
             </div>
           </div>
 
           {/* Row 4: Price range + Sort */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', alignItems: 'flex-end' }}>
-            <div>
-              <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--color-text-muted)', marginBottom: '10px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'flex-end', flex: '1 1 420px' }}>
+            <div style={{ flex: '1 1 130px' }}>
+              <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--color-text-muted)', marginBottom: '6px' }}>
                 Min Price
               </label>
               <input
@@ -205,8 +198,8 @@ export function VehicleInventory({ vehicles, locale = 'en-GB', onViewDetails, on
                 }}
               />
             </div>
-            <div>
-              <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--color-text-muted)', marginBottom: '10px' }}>
+            <div style={{ flex: '1 1 130px' }}>
+              <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--color-text-muted)', marginBottom: '6px' }}>
                 Max Price
               </label>
               <input
@@ -229,8 +222,8 @@ export function VehicleInventory({ vehicles, locale = 'en-GB', onViewDetails, on
                 }}
               />
             </div>
-            <div>
-              <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--color-text-muted)', marginBottom: '10px' }}>
+            <div style={{ flex: '1 1 130px' }}>
+              <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--color-text-muted)', marginBottom: '6px' }}>
                 Sort By
               </label>
               <select
@@ -307,8 +300,8 @@ export function VehicleInventory({ vehicles, locale = 'en-GB', onViewDetails, on
                     alt={`${v.year} ${v.make} ${v.model}`}
                     style={{ width: '100%', height: '100%', objectFit: 'cover' }} width={1200} height={800} />
                 ) : (
-                  <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '3.5rem', color: 'var(--color-text-muted)' }}>
-                    🚘
+                  <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.875rem', color: 'var(--color-text-muted)' }}>
+                    No photo
                   </div>
                 )}
                 {/* Condition badge */}
@@ -342,13 +335,9 @@ export function VehicleInventory({ vehicles, locale = 'en-GB', onViewDetails, on
 
                 {/* Tags row */}
                 <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: '14px' }}>
-                  {[
-                    { icon: FUEL_ICONS[v.fuelType], label: v.fuelType },
-                    { icon: '⚙️', label: v.transmission },
-                    { icon: '📍', label: `${fmtMileage(v.mileage)} mi` },
-                  ].map(tag => (
+                  {[v.fuelType, v.transmission, `${fmtMileage(v.mileage)} mi`].map(label => (
                     <span
-                      key={tag.label}
+                      key={label}
                       style={{
                         display: 'inline-flex',
                         alignItems: 'center',
@@ -361,7 +350,7 @@ export function VehicleInventory({ vehicles, locale = 'en-GB', onViewDetails, on
                         fontWeight: 500,
                       }}
                     >
-                      {tag.icon} {tag.label}
+                      {label}
                     </span>
                   ))}
                 </div>
@@ -426,7 +415,6 @@ export function VehicleInventory({ vehicles, locale = 'en-GB', onViewDetails, on
 
         {filtered.length === 0 && (
           <div style={{ textAlign: 'center', padding: '64px 16px' }}>
-            <p style={{ fontSize: '2rem', marginBottom: '12px' }}>🔍</p>
             <p style={{ fontSize: '1.1rem', fontWeight: 600, marginBottom: '8px' }}>No vehicles match your filters</p>
             <p style={{ color: 'var(--color-text-muted)', marginBottom: '20px' }}>Try adjusting the filters above</p>
             <button

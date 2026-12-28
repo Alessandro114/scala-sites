@@ -368,6 +368,11 @@ export default function ClinicDemo() {
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(clinicJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(clinicFaqJsonLd) }} />
+      <style>{`
+        #top :is(h1, h2, h3) { font-family: var(--font-heading) !important; }
+        #top :is(#book, #insurance) label { display: block; margin-bottom: 4px; font-size: .875rem !important; font-weight: 500 !important; text-transform: none !important; letter-spacing: 0 !important; color: #374151 !important; -webkit-text-fill-color: #374151 !important; }
+        #top :is(#book, #insurance) :is(input, select, textarea) { width: 100%; min-height: 48px; padding: 12px 16px !important; font-size: 1rem !important; border-radius: 8px !important; background-color: #fff !important; border: 1px solid #6b7280 !important; }
+      `}</style>
       <DemoHeader
         name="Harley Health Clinic"
         color="#0d5c63"

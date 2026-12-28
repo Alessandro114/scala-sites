@@ -316,7 +316,6 @@ export function AvailabilityChecker({
                 color: '#0369a1',
               }}
             >
-              <span>📅</span>
               <span>
                 <strong>{nights} night{nights > 1 ? 's' : ''}</strong>
                 {' · '}

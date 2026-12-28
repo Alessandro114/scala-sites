@@ -3,6 +3,7 @@ export type Category =
   | 'Food & Drink'
   | 'Property'
   | 'Health & Beauty'
+  | 'Veterinary'
   | 'Creative'
   | 'Professional Services'
   | 'Education'
@@ -303,7 +304,7 @@ export const verticals: Vertical[] = [
     tagline: 'Veterinary clinic, pet care & grooming',
     color: '#052e16',
     colorEnd: '#16a34a',
-    category: 'Health & Beauty',
+    category: 'Veterinary',
     icon: '🐾',
   },
   {
@@ -312,7 +313,7 @@ export const verticals: Vertical[] = [
     tagline: 'Exotic & small animal specialists',
     color: '#0a2318',
     colorEnd: '#2d6a4f',
-    category: 'Health & Beauty',
+    category: 'Veterinary',
     icon: '🦎',
   },
   {

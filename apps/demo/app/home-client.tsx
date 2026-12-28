@@ -47,18 +47,18 @@ export default function HomeClient() {
       </nav>
 
       {/* ── HERO ── */}
-      <header className="pt-28 pb-6 px-4 sm:px-6 text-center">
+      <header className="pt-24 pb-2 px-4 sm:px-6 text-center">
         <div className="max-w-3xl mx-auto">
           <h1 className="text-4xl sm:text-6xl font-extrabold text-white leading-tight mb-5" style={{ letterSpacing: '-0.03em' }}>
             <span className="block">{t('hero.title1')}</span>
             <span className="block" style={{ color: '#D4AF37' }}>{t('hero.title2')}</span>
           </h1>
-          <p className="text-base sm:text-lg mb-8" style={{ color: '#CBD5E1', lineHeight: 1.7 }}>{t('hero.sub')}</p>
+          <p className="text-base sm:text-lg mb-2" style={{ color: '#CBD5E1', lineHeight: 1.7 }}>{t('hero.sub')}</p>
         </div>
       </header>
 
       {/* ── GRID ── */}
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 justify-center">
           {featured.map((v, i) => (
             <Link

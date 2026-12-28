@@ -187,7 +187,7 @@ export function ExperienceGrid({
                         fontSize: '3rem',
                       }}
                     >
-                      ✦
+                      No photo
                     </div>
                   )}
 
@@ -225,7 +225,7 @@ export function ExperienceGrid({
                       backdropFilter: 'blur(4px)',
                     }}
                   >
-                    ⏱ {exp.duration}
+                    {exp.duration}
                   </span>
                 </div>
 

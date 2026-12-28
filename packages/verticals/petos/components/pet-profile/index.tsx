@@ -23,14 +23,6 @@ const SPECIES: Species[] = ['Dog', 'Cat', 'Rabbit', 'Bird', 'Exotic']
 const CONDITIONS: Condition[] = ['Allergies', 'Heart', 'Diabetes', 'Arthritis', 'None']
 const VACCINATION_STATUSES: VaccinationStatus[] = ['Up to date', 'Due soon', 'Unknown']
 
-const SPECIES_EMOJI: Record<Species, string> = {
-  Dog: '🐶',
-  Cat: '🐱',
-  Rabbit: '🐰',
-  Bird: '🐦',
-  Exotic: '🦎',
-}
-
 const inputStyle: React.CSSProperties = {
   width: '100%',
   padding: '0.625rem 0.875rem',
@@ -91,7 +83,6 @@ export function PetProfile() {
           className="rounded-2xl border p-12"
           style={{ borderColor: 'var(--color-border)', background: 'var(--color-surface)' }}
         >
-          <div className="text-6xl mb-4">{form.species ? SPECIES_EMOJI[form.species as Species] : '🐾'}</div>
           <h2 className="text-2xl font-bold mb-2" style={{ fontFamily: 'var(--font-heading)' }}>
             Welcome to the family!
           </h2>
@@ -174,7 +165,7 @@ export function PetProfile() {
                     border: `1px solid ${form.species === s ? 'var(--color-primary)' : '#78716c'}`,
                   }}
                 >
-                  <span>{SPECIES_EMOJI[s]}</span> {s}
+                  {s}
                 </button>
               ))}
             </div>

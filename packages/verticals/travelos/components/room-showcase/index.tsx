@@ -24,30 +24,7 @@ interface RoomShowcaseProps {
   onBook?: (roomId: string) => void
 }
 
-const AMENITY_ICONS: Record<string, string> = {
-  wifi: '📶',
-  tv: '📺',
-  minibar: '🍷',
-  safe: '🔒',
-  balcony: '🌇',
-  bathtub: '🛁',
-  shower: '🚿',
-  aircon: '❄️',
-  gym: '🏋️',
-  pool: '🏊',
-  spa: '💆',
-  breakfast: '🍳',
-  parking: '🚗',
-  concierge: '🛎️',
-  butler: '🤵',
-  view: '🌅',
-  fireplace: '🔥',
-  terrace: '🌿',
-}
-
 function AmenityTag({ label }: { label: string }) {
-  const key = label.toLowerCase().replace(/\s+/g, '')
-  const icon = AMENITY_ICONS[key] || '✦'
   return (
     <span
       style={{
@@ -63,7 +40,6 @@ function AmenityTag({ label }: { label: string }) {
         whiteSpace: 'nowrap',
       }}
     >
-      <span>{icon}</span>
       {label}
     </span>
   )
@@ -146,14 +122,16 @@ export function RoomShowcase({
         {/* Room grid */}
         <div
           style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))',
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'center',
             gap: '32px',
           }}
         >
           {filtered.map(room => (
             <article
               key={room.id}
+              className="w-full md:w-[calc((100%-32px)/2)] min-[1140px]:w-[calc((100%-64px)/3)]"
               onMouseEnter={() => setHoveredId(room.id)}
               onMouseLeave={() => setHoveredId(null)}
               style={{
@@ -183,10 +161,10 @@ export function RoomShowcase({
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
-                      fontSize: '3rem',
+                      fontSize: '0.875rem',
                     }}
                   >
-                    🛏️
+                    No photo
                   </div>
                 )}
 
@@ -248,7 +226,6 @@ export function RoomShowcase({
 
                 {/* Guests */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.875rem', color: 'var(--color-text-muted)' }}>
-                  <span>👥</span>
                   <span>Up to {room.maxGuests} guest{room.maxGuests > 1 ? 's' : ''}</span>
                 </div>
 

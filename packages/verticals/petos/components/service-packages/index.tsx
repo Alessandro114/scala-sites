@@ -40,7 +40,8 @@ export function ServicePackages({ packages, locale = 'en-GB', title = 'Care Pack
               className={`rounded-2xl border p-6 flex flex-col ${pkg.highlighted ? 'ring-2 shadow-xl scale-105' : ''}`}
               style={{
                 borderColor: pkg.highlighted ? 'var(--color-primary)' : 'var(--color-border)',
-                background: 'var(--color-bg)',
+                background: 'var(--color-surface)',
+                '--tw-ring-color': 'var(--color-primary)',
               } as React.CSSProperties}
             >
               {pkg.highlighted && (

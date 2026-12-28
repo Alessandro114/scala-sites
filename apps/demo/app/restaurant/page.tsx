@@ -46,7 +46,7 @@ const siteConfig: SiteConfig = {
     phone: '+44 20 7946 0958',
     email: 'info@thegardenkitchen.example',
     whatsapp: '+442079460958',
-    address: '42 Neal Street, Mayfair, London W1K 3PS',
+    address: '42 Mount Street, Mayfair, London W1K 3PS',
     coordinates: { lat: 51.5094, lng: -0.1478 },
   },
   social: {
@@ -274,7 +274,7 @@ const restaurantJsonLd = {
   servesCuisine: 'Italian',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: '42 Neal Street, Mayfair',
+    streetAddress: '42 Mount Street, Mayfair',
     addressLocality: 'London',
     postalCode: 'W1K 3PS',
     addressCountry: 'GB',

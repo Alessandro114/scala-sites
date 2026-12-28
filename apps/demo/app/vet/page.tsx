@@ -526,9 +526,10 @@ export default function VetDemo() {
 
       {/* Page overrides: darker greys (beats public/contrast/vet.css), visible field borders, visible FAQ title */}
       <style>{`
-        #top .pt-muted, #top label[for^="pet-"] { color: #57534e !important; -webkit-text-fill-color: #57534e !important; }
+        #top .pt-muted { color: #57534e !important; -webkit-text-fill-color: #57534e !important; }
         #booking, #book, #packages, #register, #faq { scroll-margin-top: 64px; }
-        #book input, #book select, #book textarea { background: #fff !important; border: 1px solid #78716c !important; }
+        #top #book label, #top #register label { display: block; margin-bottom: 4px; font-size: .875rem !important; font-weight: 500 !important; text-transform: none !important; letter-spacing: 0 !important; color: #374151 !important; -webkit-text-fill-color: #374151 !important; }
+        #top #book :is(input, select, textarea), #top #register input { min-height: 48px; padding: 12px 16px !important; font-size: 1rem !important; border-radius: 8px !important; background: #fff !important; border: 1px solid #78716c !important; }
         #faq h2.sr-only { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; text-align: center; font-size: 1.875rem; font-weight: 700; }
         #faq .mb-12 { margin-bottom: 1.5rem; }
         #reviews .text-xs { font-size: 0.875rem; line-height: 1.25rem; }

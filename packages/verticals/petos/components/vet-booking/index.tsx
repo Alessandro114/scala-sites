@@ -54,7 +54,7 @@ export function VetBooking({ vets, onBook }: VetBookingProps) {
               color: selectedType === type ? '#fff' : 'inherit',
             }}
           >
-            {type === 'Emergency' ? '🚨 ' : ''}{type}
+            {type}
           </button>
         ))}
       </div>
