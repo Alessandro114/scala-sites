@@ -945,6 +945,6 @@ export const CATEGORIES: Category[] = [
 ]
 
 /** Templates shown in the gallery (28/12): curated, checked by hand. The others stay in the repo and keep their URL. */
-const FEATURED_SLUGS = ['/bakery', '/restaurant-modern', '/hotel', '/clinic', '/physiotherapy', '/vet', '/law', '/recruitment', '/property-luxury', '/tutoring', '/bookstore', '/auto']
+const FEATURED_SLUGS = ['/hotel', '/clinic', '/restaurant', '/vet', '/auto']
 
 export const featured: Vertical[] = FEATURED_SLUGS.map((slug) => verticals.find((v) => v.slug === slug)!)

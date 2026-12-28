@@ -20,7 +20,7 @@ html body .max-w-3xl.mx-auto > .mb-16.text-center.reveal-up > .tracking-\[0\.4em
 html body .p-8.flex-col.relative:nth-child(1) > .mb-6 > .ml-1.text-sm{color:#bcafa3!important;-webkit-text-fill-color:#bcafa3!important;opacity:1!important}
 html body .p-8.flex-col.relative:nth-child(2) > .text-2xl.mb-2{color:#ee9d9d!important;-webkit-text-fill-color:#ee9d9d!important;opacity:1!important}
 html body .p-8.flex-col.relative:nth-child(2) > .mb-6 > .ml-1.text-sm{color:#bcafa3!important;-webkit-text-fill-color:#bcafa3!important;opacity:1!important}
-html body .p-8.flex-col.relative:nth-child(2) > .py-3.tracking-\[0\.2em\].block{color:#ee9d9d!important;-webkit-text-fill-color:#ee9d9d!important;opacity:1!important}
+html body .p-8.flex-col.relative:nth-child(2) > .py-3.tracking-\[0\.2em\].duration-300{color:#ee9d9d!important;-webkit-text-fill-color:#ee9d9d!important;opacity:1!important}
 html body .p-7.reveal-up:nth-child(1) > .mb-4.text-sm{color:#ee9d9d!important;-webkit-text-fill-color:#ee9d9d!important;opacity:1!important}
 html body .p-7.reveal-up:nth-child(2) > .mb-4.text-sm{color:#ee9d9d!important;-webkit-text-fill-color:#ee9d9d!important;opacity:1!important}
 html body .p-7.reveal-up:nth-child(3) > .mb-4.text-sm{color:#ee9d9d!important;-webkit-text-fill-color:#ee9d9d!important;opacity:1!important}

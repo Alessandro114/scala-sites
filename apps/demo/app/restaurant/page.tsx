@@ -830,9 +830,12 @@ export default function DineOSDemoPage() {
           {/* Right: BookingWidget */}
           <div className="reveal-right">
             <BookingWidget
+              title="Reserve a table"
+              submitLabel="Reserve"
+              accentColor="#8a3d18"
+              times={['12:00', '12:30', '13:00', '13:30', '18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00']}
               locale="en"
               slots={mockSlots}
-              socialProof={{ count: 347, label: 'guests booked this month' }}
               vertical="dineos"
               onSubmit={async () => {
                 await new Promise((resolve) => setTimeout(resolve, 1000))

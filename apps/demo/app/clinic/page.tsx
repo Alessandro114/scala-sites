@@ -4,6 +4,7 @@ import { createCustomTheme, themeToStyleObject } from '@scala-sites/themes'
 import { SplitHero } from '@scala-sites/core/components/split-hero'
 import { ReviewCarousel } from '@scala-sites/core/components/review-carousel'
 import { WhatsAppCTA } from '@scala-sites/core/components/whatsapp-cta'
+import { BookingWidget } from '@scala-sites/core/components/booking-widget'
 import { Footer } from '@scala-sites/core/components/footer'
 import { FAQAccordion } from '@scala-sites/core/components/faq-accordion'
 import { DoctorBooking } from '@scala-sites/clinicoos/components/doctor-booking'
@@ -14,7 +15,7 @@ const doctors = [
   {
     id: '1',
     name: 'Dr. Eleanor Shaw',
-    photo: '',
+    photo: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&h=600&fit=crop',
     specialty: 'General Practice',
     qualifications: ['MBBS', 'MRCGP', 'DCH'],
     nextSlot: 'Today 2:30 PM',
@@ -29,7 +30,7 @@ const doctors = [
   {
     id: '2',
     name: 'Dr. James Whitfield',
-    photo: '',
+    photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&h=600&fit=crop',
     specialty: 'Cardiology',
     qualifications: ['MBBS', 'MD', 'FRCP', 'FESC'],
     nextSlot: 'Tomorrow 10:00 AM',
@@ -44,7 +45,7 @@ const doctors = [
   {
     id: '3',
     name: 'Dr. Priya Nair',
-    photo: '',
+    photo: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=600&h=600&fit=crop',
     specialty: 'Dermatology',
     qualifications: ['MBBS', 'MRCP(Derm)', 'Fellowship AAD'],
     nextSlot: 'Today 4:00 PM',
@@ -59,7 +60,7 @@ const doctors = [
   {
     id: '4',
     name: 'Mr. Thomas Gallagher',
-    photo: '',
+    photo: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=600&h=600&fit=crop',
     specialty: 'Physiotherapy',
     qualifications: ['BSc Physiotherapy', 'MCSP', 'SRP', 'HCPC'],
     nextSlot: 'Today 11:00 AM',
@@ -381,6 +382,19 @@ export default function ClinicDemo() {
           subtitle="Board-certified doctors and allied health professionals — see same-day availability and book in seconds"
         />
       </div>
+
+      <section id="book" style={{ padding: '64px 24px' }}>
+        <BookingWidget
+          locale="en"
+          title="Book an appointment"
+          submitLabel="Request appointment"
+          accentColor="#0f4c5c"
+          choice={{ label: 'Service', options: ['GP Consultation', 'Cardiology', 'Dermatology', 'Physiotherapy', 'Full Health MOT'] }}
+          times={['08:30', '09:30', '10:30', '11:30', '14:00', '15:00', '16:00', '17:00']}
+          vertical="clinicos"
+          onSubmit={async () => { await new Promise((r) => setTimeout(r, 800)) }}
+        />
+      </section>
 
       <div id="treatments">
         <TreatmentMenu

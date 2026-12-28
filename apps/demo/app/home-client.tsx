@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 
-import { verticals, featured } from './lib/catalog'
+import { featured } from './lib/catalog'
 import { tagline } from './lib/i18n'
 import { useLang } from './components/lang-provider'
 import { LangSwitcher } from './components/lang-switcher'
@@ -50,7 +50,7 @@ export default function HomeClient() {
       <header className="pt-28 pb-10 px-4 sm:px-6 text-center">
         <div className="max-w-3xl mx-auto">
           <h1 className="text-4xl sm:text-6xl font-extrabold text-white leading-tight mb-5" style={{ letterSpacing: '-0.03em' }}>
-            <span className="block">{t('hero.title1', { n: featured.length })}</span>
+            <span className="block">{t('hero.title1')}</span>
             <span className="block" style={{ color: '#D4AF37' }}>{t('hero.title2')}</span>
           </h1>
           <p className="text-base sm:text-lg mb-8" style={{ color: '#CBD5E1', lineHeight: 1.7 }}>{t('hero.sub')}</p>
@@ -59,7 +59,7 @@ export default function HomeClient() {
 
       {/* ── GRID ── */}
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 justify-center">
           {featured.map((v, i) => (
             <Link
               key={v.slug}
@@ -84,7 +84,7 @@ export default function HomeClient() {
           <a href="https://github.com/Alessandro114/scala-sites" target="_blank" rel="noopener noreferrer"
             className="inline-flex min-h-[44px] items-center rounded-xl px-6 text-sm font-semibold"
             style={{ border: '1px solid #475569', color: '#E2E8F0' }}>
-            {t('gallery.all', { n: verticals.length })}
+            {t('gallery.all')}
           </a>
         </p>
       </main>

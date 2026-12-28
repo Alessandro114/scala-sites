@@ -22,6 +22,15 @@ interface BookingWidgetProps {
   socialProof?: { count: number; label: string }
   vertical?: string
   accentColor?: string
+  /** Heading of the form. */
+  title?: string
+  /** Fixed times offered; when given, the time is chosen from this list. */
+  times?: string[]
+  /** Sector choice, e.g. { label: 'Service', options: [...] }. */
+  choice?: { label: string; options: string[] }
+  /** One extra required text field, e.g. the pet's name. */
+  extraLabel?: string
+  submitLabel?: string
 }
 
 export function BookingWidget({
@@ -32,6 +41,11 @@ export function BookingWidget({
   maxGuests = 10,
   vertical = 'general',
   accentColor = '#000',
+  title,
+  times,
+  choice,
+  extraLabel,
+  submitLabel,
 }: BookingWidgetProps) {
   const [date, setDate] = useState('')
   const [time, setTime] = useState('')
@@ -40,6 +54,8 @@ export function BookingWidget({
   const [email, setEmail] = useState('')
   const [guests, setGuests] = useState(2)
   const [notes, setNotes] = useState('')
+  const [picked, setPicked] = useState('')
+  const [extra, setExtra] = useState('')
   const [step, setStep] = useState<'form' | 'confirming' | 'done'>('form')
 
   const id = useId()
@@ -52,7 +68,7 @@ export function BookingWidget({
     setStep('confirming')
     trackBooking(vertical)
     try {
-      await onSubmit({ date, time, name, phone, email, guests, notes })
+      await onSubmit({ date, time, name, phone, email, guests, notes: [picked, extra, notes].filter(Boolean).join(' · ') })
       setStep('done')
       trackBookingComplete(vertical)
     } catch {
@@ -72,9 +88,19 @@ export function BookingWidget({
 
   return (
     <div className="bg-white text-gray-900 [color-scheme:light] rounded-2xl shadow-xl p-6 md:p-8 max-w-md mx-auto">
-      <h3 className="text-2xl font-bold mb-6">{t('booking.title', locale)}</h3>
+      <h3 className="text-2xl font-bold mb-6">{title ?? t('booking.title', locale)}</h3>
 
       <form onSubmit={handleSubmit} className="space-y-4">
+        {choice && (
+          <div>
+            <label htmlFor={`${id}-choice`} className="block text-sm font-medium text-gray-700 mb-1">{choice.label}</label>
+            <select id={`${id}-choice`} required value={picked} onChange={e => setPicked(e.target.value)} className="w-full min-h-[48px] px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent bg-white">
+              <option value="" disabled>Choose…</option>
+              {choice.options.map(o => <option key={o} value={o}>{o}</option>)}
+            </select>
+          </div>
+        )}
+
         {/* Date */}
         <div>
           <label htmlFor={`${id}-date`} className="block text-sm font-medium text-gray-700 mb-1">
@@ -91,8 +117,18 @@ export function BookingWidget({
           />
         </div>
 
+        {times && (
+          <div>
+            <label htmlFor={`${id}-time`} className="block text-sm font-medium text-gray-700 mb-1">{t('booking.time', locale)}</label>
+            <select id={`${id}-time`} required value={time} onChange={e => setTime(e.target.value)} className="w-full min-h-[48px] px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent bg-white">
+              <option value="" disabled>Choose a time…</option>
+              {times.map(x => <option key={x} value={x}>{x}</option>)}
+            </select>
+          </div>
+        )}
+
         {/* Time slot picker or free input */}
-        {date && availableSlots.length > 0 ? (
+        {times ? null : date && availableSlots.length > 0 ? (
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
               {t('booking.time', locale)}
@@ -193,6 +229,18 @@ export function BookingWidget({
           />
         </div>
 
+        <div>
+          <label htmlFor={`${id}-email`} className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+          <input id={`${id}-email`} type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} className="w-full min-h-[48px] px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent bg-white" />
+        </div>
+
+        {extraLabel && (
+          <div>
+            <label htmlFor={`${id}-extra`} className="block text-sm font-medium text-gray-700 mb-1">{extraLabel}</label>
+            <input id={`${id}-extra`} type="text" required value={extra} onChange={e => setExtra(e.target.value)} className="w-full min-h-[48px] px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-black focus:border-transparent bg-white" />
+          </div>
+        )}
+
         {/* Notes */}
         <div>
           <label htmlFor={`${id}-notes`} className="block text-sm font-medium text-gray-700 mb-1">
@@ -213,8 +261,9 @@ export function BookingWidget({
           style={{ backgroundColor: accentColor }}
           className="w-full py-4 rounded-lg font-semibold text-lg text-white transition-opacity disabled:opacity-50 disabled:cursor-not-allowed hover:opacity-90"
         >
-          {step === 'confirming' ? '...' : t('booking.submit', locale)}
+          {step === 'confirming' ? '...' : submitLabel ?? t('booking.submit', locale)}
         </button>
+        <p className="text-xs text-gray-600 text-center">Demo form: nothing is sent.</p>
       </form>
     </div>
   )

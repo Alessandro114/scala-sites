@@ -333,7 +333,7 @@ export function DoctorBooking({
                     </div>
                     <a
                       href={doctor.bookingUrl || '#'}
-                      onClick={() => onBook?.(doctor.id)}
+                      onClick={() => (onBook ? onBook(doctor.id) : document.getElementById('book')?.scrollIntoView({ behavior: 'smooth' }))}
                       style={{
                         padding: '10px 20px',
                         borderRadius: 'var(--radius-md)',

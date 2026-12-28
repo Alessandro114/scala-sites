@@ -3,7 +3,7 @@
     "nav.platform": "S.C.A.L.A.",
     "nav.pricing": "Pricing",
     "hero.badge": "Open Source · MIT License",
-    "hero.title1": "{n} Industry Templates.",
+    "hero.title1": "Website templates.",
     "hero.title2": "Open Source.",
     "hero.sub": "Production-ready websites for restaurants, hotels, clinics, gyms, law firms and more. Built with Next.js + TypeScript. WhatsApp button and a ready-made SCALA API client included, with booking forms on most templates.",
     "hero.tagTemplates": "{n} Templates",
@@ -35,7 +35,7 @@
     "cat.Retail": "Retail",
     "cat.Community": "Community",
     "search.placeholder": "Search by trade: bakery, vet, hotel…",
-    "gallery.all": "All {n} templates on GitHub"
+    "gallery.all": "All templates on GitHub"
   },
   "tag": {
     "restaurant": "Classic restaurant with bookings & menu",
@@ -142,11 +142,11 @@
     "hero.eyebrow": "Pricing",
     "hero.title1": "Start free.",
     "hero.title2": "Run on an AI operating system.",
-    "hero.sub": "The 99 templates are open source (MIT) and free to use. S.C.A.L.A. is the platform that runs behind them: AI assistant, CRM, booking, analytics and automation in one system.",
+    "hero.sub": "The templates are open source (MIT) and free to use. S.C.A.L.A. is the platform that runs behind them: AI assistant, CRM, booking, analytics and automation in one system.",
     "plan.free.name": "Open-source templates",
     "plan.free.price": "Free",
     "plan.free.note": "MIT license",
-    "plan.free.f1": "99 industry templates",
+    "plan.free.f1": "Industry website templates",
     "plan.free.f2": "Next.js + TypeScript source code",
     "plan.free.f3": "Booking forms on most templates, WhatsApp button and SCALA API client",
     "plan.free.cta": "View on GitHub",

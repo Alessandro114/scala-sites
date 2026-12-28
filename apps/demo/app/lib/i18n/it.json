@@ -3,7 +3,7 @@
     "nav.platform": "S.C.A.L.A.",
     "nav.pricing": "Prezzi",
     "hero.badge": "Open source · Licenza MIT",
-    "hero.title1": "{n} template di settore.",
+    "hero.title1": "Modelli di sito.",
     "hero.title2": "Open source.",
     "hero.sub": "Siti pronti per la produzione per ristoranti, hotel, cliniche, palestre, studi legali e altro. Realizzati con Next.js + TypeScript. Inclusi pulsante WhatsApp e client API SCALA già pronto, con modulo di prenotazione nella maggior parte dei template.",
     "hero.tagTemplates": "{n} template",
@@ -35,7 +35,7 @@
     "cat.Retail": "Negozi",
     "cat.Community": "Comunità",
     "search.placeholder": "Cerca per mestiere: bakery, vet, hotel…",
-    "gallery.all": "Tutti i {n} modelli su GitHub"
+    "gallery.all": "Tutti i modelli su GitHub"
   },
   "tag": {
     "restaurant": "Ristorante classico con prenotazioni e menu",
@@ -142,11 +142,11 @@
     "hero.eyebrow": "Prezzi",
     "hero.title1": "Parti gratis.",
     "hero.title2": "Cresci su un sistema operativo AI.",
-    "hero.sub": "I 99 template sono open source (MIT) e gratuiti. S.C.A.L.A. è la piattaforma che gira dietro: assistente AI, CRM, prenotazioni, analytics e automazioni in un unico sistema.",
+    "hero.sub": "I modelli sono open source (MIT) e gratuiti. S.C.A.L.A. è la piattaforma che gira dietro: assistente AI, CRM, prenotazioni, analytics e automazioni in un unico sistema.",
     "plan.free.name": "Template open source",
     "plan.free.price": "Gratis",
     "plan.free.note": "Licenza MIT",
-    "plan.free.f1": "99 template di settore",
+    "plan.free.f1": "Modelli di sito per settore",
     "plan.free.f2": "Codice sorgente Next.js + TypeScript",
     "plan.free.f3": "Modulo di prenotazione nella maggior parte dei template, pulsante WhatsApp e client API SCALA",
     "plan.free.cta": "Vedi su GitHub",

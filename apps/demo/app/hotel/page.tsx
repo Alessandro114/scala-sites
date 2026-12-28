@@ -126,7 +126,7 @@ const experiences = [
     id: '5',
     title: 'Private Fine Dining Experience',
     description: 'Chef Thomas Aldridge creates a bespoke seven-course tasting menu in your suite or our private dining room, paired with wines selected by our Master Sommelier.',
-    image: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800',
+    image: 'https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=800',
     duration: '3 hrs',
     price: 295,
     currency: 'GBP',

@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { createCustomTheme, themeToStyleObject } from '@scala-sites/themes'
 import { ReviewCarousel } from '@scala-sites/core/components/review-carousel'
 import { WhatsAppCTA } from '@scala-sites/core/components/whatsapp-cta'
+import { BookingWidget } from '@scala-sites/core/components/booking-widget'
 import { Footer } from '@scala-sites/core/components/footer'
 import { FAQAccordion } from '@scala-sites/core/components/faq-accordion'
 import { VetBooking } from '@scala-sites/petos/components/vet-booking'
@@ -524,6 +525,20 @@ export default function VetDemo() {
       <div id="booking">
         <VetBooking vets={vets} />
       </div>
+
+      <section id="book" style={{ padding: '64px 24px' }}>
+        <BookingWidget
+          locale="en"
+          title="Book a visit for your pet"
+          submitLabel="Request visit"
+          accentColor="#166534"
+          choice={{ label: 'Visit type', options: ['Check-up', 'Vaccination', 'Dental', 'Surgery consultation'] }}
+          extraLabel="Pet name and species"
+          times={['09:00', '10:00', '11:00', '12:00', '15:00', '16:00', '17:00']}
+          vertical="petos"
+          onSubmit={async () => { await new Promise((r) => setTimeout(r, 800)) }}
+        />
+      </section>
 
       <div id="packages">
         <ServicePackages packages={packages} locale="en" title="Care Packages" />

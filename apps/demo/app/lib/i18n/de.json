@@ -3,7 +3,7 @@
     "nav.platform": "S.C.A.L.A.",
     "nav.pricing": "Preise",
     "hero.badge": "Open Source · MIT-Lizenz",
-    "hero.title1": "{n} Branchen-Templates.",
+    "hero.title1": "Website-Vorlagen.",
     "hero.title2": "Open Source.",
     "hero.sub": "Produktionsreife Websites für Restaurants, Hotels, Kliniken, Fitnessstudios, Kanzleien und mehr. Gebaut mit Next.js + TypeScript. WhatsApp-Button und ein fertiger SCALA-API-Client inklusive, Buchungsformular in den meisten Templates.",
     "hero.tagTemplates": "{n} Templates",
@@ -35,7 +35,7 @@
     "cat.Retail": "Einzelhandel",
     "cat.Community": "Gemeinschaft",
     "search.placeholder": "Nach Branche suchen: bakery, vet, hotel…",
-    "gallery.all": "Alle {n} Vorlagen auf GitHub"
+    "gallery.all": "Alle Vorlagen auf GitHub"
   },
   "tag": {
     "restaurant": "Klassisches Restaurant mit Reservierung und Speisekarte",
@@ -142,11 +142,11 @@
     "hero.eyebrow": "Preise",
     "hero.title1": "Kostenlos starten.",
     "hero.title2": "Wachsen auf einem KI-Betriebssystem.",
-    "hero.sub": "Die 99 Templates sind Open Source (MIT) und kostenlos nutzbar. S.C.A.L.A. ist die Plattform dahinter: KI-Assistent, CRM, Buchung, Analytics und Automatisierung in einem System.",
+    "hero.sub": "Die Vorlagen sind Open Source (MIT) und kostenlos. S.C.A.L.A. ist die Plattform dahinter: KI-Assistent, CRM, Buchung, Analytics und Automatisierung in einem System.",
     "plan.free.name": "Open-Source-Templates",
     "plan.free.price": "Kostenlos",
     "plan.free.note": "MIT-Lizenz",
-    "plan.free.f1": "99 Branchen-Templates",
+    "plan.free.f1": "Branchenvorlagen für Websites",
     "plan.free.f2": "Next.js- + TypeScript-Quellcode",
     "plan.free.f3": "Buchungsformular in den meisten Templates, WhatsApp-Button und SCALA-API-Client",
     "plan.free.cta": "Auf GitHub ansehen",

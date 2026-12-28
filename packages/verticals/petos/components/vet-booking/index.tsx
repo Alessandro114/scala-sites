@@ -126,7 +126,7 @@ export function VetBooking({ vets, onBook }: VetBookingProps) {
               </p>
 
               <button
-                onClick={() => onBook?.(vet.id, selectedType)}
+                onClick={() => (onBook ? onBook(vet.id, selectedType) : document.getElementById('book')?.scrollIntoView({ behavior: 'smooth' }))}
                 className="block w-full text-center py-2.5 rounded-lg text-sm font-semibold text-white transition-colors"
                 style={{ background: appointmentColors[selectedType] }}
               >

@@ -13,10 +13,10 @@ export const metadata: Metadata = {
   },
   title: {
     template: '%s | SCALA Sites',
-    default: 'SCALA Sites — 99 Industry Website Templates, Open Source',
+    default: 'SCALA Sites — Industry Website Templates, Open Source',
   },
   description:
-    '99 production-ready, industry-optimized website templates. Restaurant, hotel, clinic, gym, law firm, farm shop, vineyard, art gallery and more. Free, open source, built with Next.js + TypeScript.',
+    'Production-ready, industry-optimized website templates. Restaurant, hotel, clinic, gym, law firm, farm shop, vineyard, art gallery and more. Free, open source, built with Next.js + TypeScript.',
   keywords: [
     'website templates',
     'next.js templates',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     'S.C.A.L.A.',
     'vertical SaaS',
     'business website',
-    '99 templates',
+    'website templates',
     'farm shop website',
     'vineyard website',
     'art gallery website',
@@ -36,18 +36,18 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'S.C.A.L.A.', url: 'https://get-scala.com' }],
   openGraph: {
-    title: 'SCALA Sites — 99 Industry Website Templates',
+    title: 'SCALA Sites — Industry Website Templates',
     description:
-      '99 production-ready website templates for every industry. Restaurant, hotel, clinic, gym, law firm, vineyard, art gallery and more. Free & open source.',
+      'Production-ready website templates for every industry. Restaurant, hotel, clinic, gym, law firm, vineyard, art gallery and more. Free & open source.',
     url: 'https://sites.get-scala.com',
     siteName: 'SCALA Sites',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SCALA Sites — 99 Industry Website Templates',
+    title: 'SCALA Sites — Industry Website Templates',
     description:
-      '99 production-ready website templates for every industry. Free & open source.',
+      'Production-ready website templates for every industry. Free & open source.',
   },
   robots: {
     index: true,
