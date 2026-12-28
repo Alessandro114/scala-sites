@@ -3,7 +3,6 @@
 import { useState } from 'react'
 import type { FAQItem, Locale } from '../../lib/types'
 import { t } from '../../lib/i18n'
-import { ComparisonTable } from '../comparison-table'
 import { AnswerBlock } from '../answer-block'
 
 interface FAQAccordionProps {
@@ -36,7 +35,7 @@ export function FAQAccordion({
   subHeading,
   verticalName,
   comparisonRows,
-  accentColor = '#6c63ff',
+  accentColor = '#5046e5',
   answerBlockText,
 }: FAQAccordionProps) {
   const [open, setOpen] = useState<number | null>(null)
@@ -57,24 +56,17 @@ export function FAQAccordion({
         />
       )}
 
-      {/* AEO: Comparison Table (Donnelly element F) — always shown; uses displayName */}
-      <ComparisonTable
-        verticalName={displayName}
-        rows={comparisonRows}
-        accentColor={accentColor}
-      />
-
-      <section className="py-16 px-6" aria-label="Frequently Asked Questions">
+      <section className="py-12 px-6" aria-label="Frequently Asked Questions">
         <div className="max-w-3xl mx-auto">
           {/* Question-format H2 heading — AEO/Donnelly element C */}
-          <h2 className="text-3xl font-bold text-center mb-3">{title}</h2>
+          <h2 className="sr-only">{title}</h2>
           {subHeading && (
-            <p className="text-center text-gray-500 mb-12 text-base">{subHeading}</p>
+            <p className="text-center opacity-90 mb-12 text-base">{subHeading}</p>
           )}
           {!subHeading && <div className="mb-12" />}
 
           {/* Visible FAQ list — each question rendered as a visible H3 inside a button */}
-          <dl className="divide-y divide-gray-200">
+          <dl className="divide-y divide-current/20">
             {items.map((item, i) => {
               const isOpen = open === i
               return (
@@ -82,7 +74,7 @@ export function FAQAccordion({
                   <dt>
                     <button
                       onClick={() => setOpen(isOpen ? null : i)}
-                      className="w-full flex justify-between items-center py-5 text-left gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 rounded"
+                      className="w-full flex justify-between items-center py-5 text-left gap-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-current focus-visible:ring-offset-2 rounded"
                       aria-expanded={isOpen}
                       id={`faq-q-${i}`}
                       aria-controls={`faq-a-${i}`}
@@ -105,7 +97,7 @@ export function FAQAccordion({
                       id={`faq-a-${i}`}
                       role="region"
                       aria-labelledby={`faq-q-${i}`}
-                      className="pb-5 text-gray-600 leading-relaxed"
+                      className="pb-5 opacity-90 leading-relaxed"
                     >
                       {item.answer}
                     </dd>

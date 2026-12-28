@@ -49,7 +49,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.charcoal, accentColor: C.blue },
   contact: {
     phone: '+44 20 7890 1234',
-    email: 'hello@brushstroke.example.com',
+    email: 'hello@brushstroke.example',
     whatsapp: '+442078901234',
     address: '16 Bermondsey Street, London SE1 3UJ',
     coordinates: { lat: 51.5007, lng: -0.0785 },
@@ -168,7 +168,7 @@ const localBusinessJsonLd = {
   description: 'Professional painting and decorating in London. Interior, exterior, commercial, wallpapering, and colour consultation.',
   url: 'https://brushstroke.example.com',
   telephone: '+44 20 7890 1234',
-  email: 'hello@brushstroke.example.com',
+  email: 'hello@brushstroke.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '16 Bermondsey Street',

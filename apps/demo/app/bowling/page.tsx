@@ -41,7 +41,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.void, accentColor: C.pink },
   contact: {
     phone: '+44 20 7946 0777',
-    email: 'hello@neonstrike.com',
+    email: 'hello@neonstrike.example',
     whatsapp: '+442079460777',
     address: '88 Leisure Way, Stratford, London E20 1ET',
     coordinates: { lat: 51.5420, lng: -0.0005 },
@@ -208,7 +208,7 @@ const jsonLd = {
   description: 'London\'s most exciting bowling alley — 16 lanes, laser tag, arcade & great food.',
   url: 'https://neonstrike.example.com',
   telephone: '+44 20 7946 0777',
-  email: 'hello@neonstrike.com',
+  email: 'hello@neonstrike.example',
   priceRange: '££',
   image: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=1200&h=630&fit=crop',
   address: { '@type': 'PostalAddress', streetAddress: '88 Leisure Way, Stratford', addressLocality: 'London', postalCode: 'E20 1ET', addressCountry: 'GB' },

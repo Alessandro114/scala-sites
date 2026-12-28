@@ -1,12 +1,12 @@
 import type { MetadataRoute } from 'next'
-import { verticals } from './lib/catalog'
+import { featured } from './lib/catalog'
 
 const BASE_URL = 'https://sites.get-scala.com'
 
 // Derived from the template catalog (lib/catalog.ts) so the sitemap can never
 // drift from the gallery. Named client-demo routes (labrace, immobilcapital,
 // rse-tenderos, costruzioni) are not in the catalog on purpose: unlinked-by-design.
-const PUBLIC_SLUGS = verticals.map((v) => v.slug)
+const PUBLIC_SLUGS = featured.map((v) => v.slug)
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()

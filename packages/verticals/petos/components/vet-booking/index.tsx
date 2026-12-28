@@ -38,7 +38,7 @@ export function VetBooking({ vets, onBook }: VetBookingProps) {
       <h2 className="text-3xl font-bold text-center mb-2" style={{ fontFamily: 'var(--font-heading)' }}>
         Meet Our Veterinarians
       </h2>
-      <p className="text-center mb-8" style={{ color: 'var(--color-text-muted)' }}>
+      <p className="pt-muted text-center mb-8" style={{ color: 'var(--color-text-muted)' }}>
         Compassionate, expert care for every member of your family
       </p>
 
@@ -48,13 +48,13 @@ export function VetBooking({ vets, onBook }: VetBookingProps) {
           <button
             key={type}
             onClick={() => setSelectedType(type)}
-            className="px-5 py-2 rounded-full text-sm font-semibold transition-colors"
+            className="min-h-[44px] px-5 py-2 rounded-full text-sm font-semibold transition-colors"
             style={{
               background: selectedType === type ? appointmentColors[type] : 'var(--color-secondary)',
               color: selectedType === type ? '#fff' : 'inherit',
             }}
           >
-            {type === 'Emergency' ? '🚨 ' : ''}{type}
+            {type}
           </button>
         ))}
       </div>
@@ -67,20 +67,20 @@ export function VetBooking({ vets, onBook }: VetBookingProps) {
             style={{ borderColor: 'var(--color-border)', background: 'var(--color-surface)' }}
           >
             {/* Photo */}
-            <div className="h-64 relative">
+            <div className={vet.photo ? 'h-64 relative' : 'relative px-6 pt-6'}>
               {vet.photo ? (
-                <Image src={vet.photo} alt={vet.name} className="w-full h-full object-cover" width={1200} height={800} />
+                <Image src={vet.photo} alt={vet.name} className="w-full h-full object-cover object-top" width={1200} height={800} />
               ) : (
                 <div
-                  className="w-full h-full flex items-center justify-center text-5xl font-bold"
+                  className="w-16 h-16 rounded-full flex items-center justify-center text-xl font-bold"
                   style={{ background: 'var(--color-secondary)', color: 'var(--color-text-muted)' }}
                 >
-                  {vet.name.split(' ').map(n => n[0]).join('')}
+                  {vet.name.replace(/^(Dr|Prof|Mr|Mrs|Ms)\.?\s+/, '').split(' ').map(n => n[0]).join('')}
                 </div>
               )}
               {vet.emergency24_7 && (
                 <span
-                  className="absolute top-3 right-3 px-2 py-1 text-xs font-bold rounded-full text-white"
+                  className="absolute top-3 right-3 px-2 py-1 text-sm font-bold rounded-full text-white"
                   style={{ background: '#dc2626' }}
                 >
                   24/7 Emergency
@@ -98,7 +98,7 @@ export function VetBooking({ vets, onBook }: VetBookingProps) {
                 {vet.specialties.map(s => (
                   <span
                     key={s}
-                    className="px-2 py-0.5 text-xs rounded-full"
+                    className="px-2 py-0.5 text-sm rounded-full"
                     style={{ background: 'var(--color-secondary)', color: 'var(--color-primary)' }}
                   >
                     {s}
@@ -111,7 +111,7 @@ export function VetBooking({ vets, onBook }: VetBookingProps) {
                 {vet.qualifications.map(q => (
                   <span
                     key={q}
-                    className="px-2 py-0.5 text-xs rounded border"
+                    className="pt-muted px-2 py-0.5 text-sm rounded border"
                     style={{ borderColor: 'var(--color-border)', color: 'var(--color-text-muted)' }}
                   >
                     {q}
@@ -121,13 +121,13 @@ export function VetBooking({ vets, onBook }: VetBookingProps) {
 
               {/* Next available */}
               <p className="text-sm mb-4 flex-1">
-                <span style={{ color: 'var(--color-text-muted)' }}>Next available: </span>
+                <span className="pt-muted" style={{ color: 'var(--color-text-muted)' }}>Next available: </span>
                 <span className="font-semibold" style={{ color: '#166534' }}>{vet.nextAvailable}</span>
               </p>
 
               <button
-                onClick={() => onBook?.(vet.id, selectedType)}
-                className="block w-full text-center py-2.5 rounded-lg text-sm font-semibold text-white transition-colors"
+                onClick={() => (onBook ? onBook(vet.id, selectedType) : document.getElementById('book')?.scrollIntoView({ behavior: 'smooth' }))}
+                className="block w-full min-h-[44px] text-center py-2.5 rounded-lg text-sm font-semibold text-white transition-colors"
                 style={{ background: appointmentColors[selectedType] }}
               >
                 Book {selectedType}

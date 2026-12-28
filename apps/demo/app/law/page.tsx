@@ -42,7 +42,7 @@ const siteConfig: SiteConfig = {
   },
   contact: {
     phone: '+44 20 7353 4400',
-    email: 'enquiries@chambersandsterling.com',
+    email: 'enquiries@chambersandsterling.example',
     whatsapp: '+442073534400',
     address: '1 Temple Avenue, London EC4Y 0HA',
     coordinates: { lat: 51.5117, lng: -0.1093 },
@@ -63,7 +63,7 @@ const lawyers: Lawyer[] = [
     name: 'Victoria Ashworth',
     title: 'Partner',
     photo:
-      'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&h=600&fit=crop&crop=top',
+      'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=600&h=600&fit=crop&crop=top',
     practiceAreas: ['Corporate & M&A', 'Private Client'],
     yearsOfExperience: 24,
     notableCasesCount: 180,
@@ -82,7 +82,7 @@ const lawyers: Lawyer[] = [
     name: 'Oliver Pemberton',
     title: 'Partner',
     photo:
-      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=600&fit=crop&crop=top',
+      'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&h=600&fit=crop&crop=top',
     practiceAreas: ['Commercial Litigation', 'Employment'],
     yearsOfExperience: 20,
     notableCasesCount: 140,
@@ -101,7 +101,7 @@ const lawyers: Lawyer[] = [
     name: 'Imogen Cavendish',
     title: 'Of Counsel',
     photo:
-      'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&h=600&fit=crop&crop=top',
+      'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&h=600&fit=crop&crop=top',
     practiceAreas: ['Real Estate', 'Corporate & M&A'],
     yearsOfExperience: 18,
     notableCasesCount: 120,
@@ -391,7 +391,7 @@ const sterlingJsonLd = {
   description: 'Distinguished full-service law firm at 1 Temple Avenue, London. Corporate, Litigation, Real Estate, Employment, IP and Private Client counsel.',
   url: 'https://chambersandsterling.example.com',
   telephone: '+44 20 7353 4400',
-  email: 'enquiries@chambersandsterling.com',
+  email: 'enquiries@chambersandsterling.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '1 Temple Avenue',

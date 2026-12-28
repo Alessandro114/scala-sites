@@ -41,7 +41,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.burgundyDeep, accentColor: C.gold },
   contact: {
     phone: '+44 20 7946 0555',
-    email: 'hello@vinooscuro.com',
+    email: 'hello@vinooscuro.example',
     whatsapp: '+442079460555',
     address: '14 Bermondsey Street, London SE1 3UD',
     coordinates: { lat: 51.4995, lng: -0.0827 },

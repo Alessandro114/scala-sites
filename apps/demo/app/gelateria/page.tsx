@@ -42,7 +42,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.strawberry, accentColor: C.pistachio },
   contact: {
     phone: '+39 02 1234 5678',
-    email: 'ciao@gelateriaparadiso.com',
+    email: 'ciao@gelateriaparadiso.example',
     whatsapp: '+390212345678',
     address: 'Via Montenapoleone 8, 20121 Milano MI',
     coordinates: { lat: 45.4668, lng: 9.1905 },

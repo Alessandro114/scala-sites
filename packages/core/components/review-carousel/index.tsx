@@ -33,9 +33,8 @@ export function ReviewCarousel({
   const avgRating = reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
 
   return (
-    <section className="py-16 px-6">
+    <section className="py-12 px-6">
       <div className="max-w-3xl mx-auto text-center">
-        <h2 className="text-3xl font-bold mb-2">{t('reviews.title', locale)}</h2>
 
         {/* Aggregate rating */}
         <div className="flex items-center justify-center gap-2 mb-10">
@@ -43,7 +42,7 @@ export function ReviewCarousel({
             {[1, 2, 3, 4, 5].map(star => (
               <svg
                 key={star}
-                className={`w-5 h-5 ${star <= Math.round(avgRating) ? 'text-yellow-400' : 'text-gray-300'}`}
+                className={`w-5 h-5 ${star <= Math.round(avgRating) ? 'text-yellow-400' : 'opacity-30'}`}
                 fill="currentColor"
                 viewBox="0 0 20 20"
                 aria-hidden="true"
@@ -52,43 +51,36 @@ export function ReviewCarousel({
               </svg>
             ))}
           </div>
-          <span className="text-gray-600 text-sm">
+          <span className="text-sm">
             {t('reviews.count', locale, { count: reviews.length })}
           </span>
         </div>
 
         {/* Active review */}
         <div className="relative min-h-[160px] flex flex-col items-center justify-center">
-          <blockquote className="text-xl md:text-2xl text-gray-700 italic mb-6 leading-relaxed">
+          <blockquote className="text-xl md:text-2xl italic mb-6 leading-relaxed">
             &ldquo;{review.text}&rdquo;
           </blockquote>
           <div className="flex items-center justify-center gap-3 flex-wrap">
-            <span className="font-semibold text-gray-900">{review.author}</span>
-            {review.verified && (
-              <span className="text-xs bg-green-100 text-green-800 px-2 py-0.5 rounded-full">
-                {t('reviews.verified', locale)}
-              </span>
-            )}
-            {review.source && (
-              <span className="text-xs text-gray-400">{review.source}</span>
-            )}
+            <span className="font-semibold">{review.author}</span>
+            <span className="text-xs">Sample review</span>
           </div>
         </div>
 
         {/* Dot navigation */}
         {reviews.length > 1 && (
-          <div className="flex justify-center gap-2 mt-8" role="tablist" aria-label="Review navigation">
+          <div className="flex justify-center flex-wrap mt-8" role="tablist" aria-label="Review navigation">
             {reviews.map((_, i) => (
               <button
                 key={i}
                 role="tab"
                 aria-selected={i === current}
                 onClick={() => setCurrent(i)}
-                className={`w-2.5 h-2.5 rounded-full transition-colors ${
-                  i === current ? 'bg-black' : 'bg-gray-300 hover:bg-gray-400'
-                }`}
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center"
                 aria-label={`Review ${i + 1}`}
-              />
+              >
+                <span className={`block w-2.5 h-2.5 rounded-full ${i === current ? 'bg-current' : 'bg-current opacity-40'}`} />
+              </button>
             ))}
           </div>
         )}

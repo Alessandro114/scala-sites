@@ -49,7 +49,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.blue, accentColor: C.teal },
   contact: {
     phone: '+44 20 7946 2400',
-    email: 'hello@peakformphysio.com',
+    email: 'hello@peakformphysio.example',
     whatsapp: '+442079462400',
     address: '14 Harley Street, London W1G 9PH',
     coordinates: { lat: 51.5196, lng: -0.1479 },
@@ -112,28 +112,28 @@ const team = [
     title: 'Lead Physiotherapist, MSc Sports Physio',
     credentials: 'HCPC · CSP · BASRaT',
     speciality: 'Sports Injury & Performance Rehab',
-    image: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&h=500&fit=crop',
+    image: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=500&fit=crop',
   },
   {
     name: 'James Okafor',
     title: 'Senior Physiotherapist',
     credentials: 'HCPC · CSP',
     speciality: 'Musculoskeletal & Post-Surgery',
-    image: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&h=500&fit=crop',
+    image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=500&fit=crop',
   },
   {
     name: 'Dr. Emma Walsh',
     title: 'Pelvic Health Specialist',
     credentials: 'HCPC · CSP · POGP',
     speciality: "Women's Health & Pelvic Floor",
-    image: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=500&fit=crop',
+    image: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=400&h=500&fit=crop',
   },
   {
     name: 'Marcus Nduka',
     title: 'Neurological Physiotherapist',
     credentials: 'HCPC · ACPIN',
     speciality: 'Neuro Rehab & Vestibular',
-    image: 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=400&h=500&fit=crop',
+    image: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=400&h=500&fit=crop',
   },
 ]
 
@@ -184,7 +184,7 @@ const jsonLd = {
   description: 'HCPC-registered physiotherapy clinic on Harley Street, London.',
   url: 'https://peakformphysio.example.com',
   telephone: '+44 20 7946 2400',
-  email: 'hello@peakformphysio.com',
+  email: 'hello@peakformphysio.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '14 Harley Street',
@@ -481,7 +481,7 @@ export default function PhysiotherapyPage() {
             </div>
           </div>
           <div className="reveal-right">
-            <BookingWidget locale="en" slots={mockSlots} socialProof={{ count: 213, label: 'appointments booked this month' }} vertical="physioos"
+            <BookingWidget accentColor="#0f766e" locale="en" slots={mockSlots} socialProof={{ count: 213, label: 'appointments booked this month' }} vertical="physioos"
               onSubmit={async () => { await new Promise((r) => setTimeout(r, 1000)) }} />
           </div>
         </div>

@@ -215,7 +215,7 @@ const siteConfig = {
   name: 'The Corner Store',
   tagline: '83 Westbourne Grove, Notting Hill, London W2 4UL',
   phone: '+44 20 7229 3841',
-  email: 'hello@cornerstorenotting.co.uk',
+  email: 'hello@cornerstorenotting.example',
   address: '83 Westbourne Grove, Notting Hill, London W2 4UL',
   social: { instagram: '#', facebook: '#' },
 }
@@ -334,7 +334,7 @@ export default function ShopLocalPage() {
               description: 'Artisan groceries and deli in Notting Hill. Fresh bread, real cheese, seasonal produce.',
               url: 'https://cornerstorenotting.example.com',
               telephone: '+44 20 7229 3841',
-              email: 'hello@cornerstorenotting.co.uk',
+              email: 'hello@cornerstorenotting.example',
               address: {
                 '@type': 'PostalAddress',
                 streetAddress: '83 Westbourne Grove',

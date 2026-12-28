@@ -43,7 +43,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.navy, accentColor: C.brass },
   contact: {
     phone: '+44 1202 741 892',
-    email: 'harbour@saltwatermarina.com',
+    email: 'harbour@saltwatermarina.example',
     whatsapp: '+441202741892',
     address: 'Harbour Road, Poole, Dorset BH15 1HJ',
     coordinates: { lat: 50.7139, lng: -1.9892 },
@@ -208,7 +208,7 @@ const jsonLd = {
   description: '120-berth full-service marina in Poole Harbour with fuel dock, 35T crane, chandlery and boat services.',
   url: 'https://saltwatermarina.example.com',
   telephone: '+44 1202 741 892',
-  email: 'harbour@saltwatermarina.com',
+  email: 'harbour@saltwatermarina.example',
   priceRange: '£££',
   image: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1200&h=630&fit=crop',
   address: { '@type': 'PostalAddress', streetAddress: 'Harbour Road', addressLocality: 'Poole', postalCode: 'BH15 1HJ', addressCountry: 'GB' },

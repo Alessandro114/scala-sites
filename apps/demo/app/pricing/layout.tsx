@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Pricing — from free templates to an AI operating system',
   description:
-    'The 99 SCALA Sites templates are open source (MIT) and free. S.C.A.L.A., the platform behind them: Growth €97/month, Scale €197/month; Enterprise on request. OKTAVUS, a separate WhatsApp assistant for freelancers, €29/month, 5-day trial without a card. Prices exclude VAT.',
+    'The S.C.A.L.A. Sites templates are open source (MIT) and free. S.C.A.L.A., the platform behind them: Growth €97/month, Scale €197/month; Enterprise on request. OKTAVUS, a separate WhatsApp assistant for freelancers, €29/month, 5-day trial without a card. Prices exclude VAT.',
   alternates: { canonical: '/pricing' },
   openGraph: {
     title: 'SCALA Sites Pricing — from free templates to an AI operating system',

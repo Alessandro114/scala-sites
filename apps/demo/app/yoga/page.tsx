@@ -42,7 +42,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.charcoal, accentColor: C.earth },
   contact: {
     phone: '+44 20 7456 8901',
-    email: 'hello@stillwater-yoga.example.com',
+    email: 'hello@stillwater-yoga.example',
     whatsapp: '+442074568901',
     address: '8 Barnsbury Square, Islington, London N1 1JQ',
     coordinates: { lat: 51.5427, lng: -0.1103 },
@@ -178,7 +178,7 @@ const localBusinessJsonLd = {
   description: 'Yoga studio in Islington, London. Vinyasa, Hatha, Yin, Hot Yoga, Prenatal and Meditation classes.',
   url: 'https://stillwater-yoga.example.com',
   telephone: '+44 20 7456 8901',
-  email: 'hello@stillwater-yoga.example.com',
+  email: 'hello@stillwater-yoga.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '8 Barnsbury Square',

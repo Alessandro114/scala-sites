@@ -40,7 +40,7 @@ const siteConfig: SiteConfig = {
   },
   contact: {
     phone: '+44 20 3915 7240',
-    email: 'hello@prismcreativestudio.com',
+    email: 'hello@prismcreativestudio.example',
     whatsapp: '+442039157240',
     address: '14 Redchurch Street, Shoreditch, London E2 7DD',
     coordinates: { lat: 51.5237, lng: -0.0726 },
@@ -380,7 +380,7 @@ const prismJsonLd = {
   description: 'Award-winning creative studio in Shoreditch. Brand identity, web design, photography and film for ambitious brands.',
   url: 'https://prismcreativestudio.example.com',
   telephone: '+44 20 3915 7240',
-  email: 'hello@prismcreativestudio.com',
+  email: 'hello@prismcreativestudio.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '14 Redchurch Street, Shoreditch',

@@ -17,7 +17,7 @@ const localBusinessJsonLd = {
   description: 'Modern accountants for startups and freelancers in Shoreditch. Fixed monthly pricing from £99. MTD certified. Xero specialists.',
   url: 'https://numbrcrunch.example.com',
   telephone: '+44 20 3856 7700',
-  email: 'hello@numbrcrunch.com',
+  email: 'hello@numbrcrunch.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '22 Scrutton Street',
@@ -87,7 +87,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: '#2d2d2d', accentColor: '#00b4d8' },
   contact: {
     phone: '+44 20 3856 7700',
-    email: 'hello@numbrcrunch.com',
+    email: 'hello@numbrcrunch.example',
     whatsapp: '+442038567700',
     address: '22 Scrutton Street, Shoreditch, London EC2A 4RJ',
     coordinates: { lat: 51.5248, lng: -0.0817 },
@@ -653,7 +653,7 @@ function QuoteForm() {
       <form style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
         {[
           { label: 'Your name', type: 'text', placeholder: 'Alex Johnson' },
-          { label: 'Email address', type: 'email', placeholder: 'alex@yourstartup.com' },
+          { label: 'Email address', type: 'email', placeholder: 'alex@yourstartup.example' },
           { label: 'Business type', type: 'text', placeholder: 'e.g. SaaS startup, freelance designer' },
           { label: 'Annual revenue (approx)', type: 'text', placeholder: 'e.g. £0 (pre-revenue), £120,000' },
         ].map(field => (

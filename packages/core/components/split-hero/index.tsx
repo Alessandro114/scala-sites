@@ -86,7 +86,7 @@ export function SplitHero({
           />
           {/* Subtle gradient edge toward text panel */}
           <div
-            className={`absolute inset-y-0 w-24 pointer-events-none ${reversed ? 'right-0' : 'left-0'}`}
+            className={`hidden md:block absolute inset-y-0 w-24 pointer-events-none ${reversed ? 'right-0' : 'left-0'}`}
             style={{
               background: reversed
                 ? 'linear-gradient(to left, white, transparent)'

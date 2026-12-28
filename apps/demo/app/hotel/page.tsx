@@ -1,7 +1,7 @@
 'use client'
 
 import { createCustomTheme, themeToStyleObject } from '@scala-sites/themes'
-import { VideoHero } from '@scala-sites/core/components/video-hero'
+import { DemoHeader } from '../components/demo-header'
 import { ReviewCarousel } from '@scala-sites/core/components/review-carousel'
 import { WhatsAppCTA } from '@scala-sites/core/components/whatsapp-cta'
 import { Footer } from '@scala-sites/core/components/footer'
@@ -56,7 +56,7 @@ const rooms = [
     currency: 'GBP',
     maxGuests: 4,
     amenities: ['WiFi', 'Minibar', 'Safe', 'Bathtub', 'Terrace', 'Fireplace', 'Butler', 'Concierge', 'View'],
-    image: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=900',
+    image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?w=900',
     available: true,
   },
   {
@@ -67,7 +67,7 @@ const rooms = [
     price: 4800,
     currency: 'GBP',
     maxGuests: 6,
-    amenities: ['WiFi', 'Minibar', 'Safe', 'Bathtub', 'Terrace', 'Fireplace', 'Pool', 'Butler', 'Concierge', 'View'],
+    amenities: ['WiFi', 'Minibar', 'Safe', 'Bathtub', 'Terrace', 'Fireplace', 'Butler', 'Concierge', 'View'],
     image: 'https://images.unsplash.com/photo-1560448204-603b3fc33ddc?w=900',
     available: false,
   },
@@ -102,7 +102,7 @@ const experiences = [
     id: '3',
     title: 'Classic Afternoon Tea',
     description: 'Our celebrated afternoon tea served in the Meridian Salon. Freshly baked finger sandwiches, warm scones with Cornish clotted cream and a selection of Rare Tea Company blends.',
-    image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800',
+    image: 'https://images.unsplash.com/photo-1558160074-4d7d8bdf4256?w=800',
     duration: '1.5 hrs',
     price: 68,
     currency: 'GBP',
@@ -114,7 +114,7 @@ const experiences = [
     id: '4',
     title: 'Thames Sunset Cruise',
     description: 'A private yacht departs from Chelsea Harbour for a two-hour cruise at golden hour. Curated canapés, vintage champagne and London\'s most iconic skyline by water.',
-    image: 'https://images.unsplash.com/photo-1540518614846-7eded433c457?w=800',
+    image: 'https://images.unsplash.com/photo-1543832923-44667a44c804?w=800',
     duration: '2 hrs',
     price: 380,
     currency: 'GBP',
@@ -137,8 +137,8 @@ const experiences = [
   {
     id: '6',
     title: 'Morning Yoga & Mindfulness',
-    description: 'Start your day with a private sunrise yoga session on the rooftop terrace. Led by our resident wellness instructor, followed by a nourishing superfood breakfast.',
-    image: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800',
+    description: 'Start your day with a private sunrise yoga session in our wellness studio. Led by our resident wellness instructor, followed by a nourishing superfood breakfast.',
+    image: 'https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?w=800',
     duration: '75 min',
     price: 75,
     currency: 'GBP',
@@ -218,7 +218,7 @@ const siteConfig = {
   name: 'The Meridian Grand',
   tagline: 'Mayfair, London — Refined hospitality since 1923',
   phone: '+44 20 7123 9000',
-  email: 'reservations@meridian-grand.com',
+  email: 'reservations@meridian-grand.example',
   address: '14 Berkeley Square, Mayfair, London W1J 6BR',
   social: { instagram: '#', facebook: '#' },
 }
@@ -244,7 +244,7 @@ const hotelJsonLd = {
   name: 'The Meridian Grand',
   description: 'A singular address in Mayfair — where understated luxury meets the warmth of a private home. London\'s most discreet five-star experience.',
   telephone: '+44 20 7123 9000',
-  email: 'reservations@meridian-grand.com',
+  email: 'reservations@meridian-grand.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '14 Berkeley Square',
@@ -272,20 +272,37 @@ const hotelFaqJsonLd = {
   ],
 }
 
+/** Demo: room and experience buttons take the visitor to the availability form. */
+const goToAvailability = () => document.getElementById('availability')?.scrollIntoView({ behavior: 'smooth' })
+
 export default function HotelDemo() {
   return (
-    <div style={themeToStyleObject(theme) as React.CSSProperties}>
+    <div id="top" className="[&_.text-xs]:!text-sm" style={themeToStyleObject(theme) as React.CSSProperties}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(hotelJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(hotelFaqJsonLd) }} />
-      <VideoHero
-        title="The Meridian Grand"
-        subtitle="A singular address in Mayfair — where understated luxury meets the warmth of a private home. London's most discreet five-star experience awaits."
-        posterImage="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=1600"
-        ctaPrimary={{ label: 'Reserve a Room', href: '#rooms' }}
-        ctaSecondary={{ label: 'Explore Experiences', href: '#experiences' }}
+      <style>{`#top :is(h1, h2) { font-family: var(--font-heading) !important; text-wrap: balance; }`}</style>
+      <DemoHeader
+        name="The Meridian Grand"
+        color="#0f172a"
+        links={[{ label: 'Rooms', href: '#rooms' }, { label: 'Experiences', href: '#experiences' }, { label: 'FAQ', href: '#faq' }]}
+        cta={{ label: 'Book a stay', href: '#availability' }}
       />
 
-      <div id="availability">
+      <section
+        className="flex min-h-[78vh] items-center justify-center bg-cover bg-center px-6 py-20 text-center text-white"
+        style={{ backgroundImage: 'linear-gradient(rgba(11,17,32,0.6), rgba(11,17,32,0.7)), url(https://images.unsplash.com/photo-1529655683826-aba9b3e77383?w=1600)' }}
+      >
+        <div className="max-w-3xl">
+          <h1 className="mb-6 text-4xl font-bold leading-tight md:text-6xl">The Meridian Grand</h1>
+          <p className="mb-10 text-lg leading-relaxed [text-wrap:balance] md:text-xl">A singular address in Mayfair — where understated luxury meets the warmth of a private home. London&apos;s most discreet five-star experience awaits.</p>
+          <div className="flex flex-wrap justify-center gap-4">
+            <a href="#availability" className="inline-flex min-h-[48px] items-center rounded-lg bg-white px-8 font-semibold text-black">Reserve a Room</a>
+            <a href="#experiences" className="inline-flex min-h-[48px] items-center rounded-lg border-2 border-white px-8 font-semibold text-white">Explore Experiences</a>
+          </div>
+        </div>
+      </section>
+
+      <div id="availability" className="scroll-mt-16">
         <AvailabilityChecker
           onSearch={(params) => {
             // Replace with your availability API call
@@ -296,29 +313,31 @@ export default function HotelDemo() {
         />
       </div>
 
-      <div id="rooms">
+      <div id="rooms" className="scroll-mt-16">
         <RoomShowcase
           rooms={rooms}
           locale="en"
           title="Rooms & Suites"
           subtitle="Each of our rooms is a sanctuary — designed with care and furnished with the finest British craftsmanship"
-          onBook={(id) => { /* Replace with booking handler */ }}
+          onBook={goToAvailability}
         />
       </div>
 
-      <div id="experiences">
+      <div id="experiences" className="scroll-mt-16">
         <ExperienceGrid
           experiences={experiences}
           locale="en"
           title="Curated Experiences"
           subtitle="From private dining to twilight river cruises — moments crafted exclusively for our guests"
-          onBook={(id) => { /* Replace with booking handler */ }}
+          onBook={goToAvailability}
         />
       </div>
 
       <ReviewCarousel reviews={reviews} locale="en" />
 
-      <FAQAccordion items={faqs} verticalName="TravelOS" locale="en" />
+      <div id="faq" className="scroll-mt-16 [&_h2]:!not-sr-only [&_h2]:!text-center [&_h2]:!text-3xl [&_h2]:!font-bold">
+        <FAQAccordion items={faqs} verticalName="TravelOS" locale="en" />
+      </div>
 
       <Footer config={siteConfig} locale="en" />
 

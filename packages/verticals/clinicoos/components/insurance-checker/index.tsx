@@ -65,7 +65,7 @@ function FieldLabel({ children, required }: { children: React.ReactNode; require
     <label
       style={{
         display: 'block',
-        fontSize: '0.72rem',
+        fontSize: '0.875rem',
         fontWeight: 700,
         textTransform: 'uppercase',
         letterSpacing: '0.07em',
@@ -209,7 +209,7 @@ export function InsuranceChecker({
                 ))}
               </select>
               {errors.provider && (
-                <p style={{ color: '#dc2626', fontSize: '0.75rem', marginTop: '4px' }}>{errors.provider}</p>
+                <p style={{ color: '#dc2626', fontSize: '0.875rem', marginTop: '4px' }}>{errors.provider}</p>
               )}
             </div>
 
@@ -234,7 +234,7 @@ export function InsuranceChecker({
                 ))}
               </select>
               {errors.plan && (
-                <p style={{ color: '#dc2626', fontSize: '0.75rem', marginTop: '4px' }}>{errors.plan}</p>
+                <p style={{ color: '#dc2626', fontSize: '0.875rem', marginTop: '4px' }}>{errors.plan}</p>
               )}
             </div>
 
@@ -247,7 +247,7 @@ export function InsuranceChecker({
                 borderRadius: 'var(--radius-md)',
                 background: 'var(--color-secondary)',
                 border: '1px solid var(--color-border)',
-                fontSize: '0.8125rem',
+                fontSize: '0.875rem',
                 color: 'var(--color-text-muted)',
                 lineHeight: 1.55,
               }}
@@ -329,7 +329,7 @@ export function InsuranceChecker({
                   border: '1px solid var(--color-border)',
                   background: 'transparent',
                   color: 'var(--color-text-muted)',
-                  fontSize: '0.8rem',
+                  fontSize: '0.875rem',
                   cursor: 'pointer',
                   flexShrink: 0,
                 }}
@@ -364,7 +364,7 @@ export function InsuranceChecker({
                     <div style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--color-text)', marginBottom: '2px' }}>
                       {result.treatment}
                     </div>
-                    <div style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', lineHeight: 1.5 }}>
+                    <div style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)', lineHeight: 1.5 }}>
                       {result.coverageNote}
                     </div>
                   </div>
@@ -373,7 +373,7 @@ export function InsuranceChecker({
                       flexShrink: 0,
                       padding: '3px 9px',
                       borderRadius: 'var(--radius-full)',
-                      fontSize: '0.68rem',
+                      fontSize: '0.875rem',
                       fontWeight: 700,
                       textTransform: 'uppercase',
                       letterSpacing: '0.05em',
@@ -425,7 +425,7 @@ export function InsuranceChecker({
                       autoComplete="name"
                       style={{ ...inputStyle, borderColor: errors.name ? '#dc2626' : 'var(--color-border)' }}
                     />
-                    {errors.name && <p style={{ color: '#dc2626', fontSize: '0.75rem', marginTop: '4px' }}>{errors.name}</p>}
+                    {errors.name && <p style={{ color: '#dc2626', fontSize: '0.875rem', marginTop: '4px' }}>{errors.name}</p>}
                   </div>
                   <div>
                     <FieldLabel required>Phone Number</FieldLabel>
@@ -437,7 +437,7 @@ export function InsuranceChecker({
                       autoComplete="tel"
                       style={{ ...inputStyle, borderColor: errors.phone ? '#dc2626' : 'var(--color-border)' }}
                     />
-                    {errors.phone && <p style={{ color: '#dc2626', fontSize: '0.75rem', marginTop: '4px' }}>{errors.phone}</p>}
+                    {errors.phone && <p style={{ color: '#dc2626', fontSize: '0.875rem', marginTop: '4px' }}>{errors.phone}</p>}
                   </div>
                 </div>
 
@@ -451,7 +451,7 @@ export function InsuranceChecker({
                     autoComplete="email"
                     style={{ ...inputStyle, borderColor: errors.email ? '#dc2626' : 'var(--color-border)' }}
                   />
-                  {errors.email && <p style={{ color: '#dc2626', fontSize: '0.75rem', marginTop: '4px' }}>{errors.email}</p>}
+                  {errors.email && <p style={{ color: '#dc2626', fontSize: '0.875rem', marginTop: '4px' }}>{errors.email}</p>}
                 </div>
 
                 {errors._global && (
@@ -500,7 +500,7 @@ export function InsuranceChecker({
                   )}
                 </button>
 
-                <p style={{ textAlign: 'center', fontSize: '0.75rem', color: 'var(--color-text-muted)', margin: 0 }}>
+                <p style={{ textAlign: 'center', fontSize: '0.875rem', color: 'var(--color-text-muted)', margin: 0 }}>
                   We will never share your details. Privacy policy applies.
                 </p>
               </form>

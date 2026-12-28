@@ -23,7 +23,7 @@ const localBusinessJsonLd = {
   description: 'Expert color, precision cuts, and luxury treatments in Soho, London.',
   url: 'https://studioluxehair.example.com',
   telephone: '+44 20 7432 1098',
-  email: 'hello@studioluxehair.com',
+  email: 'hello@studioluxehair.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '28 Brewer Street',
@@ -138,7 +138,7 @@ const siteConfig = {
   name: 'Studio Luxe Hair',
   tagline: 'Expert color, cut & care — Soho, London',
   phone: '+44 20 7432 1098',
-  email: 'hello@yourdomain.com',
+  email: 'hello@yourdomain.example',
   address: '28 Brewer Street, London W1F 0SR',
   social: { instagram: '#', facebook: '#', tiktok: '#' },
 }

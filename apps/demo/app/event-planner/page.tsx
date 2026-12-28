@@ -52,7 +52,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.gold, accentColor: C.rose },
   contact: {
     phone: '+44 20 7946 4455',
-    email: 'hello@lumiere-events.com',
+    email: 'hello@lumiere-events.example',
     whatsapp: '+442079464455',
     address: '28 Mayfair Place, London W1J 8AJ',
     coordinates: { lat: 51.5071, lng: -0.1505 },
@@ -154,7 +154,7 @@ const localBusinessJsonLd = {
   description: 'Award-winning luxury event planning company in London specialising in corporate events, weddings, private parties and galas.',
   url: 'https://lumiere-events.example.com',
   telephone: '+44 20 7946 4455',
-  email: 'hello@lumiere-events.com',
+  email: 'hello@lumiere-events.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '28 Mayfair Place',
@@ -602,7 +602,7 @@ export default function EventOSPage() {
             <div className="space-y-5">
               {[
                 { title: 'Studio', detail: '28 Mayfair Place, London W1J 8AJ' },
-                { title: 'Enquiries', detail: 'hello@lumiere-events.com · +44 20 7946 4455' },
+                { title: 'Enquiries', detail: 'hello@lumiere-events.example · +44 20 7946 4455' },
                 { title: 'Response Time', detail: 'We reply to all enquiries within 4 hours.' },
               ].map((info) => (
                 <div key={info.title} className="flex gap-4 items-start">

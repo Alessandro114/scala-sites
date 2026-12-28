@@ -39,7 +39,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.gold, accentColor: C.deepRed },
   contact: {
     phone: '+44 1865 556 200',
-    email: 'hello@standrewschurch.org',
+    email: 'hello@standrewschurch.example',
     whatsapp: '+441865556200',
     address: '12 St Andrew\'s Road, Oxford OX1 3HN',
     coordinates: { lat: 51.7520, lng: -1.2577 },
@@ -185,7 +185,7 @@ const churchJsonLd = {
   description: 'Welcoming, inclusive community church in Oxford with Sunday services and ministries for all ages.',
   url: 'https://standrewschurch.example.org',
   telephone: '+44 1865 556 200',
-  email: 'hello@standrewschurch.org',
+  email: 'hello@standrewschurch.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: "12 St Andrew's Road",

@@ -33,18 +33,6 @@ const CATEGORY_COLORS: Record<string, string> = {
   'Paediatrics': '#d97706',
 }
 
-const CATEGORY_ICONS: Record<string, string> = {
-  'General Medicine': '⚕',
-  'Dental': '✦',
-  'Dermatology': '◈',
-  'Physiotherapy': '◉',
-  'Cardiology': '♥',
-  'Diagnostics': '◆',
-  'Mental Health': '◎',
-  'Nutrition': '◑',
-  'Paediatrics': '◐',
-}
-
 function ClockIcon() {
   return (
     <svg viewBox="0 0 20 20" style={{ width: '12px', height: '12px', fill: 'currentColor', flexShrink: 0 }}>
@@ -125,7 +113,6 @@ export function TreatmentMenu({
           {['all', ...categories].map(cat => {
             const color = CATEGORY_COLORS[cat] || 'var(--color-primary)'
             const isActive = activeCategory === cat
-            const icon = CATEGORY_ICONS[cat]
             return (
               <button
                 key={cat}
@@ -145,9 +132,6 @@ export function TreatmentMenu({
                   transition: 'all 0.2s',
                 }}
               >
-                {cat !== 'all' && icon && (
-                  <span style={{ fontSize: '0.85rem', lineHeight: 1 }}>{icon}</span>
-                )}
                 {cat === 'all' ? 'All Categories' : cat}
               </button>
             )
@@ -159,29 +143,11 @@ export function TreatmentMenu({
           {Object.entries(grouped).map(([cat, items]) => {
             if (items.length === 0) return null
             const catColor = CATEGORY_COLORS[cat] || 'var(--color-primary)'
-            const catIcon = CATEGORY_ICONS[cat]
             return (
               <div key={cat}>
                 {/* Category heading (only when showing all) */}
                 {activeCategory === 'all' && (
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px' }}>
-                    <span
-                      style={{
-                        width: '36px',
-                        height: '36px',
-                        borderRadius: 'var(--radius-md)',
-                        background: `${catColor}18`,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        fontSize: '1rem',
-                        color: catColor,
-                        fontWeight: 700,
-                        flexShrink: 0,
-                      }}
-                    >
-                      {catIcon || cat[0]}
-                    </span>
                     <h3
                       style={{
                         fontFamily: 'var(--font-heading)',
@@ -200,8 +166,8 @@ export function TreatmentMenu({
                 {/* Treatment cards */}
                 <div
                   style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+                    display: 'flex',
+                    flexWrap: 'wrap',
                     gap: '16px',
                   }}
                 >
@@ -209,6 +175,7 @@ export function TreatmentMenu({
                     <div
                       key={treatment.id}
                       style={{
+                        flex: '1 1 300px',
                         borderRadius: 'var(--radius-lg)',
                         border: '1px solid var(--color-border)',
                         background: 'var(--color-bg)',
@@ -233,7 +200,7 @@ export function TreatmentMenu({
                       />
 
                       {/* Name + badge */}
-                      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '10px' }}>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'space-between', gap: '10px' }}>
                         <h4
                           style={{
                             fontFamily: 'var(--font-heading)',
@@ -252,7 +219,7 @@ export function TreatmentMenu({
                               flexShrink: 0,
                               padding: '3px 9px',
                               borderRadius: 'var(--radius-full)',
-                              fontSize: '0.62rem',
+                              fontSize: '0.875rem',
                               fontWeight: 700,
                               textTransform: 'uppercase',
                               letterSpacing: '0.06em',
@@ -269,7 +236,7 @@ export function TreatmentMenu({
                       {treatment.description && (
                         <p
                           style={{
-                            fontSize: '0.8125rem',
+                            fontSize: '0.875rem',
                             color: 'var(--color-text-muted)',
                             lineHeight: 1.6,
                             margin: 0,
@@ -299,7 +266,7 @@ export function TreatmentMenu({
                               display: 'inline-flex',
                               alignItems: 'center',
                               gap: '4px',
-                              fontSize: '0.78rem',
+                              fontSize: '0.875rem',
                               color: 'var(--color-text-muted)',
                             }}
                           >
@@ -316,7 +283,7 @@ export function TreatmentMenu({
                                 gap: '3px',
                                 padding: '2px 7px',
                                 borderRadius: 'var(--radius-full)',
-                                fontSize: '0.68rem',
+                                fontSize: '0.875rem',
                                 fontWeight: 600,
                                 background: '#f0fdf4',
                                 color: '#16a34a',
@@ -331,7 +298,7 @@ export function TreatmentMenu({
 
                         {/* Price */}
                         <div>
-                          <span style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)', marginRight: '2px' }}>
+                          <span style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)', marginRight: '2px' }}>
                             from
                           </span>
                           <span

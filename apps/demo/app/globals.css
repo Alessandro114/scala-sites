@@ -239,14 +239,14 @@ body {
 .bento-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-auto-rows: 200px;
+  grid-auto-rows: minmax(200px, auto);
   gap: 16px;
 }
 .bento-grid > *:nth-child(1) { grid-column: span 2; grid-row: span 2; }
 .bento-grid > *:nth-child(4) { grid-column: span 2; }
 .bento-grid > *:nth-child(7) { grid-column: span 2; grid-row: span 2; }
 @media (max-width: 768px) {
-  .bento-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
+  .bento-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: minmax(160px, auto); }
   .bento-grid > * { grid-column: span 1 !important; grid-row: span 1 !important; }
   .bento-grid > *:nth-child(1) { grid-column: span 2; }
 }
@@ -327,3 +327,32 @@ section { overflow-x: clip; }
 
 /* I cerchi sfocati decorativi vanno ancorati (e tagliati) dentro la loro sezione. */
 section.overflow-hidden, section.grain { position: relative; }
+
+/* Menu a una colonna sui telefoni stretti: le due colonne tagliavano titoli ed etichette (27/12). */
+@media (max-width: 520px) { .bento-grid { grid-template-columns: 1fr; } .bento-grid > * { grid-column: span 1 !important; } }
+
+/* Leggibilità dei modelli (28/12): niente testo corrente sottile, niente bianco quasi trasparente. */
+p.font-light, p.font-extralight, li.font-light, p.font-thin { font-weight: 400; }
+.text-white\/30, .text-white\/40, .text-white\/50, .text-white\/60 { color: rgb(255 255 255 / 0.82) !important; -webkit-text-fill-color: currentColor !important; }
+/* Sui telefoni i due pulsanti fissi coprivano testo e pulsanti: più piccoli e più in basso. */
+@media (max-width: 520px) { .sc-theme-toggle { width: 44px !important; height: 44px !important; left: 8px !important; bottom: 8px !important; } a[href*="wa.me"].fixed { width: 44px !important; height: 44px !important; right: 8px !important; bottom: 8px !important; } }
+
+/* Autosalone: una colonna sotto i 900 px, altrimenti i riquadri schiacciavano il titolo (28/12). */
+.auto-hero { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .auto-hero { grid-template-columns: minmax(0, 1fr) auto; } }
+
+/* Veterinario: una colonna sotto i 768 px (28/12). */
+.vet-hero { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 768px) { .vet-hero { grid-template-columns: 1fr 1fr; } }
+
+/* Testi secondari dei modelli curati: almeno 14 px (28/12). */
+main p.text-xs, section p.text-xs, section li.text-xs { font-size: 0.875rem; line-height: 1.5; }
+
+/* Autosalone: filtri richiusi sul telefono (28/12). */
+.vi-toggle { display: none; }
+@media (max-width: 767px) { .vi-toggle { display: block; } .vi-filters:not(.open) { display: none !important; } }
+
+h1, h2 { text-wrap: balance; }
+
+/* Clinica sul telefono: la foto non deve spingere titolo e pulsante sotto la prima schermata. */
+@media (max-width: 767px) { .clinic-hero section, .clinic-hero section > div { min-height: 0 !important; } .clinic-hero section > div > div:last-child { flex: none; min-height: 220px !important; height: 220px; } .clinic-hero section > div > div:first-child { padding-top: 24px !important; padding-bottom: 32px !important; } }

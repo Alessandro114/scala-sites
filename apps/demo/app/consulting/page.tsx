@@ -51,7 +51,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.navy, accentColor: C.accentBlue },
   contact: {
     phone: '+44 20 7946 3200',
-    email: 'enquiries@vantagepartners.com',
+    email: 'enquiries@vantagepartners.example',
     whatsapp: '+442079463200',
     address: 'One Canada Square, Canary Wharf, London E14 5AB',
     coordinates: { lat: 51.5055, lng: -0.0235 },
@@ -133,7 +133,7 @@ const consultJsonLd = {
   description: 'Boutique management consulting firm. Strategy, Operations, Digital Transformation, M&A.',
   url: 'https://vantagepartners.example.com',
   telephone: '+44 20 7946 3200',
-  email: 'enquiries@vantagepartners.com',
+  email: 'enquiries@vantagepartners.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'One Canada Square',
@@ -516,7 +516,7 @@ export default function ConsultingPage() {
               {[
                 { label: 'London Office', detail: 'One Canada Square, Canary Wharf, E14 5AB' },
                 { label: 'Phone', detail: '+44 20 7946 3200' },
-                { label: 'Email', detail: 'enquiries@vantagepartners.com' },
+                { label: 'Email', detail: 'enquiries@vantagepartners.example' },
                 { label: 'NDA', detail: 'Happy to sign before the first call if required' },
               ].map((info) => (
                 <div key={info.label} className="flex gap-4 items-start">

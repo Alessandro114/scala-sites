@@ -40,7 +40,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.void, accentColor: C.purple },
   contact: {
     phone: '+44 20 7946 0321',
-    email: 'book@thecryptex.com',
+    email: 'book@thecryptex.example',
     whatsapp: '+442079460321',
     address: '17 Shaftesbury Avenue, Soho, London W1D 7EH',
     coordinates: { lat: 51.5131, lng: -0.1313 },
@@ -228,7 +228,7 @@ const jsonLd = {
   description: 'Award-winning escape rooms in London — 4 unique themed rooms for team building, birthdays, and corporate events.',
   url: 'https://thecryptex.example.com',
   telephone: '+44 20 7946 0321',
-  email: 'book@thecryptex.com',
+  email: 'book@thecryptex.example',
   image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&h=630&fit=crop',
   priceRange: '££',
   address: {

@@ -242,7 +242,7 @@ const siteConfig = {
   name: 'Ashworth Manor',
   tagline: 'A historic Surrey estate for your perfect day',
   phone: '+44 1372 555 890',
-  email: 'weddings@ashworthmanor.co.uk',
+  email: 'weddings@ashworthmanor.example',
   address: 'Ashworth Lane, Surrey KT11 3QW',
   social: { instagram: '#', facebook: '#' },
 }
@@ -253,7 +253,7 @@ const weddingJsonLd = {
   name: 'Ashworth Manor',
   description: 'A Grade II listed Surrey estate offering four breathtaking spaces for intimate celebrations to grand receptions of 300 guests.',
   telephone: '+44 1372 555 890',
-  email: 'weddings@ashworthmanor.co.uk',
+  email: 'weddings@ashworthmanor.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Ashworth Lane',

@@ -21,7 +21,7 @@ const localBusinessJsonLd = {
   description: 'Premium residential and commercial properties across London\'s most desirable neighbourhoods.',
   url: 'https://kensingtonpartners.example.com',
   telephone: '+44 20 7123 4567',
-  email: 'hello@kensingtonpartners.com',
+  email: 'hello@kensingtonpartners.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '15 Mayfair Lane',
@@ -120,7 +120,7 @@ const siteConfig = {
   name: 'Kensington & Partners',
   tagline: 'Your trusted partner in London real estate since 2010',
   phone: '+44 20 7123 4567',
-  email: 'hello@yourdomain.com',
+  email: 'hello@yourdomain.example',
   address: '15 Mayfair Lane, London W1K 3QT',
   social: { instagram: '#', facebook: '#' },
 }

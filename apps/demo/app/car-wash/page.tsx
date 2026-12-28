@@ -37,7 +37,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.dark, accentColor: C.water },
   contact: {
     phone: '+44 20 7946 0788',
-    email: 'info@shinezone.com',
+    email: 'info@shinezone.example',
     whatsapp: '+442079460788',
     address: '12 Depot Road, Park Royal, London NW10 7DP',
     coordinates: { lat: 51.5266, lng: -0.2838 },
@@ -157,7 +157,7 @@ const businessJsonLd = {
   description: 'Professional car wash, valeting and ceramic coating services in London.',
   url: 'https://shinezone.example.com',
   telephone: '+44 20 7946 0788',
-  email: 'info@shinezone.com',
+  email: 'info@shinezone.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '12 Depot Road, Park Royal',

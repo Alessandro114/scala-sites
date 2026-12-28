@@ -39,7 +39,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.earth, accentColor: C.sage },
   contact: {
     phone: '+44 1604 882 194',
-    email: 'hello@greenacrefarm.co.uk',
+    email: 'hello@greenacrefarm.example',
     whatsapp: '+441604882194',
     address: 'Green Acre Farm, Weston Lane, Northamptonshire NN7 4PQ',
     coordinates: { lat: 52.2397, lng: -1.0221 },
@@ -181,7 +181,7 @@ const farmJsonLd = {
   description: '100% certified organic farm shop offering weekly veg boxes, fresh dairy, meat, bakery, and preserves.',
   url: 'https://greenacrefarm.example.com',
   telephone: '+44 1604 882 194',
-  email: 'hello@greenacrefarm.co.uk',
+  email: 'hello@greenacrefarm.example',
   image: 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=1200&h=630&fit=crop',
   address: {
     '@type': 'PostalAddress',

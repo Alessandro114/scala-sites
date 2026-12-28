@@ -39,7 +39,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.espresso, accentColor: C.sage },
   contact: {
     phone: '+44 20 7946 0771',
-    email: 'hello@workshopcoffee.com',
+    email: 'hello@workshopcoffee.example',
     whatsapp: '+442079460771',
     address: '27 Clerkenwell Road, London EC1M 5RN',
     coordinates: { lat: 51.5225, lng: -0.1042 },
@@ -177,7 +177,7 @@ const cafeJsonLd = {
   description: 'Third wave coffee house with single-origin beans, expert brewing methods, and artisan food.',
   url: 'https://workshopcoffee.example.com',
   telephone: '+44 20 7946 0771',
-  email: 'hello@workshopcoffee.com',
+  email: 'hello@workshopcoffee.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '27 Clerkenwell Road',

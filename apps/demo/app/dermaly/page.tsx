@@ -18,7 +18,7 @@ const localBusinessJsonLd = {
   description: 'Advanced dermatology & cosmetic medicine on Harley Street. GMC-registered doctors performing Botox, fillers, laser resurfacing, and advanced skin science.',
   url: 'https://aestheticclinic.example.com',
   telephone: '+44 20 7935 8800',
-  email: 'consultations@aestheticclinic.example.com',
+  email: 'consultations@aestheticclinic.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '72 Harley Street',
@@ -309,7 +309,7 @@ const siteConfig = {
   name: 'The Aesthetic Clinic — Harley Street',
   tagline: 'Advanced dermatology & cosmetic medicine, Harley Street',
   phone: '+44 20 7935 8800',
-  email: 'consultations@aestheticclinic.example.com',
+  email: 'consultations@aestheticclinic.example',
   address: '72 Harley Street, London W1G 7HG',
   social: { instagram: '#', facebook: '#' },
 }

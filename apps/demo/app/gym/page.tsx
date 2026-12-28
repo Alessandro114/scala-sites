@@ -21,7 +21,7 @@ const localBusinessJsonLd = {
   description: 'CrossFit, strength training, HIIT, and yoga classes. Expert coaches, real community.',
   url: 'https://forgeathletics.example.com',
   telephone: '+44 20 7555 7890',
-  email: 'hello@forgeathletics.com',
+  email: 'hello@forgeathletics.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '84 Hackney Road',
@@ -152,7 +152,7 @@ const siteConfig = {
   name: 'Forge Athletics',
   tagline: 'Strength, community, results — since 2018',
   phone: '+44 20 7555 7890',
-  email: 'hello@yourdomain.com',
+  email: 'hello@yourdomain.example',
   address: '84 Hackney Road, London E2 7QZ',
   social: { instagram: '#', facebook: '#' },
 }

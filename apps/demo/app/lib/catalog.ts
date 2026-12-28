@@ -3,6 +3,7 @@ export type Category =
   | 'Food & Drink'
   | 'Property'
   | 'Health & Beauty'
+  | 'Veterinary'
   | 'Creative'
   | 'Professional Services'
   | 'Education'
@@ -303,7 +304,7 @@ export const verticals: Vertical[] = [
     tagline: 'Veterinary clinic, pet care & grooming',
     color: '#052e16',
     colorEnd: '#16a34a',
-    category: 'Health & Beauty',
+    category: 'Veterinary',
     icon: '🐾',
   },
   {
@@ -312,7 +313,7 @@ export const verticals: Vertical[] = [
     tagline: 'Exotic & small animal specialists',
     color: '#0a2318',
     colorEnd: '#2d6a4f',
-    category: 'Health & Beauty',
+    category: 'Veterinary',
     icon: '🦎',
   },
   {
@@ -393,7 +394,7 @@ export const verticals: Vertical[] = [
     slug: '/agency',
     tagline: 'Performance marketing & brand strategy',
     color: '#1e1b4b',
-    colorEnd: '#6c63ff',
+    colorEnd: '#5046e5',
     category: 'Creative',
     icon: '📈',
   },
@@ -465,7 +466,7 @@ export const verticals: Vertical[] = [
     slug: '/dj',
     tagline: 'DJ & music producer — bookings & mixes',
     color: '#0a0a14',
-    colorEnd: '#6c63ff',
+    colorEnd: '#5046e5',
     category: 'Creative',
     icon: '🎧',
   },
@@ -943,3 +944,8 @@ export const CATEGORIES: Category[] = [
   'Retail',
   'Community',
 ]
+
+/** Templates shown in the gallery (28/12): curated, checked by hand. The others stay in the repo and keep their URL. */
+const FEATURED_SLUGS = ['/hotel', '/clinic', '/restaurant', '/vet', '/auto']
+
+export const featured: Vertical[] = FEATURED_SLUGS.map((slug) => verticals.find((v) => v.slug === slug)!)

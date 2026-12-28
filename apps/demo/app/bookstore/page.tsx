@@ -55,7 +55,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.ink, accentColor: C.leather },
   contact: {
     phone: '+44 20 7234 5678',
-    email: 'hello@chapterandverse.com',
+    email: 'hello@chapterandverse.example',
     whatsapp: '+442072345678',
     address: '22 Museum Street, Bloomsbury, London WC1A 1JT',
     coordinates: { lat: 51.5193, lng: -0.1256 },
@@ -108,7 +108,7 @@ const localBusinessJsonLd = {
   description: 'Independent bookshop in Bloomsbury, London. Est. 1985. 20,000+ titles, book club, author events, café.',
   url: 'https://chapterandverse.example.com',
   telephone: '+44 20 7234 5678',
-  email: 'hello@chapterandverse.com',
+  email: 'hello@chapterandverse.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '22 Museum Street',
@@ -532,7 +532,7 @@ export default function BookOSDemoPage() {
                 reviewer: 'Priya, Buying',
                 review: 'Vietnam. Nurses. Courage. I sobbed throughout the final third. One of her very best.',
                 genre: 'Historical Fiction',
-                img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=600&fit=crop',
+                img: 'https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=400&h=600&fit=crop',
                 ribbon: '#6a0572',
               },
             ].map((book, i) => (
@@ -555,7 +555,11 @@ export default function BookOSDemoPage() {
                   }}
                 />
                 <div className="h-48 overflow-hidden">
-                  <Image src={book.img} alt={book.title} className="w-full h-full object-cover" width={1200} height={800} />
+                  <div aria-hidden="true" className="w-full h-full flex flex-col justify-between p-6 text-center" style={{ background: ['#3a1d07', '#1e293b', '#264653', '#5b2333'][['The Passenger', 'Yellowface', 'Orbital', 'The Women'].indexOf(book.title) % 4], color: '#f5ede1' }}>
+                    <span className="text-xs tracking-[0.3em] uppercase">Staff pick</span>
+                    <span className="text-2xl font-semibold serif leading-snug">{book.title}</span>
+                    <span className="text-sm">{book.author}</span>
+                  </div>
                 </div>
                 <div className="p-6">
                   <span
@@ -592,7 +596,7 @@ export default function BookOSDemoPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 stagger-children">
             {[
               {
-                date: 'Thu 14 Aug',
+                date: 'Second Thursday',
                 time: '18:30',
                 title: 'Author Reading: Maggie O\'Farrell',
                 desc: 'The beloved author of Hamnet and The Marriage Portrait reads from her forthcoming novel. Q&A and book signing to follow.',
@@ -601,7 +605,7 @@ export default function BookOSDemoPage() {
                 seats: '14 seats left',
               },
               {
-                date: 'Sat 23 Aug',
+                date: 'Every Saturday',
                 time: '10:30',
                 title: 'Story Time for Under 7s',
                 desc: 'Our Saturday morning Story Time with Katie, our children\'s storyteller. Interactive, imaginative, and always magical. All ages 2–7 welcome.',
@@ -610,10 +614,10 @@ export default function BookOSDemoPage() {
                 seats: 'Free, drop-in',
               },
               {
-                date: 'Thu 28 Aug',
+                date: 'Last Thursday',
                 time: '18:30',
-                title: 'Book Club: August Selection',
-                desc: 'Monthly book club meeting to discuss our August pick. All members welcome, newcomers encouraged. Wine and conversation provided.',
+                title: 'Book Club: Monthly Selection',
+                desc: 'Monthly book club meeting to discuss this month’s pick. All members welcome, newcomers encouraged. Wine and conversation provided.',
                 type: 'Book Club',
                 col: '#264653',
                 seats: 'Members only',
@@ -623,7 +627,7 @@ export default function BookOSDemoPage() {
                 key={event.title}
                 className="reveal-up rounded-xl p-7 cursor-pointer group transition-all duration-300"
                 style={{
-                  backgroundColor: C.leather ?? C.inkMid,
+                  backgroundColor: '#3a1d07',
                   border: `1px solid ${event.col}33`,
                   animationDelay: `${i * 0.1}s`,
                 }}
@@ -632,19 +636,19 @@ export default function BookOSDemoPage() {
               >
                 <div className="flex justify-between items-start mb-5">
                   <div>
-                    <div className="text-xs tracking-widest uppercase mb-1" style={{ color: event.col }}>{event.type}</div>
+                    <div className="text-xs tracking-widest uppercase mb-1" style={{ color: '#ffd9a8' }}>{event.type}</div>
                     <div className="text-sm font-bold" style={S.white}>{event.date} · {event.time}</div>
                   </div>
                   <span
                     className="text-[10px] tracking-widest uppercase px-2 py-1 rounded-full flex-shrink-0"
-                    style={{ backgroundColor: `${event.col}22`, color: event.col }}
+                    style={{ backgroundColor: 'rgba(255,255,255,0.1)', color: '#ffd9a8' }}
                   >
                     {event.seats}
                   </span>
                 </div>
                 <h3 className="text-base font-semibold serif mb-3" style={S.white}>{event.title}</h3>
-                <p className="text-sm leading-relaxed" style={{ color: `${C.white}66` }}>{event.desc}</p>
-                <div className="mt-6 text-xs tracking-widest uppercase font-semibold transition-colors duration-300" style={{ color: event.col }}>
+                <p className="text-sm leading-relaxed" style={{ color: '#f5ede1' }}>{event.desc}</p>
+                <div className="mt-6 text-xs tracking-widest uppercase font-semibold transition-colors duration-300" style={{ color: '#ffd9a8' }}>
                   Book a Place &rarr;
                 </div>
               </div>
@@ -778,32 +782,32 @@ export default function BookOSDemoPage() {
       <section id="newsletter" className="py-24 md:py-32 px-6 md:px-16 grain" style={S.sectionInk}>
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
           <div className="reveal-left">
-            <p className="text-xs tracking-widest uppercase mb-4" style={S.leather}>Stay Connected</p>
+            <p className="text-xs tracking-widest uppercase mb-4" style={{ color: '#ffd9a8' }}>Stay Connected</p>
             <h2 className="text-4xl md:text-5xl font-light serif mb-8" style={S.white}>
-              Never Miss an<br />Event or New Title
+              Visit<br />the Shop
             </h2>
-            <p className="text-base font-light leading-relaxed mb-10" style={{ color: `${C.white}77` }}>
-              Our weekly newsletter covers new arrivals, staff picks, upcoming events, and exclusive offers for subscribers. Written by booksellers, for readers.
+            <p className="text-base font-light leading-relaxed mb-10" style={{ color: '#f5ede1' }}>
+              Come and browse, or book a place at one of our events with the form on this page.
             </p>
             <div className="space-y-5">
               {[
                 { label: 'Address', value: '22 Museum Street, Bloomsbury, London WC1A 1JT' },
                 { label: 'Phone', value: '+44 20 7234 5678' },
-                { label: 'Email', value: 'hello@chapterandverse.com' },
+                { label: 'Email', value: 'hello@chapterandverse.example' },
                 { label: 'Hours', value: 'Mon–Sat 09:00–19:00 · Sun 11:00–17:00' },
               ].map((info) => (
                 <div key={info.label} className="flex gap-4 items-start">
                   <div className="w-px min-h-[32px] flex-shrink-0" style={{ backgroundColor: `${C.leather}88` }} />
                   <div>
-                    <p className="text-xs tracking-widest uppercase mb-0.5" style={S.leather}>{info.label}</p>
-                    <p className="text-sm font-light" style={{ color: `${C.white}99` }}>{info.value}</p>
+                    <p className="text-xs tracking-widest uppercase mb-0.5" style={{ color: '#ffd9a8' }}>{info.label}</p>
+                    <p className="text-sm font-light" style={{ color: '#f5ede1' }}>{info.value}</p>
                   </div>
                 </div>
               ))}
             </div>
           </div>
           <div className="reveal-right">
-            <BookingWidget
+            <BookingWidget accentColor="#8b4513"
               locale="en"
               slots={mockSlots}
               socialProof={{ count: 28, label: 'event tickets booked this week' }}

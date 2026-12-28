@@ -234,8 +234,8 @@ export function FinanceCalculator({
                 padding: '14px',
                 borderRadius: '12px',
                 border: 'none',
-                background: 'var(--color-accent)',
-                color: '#ffffff',
+                background: '#c9a84c',
+                color: '#111111',
                 fontWeight: 700,
                 fontSize: '1rem',
                 cursor: 'pointer',
@@ -248,9 +248,9 @@ export function FinanceCalculator({
             </button>
 
             {/* Disclaimer */}
-            <p style={{ fontSize: '0.68rem', color: 'var(--color-text-muted)', marginTop: '16px', lineHeight: 1.5, textAlign: 'center' }}>
+            <p style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', marginTop: '16px', lineHeight: 1.5, textAlign: 'center' }}>
               Representative example: {fmt(details.vehiclePrice - details.deposit)} borrowed over {term} months at {apr}% APR.
-              Monthly repayment {fmtDec(details.monthlyPayment)}. Total amount repayable {fmt(details.totalRepayable)}.
+              Monthly repayment {fmtDec(details.monthlyPayment)}. Total payable including the {fmt(details.deposit)} deposit: {fmt(details.totalRepayable)}.
               Subject to status. Finance provided by authorised lenders. 18+ only.
             </p>
           </div>

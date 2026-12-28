@@ -37,7 +37,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.navy, accentColor: C.orange },
   contact: {
     phone: '+44 20 7946 0555',
-    email: 'info@swiftmove.com',
+    email: 'info@swiftmove.example',
     whatsapp: '+442079460555',
     address: '34 Logistics Park, Wembley, London HA0 1JH',
     coordinates: { lat: 51.5528, lng: -0.2817 },
@@ -162,7 +162,7 @@ const businessJsonLd = {
   description: 'Professional removal and moving services across the UK — home moves, office relocations, storage.',
   url: 'https://swiftmove.example.com',
   telephone: '+44 20 7946 0555',
-  email: 'info@swiftmove.com',
+  email: 'info@swiftmove.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '34 Logistics Park',

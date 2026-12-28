@@ -51,7 +51,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.navy, accentColor: C.gold },
   contact: {
     phone: '+44 20 7654 3210',
-    email: 'hello@meridianwealth.com',
+    email: 'hello@meridianwealth.example',
     whatsapp: '+442076543210',
     address: '1 Threadneedle Street, London EC2R 8AY',
     coordinates: { lat: 51.5139, lng: -0.0880 },
@@ -107,7 +107,7 @@ const localBusinessJsonLd = {
   description: 'FCA-regulated independent financial advisors. Retirement planning, investments, tax planning, and estate planning.',
   url: 'https://meridianwealth.example.com',
   telephone: '+44 20 7654 3210',
-  email: 'hello@meridianwealth.com',
+  email: 'hello@meridianwealth.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '1 Threadneedle Street',
@@ -596,7 +596,7 @@ export default function FinanceOSDemoPage() {
             <div className="space-y-5">
               {[
                 { label: 'Phone', value: '+44 20 7654 3210' },
-                { label: 'Email', value: 'hello@meridianwealth.com' },
+                { label: 'Email', value: 'hello@meridianwealth.example' },
                 { label: 'Office', value: '1 Threadneedle Street, London EC2R 8AY' },
                 { label: 'Hours', value: 'Mon–Fri 08:30–17:30' },
               ].map((info) => (

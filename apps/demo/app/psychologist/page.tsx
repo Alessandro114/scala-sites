@@ -48,7 +48,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.sage, accentColor: C.lavender },
   contact: {
     phone: '+44 20 7946 3300',
-    email: 'contact@drclararsh.com',
+    email: 'contact@drclararsh.example',
     whatsapp: '+442079463300',
     address: '22 Bedford Row, London WC1R 4JS',
     coordinates: { lat: 51.5182, lng: -0.1138 },
@@ -116,7 +116,7 @@ const jsonLd = {
   description: 'Confidential psychological therapy for anxiety, depression, trauma and couples in London.',
   url: 'https://drclararsh.example.com',
   telephone: '+44 20 7946 3300',
-  email: 'contact@drclararsh.com',
+  email: 'contact@drclararsh.example',
   address: { '@type': 'PostalAddress', streetAddress: '22 Bedford Row', addressLocality: 'London', postalCode: 'WC1R 4JS', addressCountry: 'GB' },
   geo: { '@type': 'GeoCoordinates', latitude: 51.5182, longitude: -0.1138 },
   priceRange: '££',
@@ -451,7 +451,7 @@ export default function PsychologistPage() {
             respond personally within 24 hours to arrange a free introductory call.
           </p>
           <div className="flex flex-col gap-4">
-            <a href="mailto:contact@drclararsh.com" className="w-full py-4 rounded-full font-medium text-white transition-all duration-400"
+            <a href="mailto:contact@drclararsh.example" className="w-full py-4 rounded-full font-medium text-white transition-all duration-400"
               style={{ backgroundColor: C.sageDark }}
               onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.backgroundColor = C.sageDeep; (e.currentTarget as HTMLElement).style.transform = 'translateY(-2px)' }}
               onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.backgroundColor = C.sageDark; (e.currentTarget as HTMLElement).style.transform = 'none' }}>

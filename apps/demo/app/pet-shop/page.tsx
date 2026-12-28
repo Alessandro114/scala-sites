@@ -55,7 +55,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.charcoal, accentColor: C.orange },
   contact: {
     phone: '+44 20 8765 4321',
-    email: 'hello@pawsandclaws.com',
+    email: 'hello@pawsandclaws.example',
     whatsapp: '+442087654321',
     address: '45 High Street, Wimbledon, London SW19 5AU',
     coordinates: { lat: 51.4214, lng: -0.2069 },
@@ -109,7 +109,7 @@ const localBusinessJsonLd = {
   description: 'Your one-stop pet shop for food, accessories, grooming, and expert advice.',
   url: 'https://pawsandclaws.example.com',
   telephone: '+44 20 8765 4321',
-  email: 'hello@pawsandclaws.com',
+  email: 'hello@pawsandclaws.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '45 High Street',
@@ -638,7 +638,7 @@ export default function PetShopOSDemoPage() {
               {[
                 { label: 'Address', value: '45 High Street, Wimbledon, London SW19 5AU' },
                 { label: 'Phone', value: '+44 20 8765 4321' },
-                { label: 'Email', value: 'hello@pawsandclaws.com' },
+                { label: 'Email', value: 'hello@pawsandclaws.example' },
                 { label: 'Opening Hours', value: 'Mon–Sat 09:00–18:00 · Sun 10:00–16:00' },
               ].map((info) => (
                 <div key={info.label} className="flex gap-4 items-start">

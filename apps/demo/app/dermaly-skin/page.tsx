@@ -17,7 +17,7 @@ const localBusinessJsonLd = {
   description: 'Medical-grade skincare treatments from £79. HydraFacial, injectables, microneedling, and chemical peels — by trained practitioners in Shoreditch.',
   url: 'https://skinfirst.example.com',
   telephone: '+44 20 3667 9100',
-  email: 'hello@skinfirst.example.com',
+  email: 'hello@skinfirst.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '34 Redchurch Street',
@@ -209,7 +209,7 @@ const siteConfig = {
   name: 'SkinFirst — Accessible Skincare Clinic',
   tagline: 'Medical skincare for everyone, Shoreditch',
   phone: '+44 20 3667 9100',
-  email: 'hello@skinfirst.example.com',
+  email: 'hello@skinfirst.example',
   address: '34 Redchurch Street, Shoreditch, London E2 7DP',
   social: { instagram: '#', facebook: '#' },
 }

@@ -39,7 +39,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.chocolate, accentColor: C.golden },
   contact: {
     phone: '+44 20 7946 0321',
-    email: 'hello@lamaisondupain.com',
+    email: 'hello@lamaisondupain.example',
     whatsapp: '+442079460321',
     address: '18 Marylebone Lane, London W1U 2PF',
     coordinates: { lat: 51.5183, lng: -0.1502 },
@@ -98,32 +98,6 @@ const dailySelection: BakeryItem[] = [
     tags: ['vegan'],
     image: 'https://images.unsplash.com/photo-1586444248902-2f64eddc13df?w=600&h=600&fit=crop',
   },
-  {
-    name: 'Almond Tart',
-    desc: 'Brown butter frangipane, seasonal stone fruit',
-    price: 5.5,
-    tags: ['vegetarian'],
-    image: 'https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?w=600&h=600&fit=crop',
-  },
-  {
-    name: 'Rye & Caraway',
-    desc: 'Nordic-style, 60% dark rye, caraway seeds',
-    price: 7,
-    tags: ['vegan'],
-    fresh: true,
-  },
-  {
-    name: 'Focaccia Rosmarino',
-    desc: 'Rosemary, fleur de sel, EVOO poolish',
-    price: 5,
-    tags: ['vegan'],
-  },
-  {
-    name: 'Pain de Mie',
-    desc: 'Soft sandwich loaf, enriched dough, sliced',
-    price: 4,
-    tags: ['vegetarian'],
-  },
 ]
 
 const celebrationCakes = [
@@ -138,8 +112,8 @@ const celebrationCakes = [
     image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&h=700&fit=crop',
   },
   {
-    name: 'Croquembouche',
-    desc: 'Classic French profiterole tower, caramel spun',
+    name: 'Strawberry Panna Cotta',
+    desc: 'Vanilla cream set in individual glass jars, topped with fresh strawberries.',
     image: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&h=700&fit=crop',
   },
   {
@@ -153,8 +127,8 @@ const celebrationCakes = [
     image: 'https://images.unsplash.com/photo-1569864358642-9d1684040f43?w=600&h=700&fit=crop',
   },
   {
-    name: 'Yule Log',
-    desc: 'Bûche de Noël, dark chocolate ganache bark',
+    name: 'Celebration Cake',
+    desc: 'Chocolate layers with piped buttercream roses, decorated to order.',
     image: 'https://images.unsplash.com/photo-1606983340126-99ab4feaa64a?w=600&h=700&fit=crop',
   },
 ]
@@ -279,7 +253,7 @@ const bakeryJsonLd = {
   description: 'Artisan bakery baking fresh sourdoughs, croissants, and celebration cakes daily since 1962.',
   url: 'https://lamaisondupain.example.com',
   telephone: '+44 20 7946 0321',
-  email: 'hello@lamaisondupain.com',
+  email: 'hello@lamaisondupain.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '18 Marylebone Lane',
@@ -511,16 +485,6 @@ export default function BakeryPage() {
               className="steam-wisp"
               style={{ width: 10, height: 20, marginBottom: 8, animationDelay: '1.6s' }}
             />
-            <div
-              style={{
-                marginLeft: 8,
-                fontSize: '2.5rem',
-                lineHeight: 1,
-                filter: 'drop-shadow(0 4px 8px rgba(201,148,26,0.3))',
-              }}
-            >
-              🍞
-            </div>
           </div>
 
           <div className="anim-fade-up anim-delay-4 flex flex-wrap gap-4">
@@ -1168,7 +1132,7 @@ export default function BakeryPage() {
             ))}
           </div>
           <div>
-            <BookingWidget
+            <BookingWidget accentColor="#5a3015"
               locale="en"
               slots={mockSlots}
               socialProof={{ count: 142, label: 'cake consultations this season' }}

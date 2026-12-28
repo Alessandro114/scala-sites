@@ -49,7 +49,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.dark, accentColor: C.matrixGreen },
   contact: {
     phone: '+44 800 123 4567',
-    email: 'hello@nexgenit.com',
+    email: 'hello@nexgenit.example',
     whatsapp: '+448001234567',
     address: '5 Tech Quarter, Manchester M1 2AB',
     coordinates: { lat: 53.4808, lng: -2.2426 },
@@ -126,7 +126,7 @@ const itJsonLd = {
   description: 'Managed IT support, cybersecurity, cloud migration and VoIP for SMEs.',
   url: 'https://nexgenit.example.com',
   telephone: '+44 800 123 4567',
-  email: 'hello@nexgenit.com',
+  email: 'hello@nexgenit.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '5 Tech Quarter',

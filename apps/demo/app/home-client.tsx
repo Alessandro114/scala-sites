@@ -1,55 +1,33 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
 
-import { verticals, CATEGORIES, type Category } from './lib/catalog'
+import { featured } from './lib/catalog'
 import { tagline } from './lib/i18n'
 import { useLang } from './components/lang-provider'
 import { LangSwitcher } from './components/lang-switcher'
 import { EcosystemBar } from './components/ecosystem-bar'
 
 
-const CATEGORY_COLORS: Record<Category, string> = {
-  All: 'from-[#D4AF37] to-[#B8962E]',
-  'Food & Drink': 'from-orange-500 to-red-500',
-  Property: 'from-blue-600 to-cyan-500',
-  'Health & Beauty': 'from-pink-500 to-rose-400',
-  Creative: 'from-[#D4AF37] to-fuchsia-500',
-  'Professional Services': 'from-slate-600 to-blue-700',
-  Education: 'from-[#D4AF37] to-[#B8962E]',
-  Automotive: 'from-zinc-600 to-slate-500',
-  Entertainment: 'from-red-600 to-[#B8962E]',
-  'Home Services': 'from-teal-600 to-blue-500',
-  Travel: 'from-sky-500 to-[#B8962E]',
-  Retail: 'from-amber-500 to-orange-500',
-  Community: 'from-rose-500 to-amber-500',
-}
-
 export default function HomeClient() {
   const { lang, t } = useLang()
-  const [active, setActive] = useState<Category>('All')
-
-  const filtered =
-    active === 'All' ? verticals : verticals.filter((v) => v.category === active)
-
   return (
     <div className="min-h-screen" style={{ background: '#0B1120' }}>
       {/* ── NAV ── */}
-      <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4"
+      <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 sm:px-6 py-3"
         style={{ background: 'rgba(11,17,32,0.8)', backdropFilter: 'blur(12px)', borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
         <div className="flex items-center gap-3">
           <div className="w-7 h-7 rounded-lg flex items-center justify-center text-[#0B1120] text-xs font-bold"
             style={{ background: 'linear-gradient(135deg,#D4AF37,#E6C24A)' }}>S</div>
-          <span className="text-white font-semibold tracking-tight">SCALA Sites</span>
+          <span className="text-white font-semibold tracking-tight whitespace-nowrap"><span className="hidden min-[420px]:inline">S.C.A.L.A. </span>Sites</span>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4">
           <a href="https://get-scala.com" target="_blank" rel="noopener noreferrer"
-            className="text-sm font-medium transition-colors"
+            className="hidden sm:inline-flex min-h-[44px] items-center text-sm font-medium transition-colors"
             style={{ color: 'rgba(255,255,255,0.6)' }}>
             {t('nav.platform')}
           </a>
-          <Link href="/pricing" className="text-sm font-medium transition-colors" style={{ color: 'rgba(255,255,255,0.6)' }}>
+          <Link href="/pricing" className="inline-flex min-h-[44px] items-center text-sm font-medium transition-colors" style={{ color: 'rgba(255,255,255,0.6)' }}>
             {t('nav.pricing')}
           </Link>
           <LangSwitcher />
@@ -57,7 +35,7 @@ export default function HomeClient() {
             href="https://github.com/Alessandro114/scala-sites"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-white transition-all hover:opacity-90"
+            className="hidden sm:flex min-h-[44px] items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-white transition-all hover:opacity-90"
             style={{ background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.15)' }}
           >
             <svg viewBox="0 0 16 16" className="w-4 h-4 fill-white" aria-hidden="true">
@@ -69,171 +47,44 @@ export default function HomeClient() {
       </nav>
 
       {/* ── HERO ── */}
-      <section className="relative pt-32 pb-24 px-6 text-center overflow-hidden">
-        {/* gradient mesh background */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[600px] rounded-full opacity-25"
-            style={{ background: 'radial-gradient(ellipse at center, #D4AF37 0%, transparent 70%)', filter: 'blur(80px)' }} />
-          <div className="absolute top-20 left-1/4 w-[400px] h-[400px] rounded-full opacity-15"
-            style={{ background: 'radial-gradient(ellipse at center, #E6C24A 0%, transparent 70%)', filter: 'blur(60px)' }} />
-          <div className="absolute top-32 right-1/4 w-[300px] h-[300px] rounded-full opacity-15"
-            style={{ background: 'radial-gradient(ellipse at center, #06b6d4 0%, transparent 70%)', filter: 'blur(60px)' }} />
-          {/* subtle grid overlay */}
-          <div className="absolute inset-0 opacity-5"
-            style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.15) 1px,transparent 1px)', backgroundSize: '60px 60px' }} />
-        </div>
-
-        <div className="relative max-w-4xl mx-auto">
-          {/* badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold mb-6 tracking-wide uppercase"
-            style={{ background: 'rgba(212,175,55,0.15)', border: '1px solid rgba(212,175,55,0.35)', color: '#F3DE8A' }}>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#E6C24A] animate-pulse" />
-            {t('hero.badge')}
-          </div>
-
-          <h1 className="text-5xl sm:text-7xl font-extrabold text-white leading-tight tracking-tight mb-6"
-            style={{ letterSpacing: '-0.03em' }}>
-            <span className="block">{t('hero.title1', { n: verticals.length })}</span>
-            <span className="block" style={{ background: 'linear-gradient(135deg,#D4AF37 0%,#E6C24A 40%,#F3DE8A 100%)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
-              {t('hero.title2')}
-            </span>
+      <header className="pt-24 pb-2 px-4 sm:px-6 text-center">
+        <div className="max-w-3xl mx-auto">
+          <h1 className="text-4xl sm:text-6xl font-extrabold text-white leading-tight mb-5" style={{ letterSpacing: '-0.03em' }}>
+            <span className="block">{t('hero.title1')}</span>
+            <span className="block" style={{ color: '#D4AF37' }}>{t('hero.title2')}</span>
           </h1>
-
-          <p className="text-lg sm:text-xl mb-10 max-w-2xl mx-auto" style={{ color: 'rgba(255,255,255,0.55)', lineHeight: 1.7 }}>
-            {t('hero.sub')}
-          </p>
-
-          <div className="flex flex-wrap justify-center gap-3 mb-10">
-            {['Next.js 14', 'TypeScript', 'Tailwind CSS', t('hero.tagTemplates', { n: verticals.length }), 'MIT License'].map((tag) => (
-              <span key={tag} className="px-3 py-1.5 text-xs font-medium rounded-full"
-                style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.5)' }}>
-                {tag}
-              </span>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap justify-center gap-4">
-            <a href="https://github.com/Alessandro114/scala-sites" target="_blank" rel="noopener noreferrer"
-              className="px-6 py-3 rounded-xl text-sm font-semibold text-[#0B1120] transition-all hover:scale-105"
-              style={{ background: 'linear-gradient(135deg,#D4AF37,#E6C24A)' }}>
-              {t('cta.github')}
-            </a>
-            <a href="https://get-scala.com" target="_blank" rel="noopener noreferrer"
-              className="px-6 py-3 rounded-xl text-sm font-semibold transition-all hover:scale-105"
-              style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)', color: 'rgba(255,255,255,0.85)' }}>
-              {t('cta.platform')}
-            </a>
-          </div>
+          <p className="text-base sm:text-lg mb-2" style={{ color: '#CBD5E1', lineHeight: 1.7 }}>{t('hero.sub')}</p>
         </div>
-      </section>
-
-      {/* ── FILTER TABS ── */}
-      <section className="sticky top-16 z-40 px-4 py-3" style={{ background: 'rgba(8,12,20,0.85)', backdropFilter: 'blur(12px)', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-        <div className="max-w-6xl mx-auto overflow-x-auto">
-          <div className="flex gap-2 min-w-max pb-1">
-            {CATEGORIES.map((cat) => {
-              const isActive = active === cat
-              // Extract the two Tailwind color names for inline gradient
-              const gradParts = CATEGORY_COLORS[cat].replace('from-', '').replace(' to-', ' ').split(' ')
-              // We use inline style for the active state using a simple mapping
-              const gradMap: Record<string, string> = {
-                'violet-600': '#7c3aed', 'indigo-600': '#4f46e5',
-                'orange-500': '#f97316', 'red-500': '#ef4444',
-                'blue-600': '#2563eb', 'cyan-500': '#06b6d4',
-                'pink-500': '#ec4899', 'rose-400': '#fb7185',
-                'purple-600': '#9333ea', 'fuchsia-500': '#d946ef',
-                'slate-600': '#475569', 'blue-700': '#1d4ed8',
-                'purple-500': '#E6C24A',
-                'zinc-600': '#52525b', 'slate-500': '#64748b',
-                'red-600': '#dc2626',
-                'teal-600': '#0d9488', 'blue-500': '#3b82f6',
-                'sky-500': '#0ea5e9', 'indigo-500': '#6366f1',
-                'amber-500': '#f59e0b', 'amber-500-2': '#f59e0b',
-                'rose-500': '#f43f5e',
-              }
-              const fromColor = gradMap[gradParts[0]] || '#D4AF37'
-              const toColor = gradMap[gradParts[1]] || '#E6C24A'
-
-              return (
-                <button
-                  key={cat}
-                  onClick={() => setActive(cat)}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
-                    isActive ? 'text-white scale-105' : 'hover:opacity-80'
-                  }`}
-                  style={
-                    isActive
-                      ? { background: `linear-gradient(135deg, ${fromColor}, ${toColor})`, boxShadow: '0 2px 12px rgba(212,175,55,0.3)' }
-                      : { background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.5)' }
-                  }
-                >
-                  {cat === 'All' ? t('filter.all') : t(`cat.${cat}`)}
-                  <span className="ml-1.5 opacity-60">
-                    {cat === 'All' ? verticals.length : verticals.filter((v) => v.category === cat).length}
-                  </span>
-                </button>
-              )
-            })}
-          </div>
-        </div>
-      </section>
+      </header>
 
       {/* ── GRID ── */}
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          {filtered.map((v) => (
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 justify-center">
+          {featured.map((v, i) => (
             <Link
               key={v.slug}
               href={v.slug}
-              className="group relative rounded-2xl overflow-hidden transition-all hover:scale-[1.02] hover:shadow-2xl"
-              style={{ border: '1px solid rgba(255,255,255,0.08)', background: '#0B1120' }}
+              prefetch={false}
+              className="group flex flex-col rounded-2xl overflow-hidden transition-colors hover:border-[#D4AF37] focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+              style={{ border: '1px solid #334155', background: '#111827' }}
             >
-              {/* color preview band */}
-              <div className="h-28 relative overflow-hidden"
-                style={{ background: `linear-gradient(135deg, ${v.color} 0%, ${v.colorEnd} 100%)` }}>
-                {/* subtle noise/texture overlay */}
-                <div className="absolute inset-0 opacity-20"
-                  style={{ backgroundImage: 'radial-gradient(circle at 80% 20%, rgba(255,255,255,0.3) 0%, transparent 50%)' }} />
-                {/* icon */}
-                <div className="absolute bottom-3 left-4 text-4xl" style={{ filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.4))' }}>
-                  {v.icon}
-                </div>
-                {/* category pill */}
-                <div className="absolute top-3 right-3 px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wide"
-                  style={{ background: 'rgba(0,0,0,0.45)', color: 'rgba(255,255,255,0.85)', backdropFilter: 'blur(4px)' }}>
-                  {t(`cat.${v.category}`)}
-                </div>
-                {/* arrow on hover */}
-                <div className="absolute top-3 left-3 w-7 h-7 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all translate-y-1 group-hover:translate-y-0"
-                  style={{ background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(4px)' }}>
-                  <span className="text-white text-xs">→</span>
-                </div>
-              </div>
-
-              {/* card body */}
-              <div className="p-4">
-                <h3 className="text-sm font-bold text-white mb-1 leading-tight group-hover:text-[#F3DE8A] transition-colors">
-                  {v.name}
-                </h3>
-                <p className="text-xs leading-relaxed" style={{ color: 'rgba(255,255,255,0.45)' }}>
-                  {tagline(lang, v.slug, v.tagline)}
-                </p>
-                <div className="mt-3 flex items-center gap-1.5">
-                  <div className="w-1.5 h-1.5 rounded-full" style={{ background: v.colorEnd }} />
-                  <span className="text-[10px] font-medium" style={{ color: 'rgba(255,255,255,0.3)' }}>
-                    {t('card.view')}
-                  </span>
-                </div>
-              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={`/thumbs${v.slug}.webp`} alt="" width={560} height={350} loading={i < 6 ? 'eager' : 'lazy'} className="w-full h-auto" style={{ aspectRatio: '16 / 10', background: v.color }} />
+              <span className="flex flex-1 flex-col p-5">
+                <span className="text-xs font-semibold uppercase tracking-wide mb-2" style={{ color: '#D4AF37' }}>{t(`cat.${v.category}`)}</span>
+                <span className="text-lg font-bold text-white mb-1">{v.name}</span>
+                <span className="text-sm flex-1" style={{ color: '#CBD5E1' }}>{tagline(lang, v.slug, v.tagline)}</span>
+                <span className="text-sm font-semibold mt-4" style={{ color: '#F3DE8A' }}>{t('card.view')} →</span>
+              </span>
             </Link>
           ))}
+          <a href="https://github.com/Alessandro114/scala-sites" target="_blank" rel="noopener noreferrer"
+            className="flex min-h-[200px] items-center justify-center rounded-2xl p-6 text-center text-lg font-semibold hover:border-[#D4AF37]"
+            style={{ border: '1px dashed #64748b', color: '#F1F5F9' }}>
+            {t('gallery.all')} →
+          </a>
         </div>
 
-        {filtered.length === 0 && (
-          <div className="text-center py-24" style={{ color: 'rgba(255,255,255,0.3)' }}>
-            {t('filter.empty')}
-          </div>
-        )}
       </main>
 
       {/* ── PLATFORM BANNER ── */}
@@ -248,13 +99,13 @@ export default function HomeClient() {
             <h2 className="text-3xl font-bold text-white mb-4">
               {t('banner.title')}
             </h2>
-            <p className="text-base max-w-2xl mx-auto mb-8" style={{ color: 'rgba(255,255,255,0.5)', lineHeight: 1.7 }}>
+            <p className="text-base max-w-2xl mx-auto mb-8" style={{ color: '#E2E8F0', lineHeight: 1.7 }}>
               {t('banner.body')}
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <a href="https://get-scala.com" target="_blank" rel="noopener noreferrer"
-                className="px-6 py-3 rounded-xl text-sm font-semibold text-white transition-all hover:scale-105"
-                style={{ background: 'linear-gradient(135deg,#D4AF37,#E6C24A)' }}>
+                className="px-6 py-3 rounded-xl text-sm font-semibold transition-all hover:scale-105"
+                style={{ background: '#D4AF37', color: '#0B1120' }}>
                 {t('banner.cta1')}
               </a>
               <a href="https://github.com/Alessandro114/scala-sites" target="_blank" rel="noopener noreferrer"
@@ -270,17 +121,17 @@ export default function HomeClient() {
       {/* ── FOOTER ── */}
       <footer className="border-t px-6 py-8" style={{ borderColor: 'rgba(255,255,255,0.07)' }}>
         <div className="max-w-6xl mx-auto mb-6"><EcosystemBar /></div>
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs"
-          style={{ color: 'rgba(255,255,255,0.3)' }}>
-          <div className="flex items-center gap-4">
-            <span>SCALA Sites</span>
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-center"
+          style={{ color: '#CBD5E1' }}>
+          <div className="flex flex-wrap justify-center items-center gap-4">
+            <span>S.C.A.L.A. Sites</span>
             <span style={{ color: 'rgba(255,255,255,0.12)' }}>·</span>
             <a href="https://github.com/Alessandro114/scala-sites" target="_blank" rel="noopener noreferrer"
-              className="hover:text-white transition-colors">GitHub</a>
+              className="inline-flex min-h-[44px] items-center hover:text-white transition-colors">GitHub</a>
             <span style={{ color: 'rgba(255,255,255,0.12)' }}>·</span>
             <span>{t('footer.licensed')}</span>
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap justify-center items-center gap-1.5">
             <span>{t('footer.builtWith')}</span>
             <span className="font-medium" style={{ color: 'rgba(255,255,255,0.5)' }}>Next.js + TypeScript</span>
             <span style={{ color: 'rgba(255,255,255,0.12)' }}>·</span>

@@ -228,7 +228,7 @@ const faqs = [
   {
     question: 'Can we arrange the room for a special occasion?',
     answer:
-      'It would be our pleasure. We regularly prepare rooms for anniversaries, proposals, honeymoons and milestone birthdays. Fresh flowers, a hand-written note, locally produced chocolates, a bottle of English sparkling wine — or something more personal entirely. Simply email us at hello@ivyhousecotswolds.co.uk at least 72 hours ahead and we will take care of everything.',
+      'It would be our pleasure. We regularly prepare rooms for anniversaries, proposals, honeymoons and milestone birthdays. Fresh flowers, a hand-written note, locally produced chocolates, a bottle of English sparkling wine — or something more personal entirely. Simply email us at hello@ivyhousecotswolds.example at least 72 hours ahead and we will take care of everything.',
   },
   {
     question: 'Is the spa available to non-residents?',
@@ -241,7 +241,7 @@ const siteConfig = {
   name: 'The Ivy House',
   tagline: 'Bourton-on-the-Water, Cotswolds — A boutique hotel & spa in a 17th-century manor',
   phone: '+44 1451 820 440',
-  email: 'hello@ivyhousecotswolds.co.uk',
+  email: 'hello@ivyhousecotswolds.example',
   address: 'Mill Lane, Bourton-on-the-Water, Cheltenham GL54 2HU',
   social: { instagram: '#', facebook: '#' },
 }
@@ -297,7 +297,7 @@ export default function HotelBoutiqueDemo() {
               description: 'A 17th-century Cotswold manor restored as a boutique hotel and spa.',
               url: 'https://ivyhousecotswolds.example.com',
               telephone: '+44 1451 820 440',
-              email: 'hello@ivyhousecotswolds.co.uk',
+              email: 'hello@ivyhousecotswolds.example',
               address: {
                 '@type': 'PostalAddress',
                 streetAddress: 'Mill Lane',

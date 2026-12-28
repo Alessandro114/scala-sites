@@ -4,9 +4,11 @@ import { createCustomTheme, themeToStyleObject } from '@scala-sites/themes'
 import { SplitHero } from '@scala-sites/core/components/split-hero'
 import { ReviewCarousel } from '@scala-sites/core/components/review-carousel'
 import { WhatsAppCTA } from '@scala-sites/core/components/whatsapp-cta'
+import { BookingWidget } from '@scala-sites/core/components/booking-widget'
 import { Footer } from '@scala-sites/core/components/footer'
 import { FAQAccordion } from '@scala-sites/core/components/faq-accordion'
 import { DoctorBooking } from '@scala-sites/clinicoos/components/doctor-booking'
+import { DemoHeader } from '../components/demo-header'
 import { TreatmentMenu } from '@scala-sites/clinicoos/components/treatment-menu'
 import { InsuranceChecker } from '@scala-sites/clinicoos/components/insurance-checker'
 
@@ -14,7 +16,7 @@ const doctors = [
   {
     id: '1',
     name: 'Dr. Eleanor Shaw',
-    photo: '',
+    photo: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&h=600&fit=crop',
     specialty: 'General Practice',
     qualifications: ['MBBS', 'MRCGP', 'DCH'],
     nextSlot: 'Today 2:30 PM',
@@ -29,7 +31,7 @@ const doctors = [
   {
     id: '2',
     name: 'Dr. James Whitfield',
-    photo: '',
+    photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&h=600&fit=crop',
     specialty: 'Cardiology',
     qualifications: ['MBBS', 'MD', 'FRCP', 'FESC'],
     nextSlot: 'Tomorrow 10:00 AM',
@@ -44,7 +46,7 @@ const doctors = [
   {
     id: '3',
     name: 'Dr. Priya Nair',
-    photo: '',
+    photo: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=600&h=600&fit=crop',
     specialty: 'Dermatology',
     qualifications: ['MBBS', 'MRCP(Derm)', 'Fellowship AAD'],
     nextSlot: 'Today 4:00 PM',
@@ -59,7 +61,7 @@ const doctors = [
   {
     id: '4',
     name: 'Mr. Thomas Gallagher',
-    photo: '',
+    photo: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=600&h=600&fit=crop',
     specialty: 'Physiotherapy',
     qualifications: ['BSc Physiotherapy', 'MCSP', 'SRP', 'HCPC'],
     nextSlot: 'Today 11:00 AM',
@@ -309,7 +311,7 @@ const siteConfig = {
   name: 'Harley Health Clinic',
   tagline: 'Expert private healthcare in the heart of London',
   phone: '+44 20 7946 0800',
-  email: 'appointments@harleyhealth.example.com',
+  email: 'appointments@harleyhealth.example',
   address: '45 Harley Street, London W1G 8QR',
   social: { instagram: '#', facebook: '#' },
 }
@@ -320,7 +322,7 @@ const clinicJsonLd = {
   name: 'Harley Health Clinic',
   description: 'Expert private healthcare in the heart of London. Same-day appointments available. All major insurers accepted.',
   telephone: '+44 20 7946 0800',
-  email: 'appointments@harleyhealth.example.com',
+  email: 'appointments@harleyhealth.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '45 Harley Street',
@@ -346,6 +348,8 @@ const clinicFaqJsonLd = {
 export default function ClinicDemo() {
   return (
     <div
+      id="top"
+      className="[&_.text-xs]:!text-sm"
       style={
         themeToStyleObject(
           createCustomTheme('minimal', {
@@ -356,7 +360,7 @@ export default function ClinicDemo() {
             surface: '#f8fafb',
             text: '#1a2e2f',
             secondary: '#eef4f5',
-            textMuted: '#5a7a7c',
+            textMuted: '#2f4d50',
             border: '#d4e3e5',
           })
         ) as React.CSSProperties
@@ -364,6 +368,18 @@ export default function ClinicDemo() {
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(clinicJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(clinicFaqJsonLd) }} />
+      <style>{`
+        #top :is(h1, h2, h3) { font-family: var(--font-heading) !important; }
+        #top :is(#book, #insurance) label { display: block; margin-bottom: 4px; font-size: .875rem !important; font-weight: 500 !important; text-transform: none !important; letter-spacing: 0 !important; color: #374151 !important; -webkit-text-fill-color: #374151 !important; }
+        #top :is(#book, #insurance) :is(input, select, textarea) { width: 100%; min-height: 48px; padding: 12px 16px !important; font-size: 1rem !important; border-radius: 8px !important; background-color: #fff !important; border: 1px solid #6b7280 !important; }
+      `}</style>
+      <DemoHeader
+        name="Harley Health Clinic"
+        color="#0d5c63"
+        links={[{ label: 'Doctors', href: '#doctors' }, { label: 'Treatments', href: '#treatments' }, { label: 'Insurance', href: '#insurance' }, { label: 'FAQ', href: '#faq' }]}
+        cta={{ label: 'Book a visit', href: '#book' }}
+      />
+      <div className="clinic-hero">
       <SplitHero
         title="World-Class Healthcare on Harley Street"
         subtitle="Expert private GP, specialist consultations, and wellness care — same-day appointments available. All major insurers accepted."
@@ -372,8 +388,9 @@ export default function ClinicDemo() {
         ctaPrimary={{ label: 'Book a Consultation', href: '#doctors' }}
         ctaSecondary={{ label: 'Check Insurance Cover', href: '#insurance' }}
       />
+      </div>
 
-      <div id="doctors">
+      <div id="doctors" className="scroll-mt-16">
         <DoctorBooking
           doctors={doctors}
           locale="en"
@@ -382,7 +399,21 @@ export default function ClinicDemo() {
         />
       </div>
 
-      <div id="treatments">
+      <section id="book" className="scroll-mt-16 px-6 py-16" style={{ background: 'var(--color-surface)' }}>
+        <h2 className="mb-8 text-center text-3xl font-bold">Book an appointment</h2>
+        <BookingWidget
+          locale="en"
+          title="Your details"
+          submitLabel="Request appointment"
+          accentColor="#0f4c5c"
+          choice={{ label: 'Service', options: ['GP Consultation', 'Cardiology', 'Dermatology', 'Physiotherapy', 'Full Health MOT'] }}
+          times={['08:30', '09:30', '10:30', '11:30', '14:00', '15:00', '16:00', '17:00']}
+          vertical="clinicos"
+          onSubmit={async () => { await new Promise((r) => setTimeout(r, 800)) }}
+        />
+      </section>
+
+      <div id="treatments" className="scroll-mt-16">
         <TreatmentMenu
           treatments={treatments}
           locale="en"
@@ -391,7 +422,7 @@ export default function ClinicDemo() {
         />
       </div>
 
-      <div id="insurance">
+      <div id="insurance" className="scroll-mt-16">
         <InsuranceChecker
           providers={insuranceProviders}
           title="Check Your Insurance Coverage"
@@ -401,7 +432,9 @@ export default function ClinicDemo() {
 
       <ReviewCarousel reviews={reviews} locale="en" />
 
-      <FAQAccordion items={faqs} verticalName="ClinicoOS" locale="en" />
+      <div id="faq" className="scroll-mt-16 [&_h2]:!not-sr-only [&_h2]:!text-center [&_h2]:!text-3xl [&_h2]:!font-bold">
+        <FAQAccordion items={faqs} verticalName="ClinicoOS" locale="en" />
+      </div>
 
       <Footer config={siteConfig} locale="en" />
 

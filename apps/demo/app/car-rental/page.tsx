@@ -37,7 +37,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.midnight, accentColor: C.blue },
   contact: {
     phone: '+44 20 7946 0999',
-    email: 'info@primerent.com',
+    email: 'info@primerent.example',
     whatsapp: '+442079460999',
     address: '5 Terminal Way, Heathrow, London TW6 2AE',
     coordinates: { lat: 51.4700, lng: -0.4543 },
@@ -176,7 +176,7 @@ const businessJsonLd = {
   description: 'Premium car rental from economy to luxury. Delivery & collection. London & UK airports.',
   url: 'https://primerent.example.com',
   telephone: '+44 20 7946 0999',
-  email: 'info@primerent.com',
+  email: 'info@primerent.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '5 Terminal Way',

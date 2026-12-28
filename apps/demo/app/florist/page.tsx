@@ -37,7 +37,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.forest, accentColor: C.blush },
   contact: {
     phone: '+44 20 7946 0567',
-    email: 'hello@petalandstem.example.com',
+    email: 'hello@petalandstem.example',
     whatsapp: '+442079460567',
     address: '8 Royal Hospital Road, Chelsea, London SW3 4HT',
     coordinates: { lat: 51.4875, lng: -0.1611 },

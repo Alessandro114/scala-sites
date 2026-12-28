@@ -36,7 +36,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.dark, accentColor: C.brick },
   contact: {
     phone: '+44 20 7946 0334',
-    email: 'info@steelcaproofing.com',
+    email: 'info@steelcaproofing.example',
     whatsapp: '+442079460334',
     address: '7 Builders Lane, Croydon, London CR0 2AE',
     coordinates: { lat: 51.3762, lng: -0.1016 },
@@ -189,7 +189,7 @@ const businessJsonLd = {
   description: 'Expert roofing contractors — flat roofs, pitched roofs, guttering, chimney repair. 25-year guarantee.',
   url: 'https://steelcaproofing.example.com',
   telephone: '+44 20 7946 0334',
-  email: 'info@steelcaproofing.com',
+  email: 'info@steelcaproofing.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '7 Builders Lane',

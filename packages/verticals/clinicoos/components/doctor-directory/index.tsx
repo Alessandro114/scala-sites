@@ -72,7 +72,7 @@ function Avatar({ name, photo, size = 96 }: { name: string; photo: string; size?
     )
   }
   const initials = name
-    .split(' ')
+    .replace(/^(Dr|Prof|Mr|Mrs|Ms)\.?\s+/, '').split(' ')
     .map(p => p[0])
     .slice(0, 2)
     .join('')

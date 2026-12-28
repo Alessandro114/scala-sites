@@ -47,7 +47,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.charcoal, accentColor: C.gold },
   contact: {
     phone: '+44 20 7946 1200',
-    email: 'enquiries@elitecatering.com',
+    email: 'enquiries@elitecatering.example',
     whatsapp: '+442079461200',
     address: '18 Bruton Street, Mayfair, London W1J 6LY',
     coordinates: { lat: 51.512, lng: -0.143 },
@@ -192,7 +192,7 @@ const jsonLd = {
   description: 'Premium event catering for corporate events, weddings, and private dining in London.',
   url: 'https://elitecatering.example.com',
   telephone: '+44 20 7946 1200',
-  email: 'enquiries@elitecatering.com',
+  email: 'enquiries@elitecatering.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '18 Bruton Street, Mayfair',
@@ -557,7 +557,7 @@ export default function CateringOSPage() {
             <div className="space-y-5">
               {[
                 { label: 'Phone', detail: '+44 20 7946 1200' },
-                { label: 'Email', detail: 'enquiries@elitecatering.com' },
+                { label: 'Email', detail: 'enquiries@elitecatering.example' },
                 { label: 'Office Hours', detail: 'Monday – Friday, 9am – 6pm' },
                 { label: 'Address', detail: '18 Bruton Street, Mayfair, London W1J 6LY' },
               ].map((info) => (

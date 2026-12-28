@@ -53,7 +53,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.navy, accentColor: C.yellow },
   contact: {
     phone: '+44 20 7946 3344',
-    email: 'hello@brightpath.com',
+    email: 'hello@brightpath.example',
     whatsapp: '+442079463344',
     address: '12 Scholar Street, Bloomsbury, London WC1A 1AA',
     coordinates: { lat: 51.5204, lng: -0.1265 },
@@ -72,24 +72,24 @@ const siteConfig: SiteConfig = {
 // DATA
 // ─────────────────────────────────────────────
 const subjects = [
-  { icon: '∑', name: 'Mathematics', sub: 'GCSE · A-Level · University · Entrance', color: C.navy, image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&h=400&fit=crop' },
-  { icon: '✒', name: 'English', sub: 'Literature · Language · Essay Writing · 11+', color: C.red, image: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600&h=400&fit=crop' },
-  { icon: '⚗', name: 'Sciences', sub: 'Physics · Chemistry · Biology · STEM', color: C.navyLight, image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&h=400&fit=crop' },
-  { icon: '🌐', name: 'Languages', sub: 'French · Spanish · German · Mandarin', color: C.navy, image: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600&h=400&fit=crop' },
-  { icon: '♪', name: 'Music Theory', sub: 'Grade 1–8 · ABRSM · Trinity · Composition', color: C.red, image: 'https://images.unsplash.com/photo-1507838153414-b4b713384a76?w=600&h=400&fit=crop' },
-  { icon: '🎓', name: 'Entrance Exams', sub: '11+ · 13+ · SAT · UKISET · Common Entrance', color: C.navyLight, image: 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=600&h=400&fit=crop' },
+  { icon: '', name: 'Mathematics', sub: 'GCSE · A-Level · University · Entrance', color: C.navy, image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&h=400&fit=crop' },
+  { icon: '', name: 'English', sub: 'Literature · Language · Essay Writing · 11+', color: C.red, image: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600&h=400&fit=crop' },
+  { icon: '', name: 'Sciences', sub: 'Physics · Chemistry · Biology · STEM', color: C.navyLight, image: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&h=400&fit=crop' },
+  { icon: '', name: 'Languages', sub: 'French · Spanish · German · Mandarin', color: C.navy, image: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600&h=400&fit=crop' },
+  { icon: '', name: 'Music Theory', sub: 'Grade 1–8 · ABRSM · Trinity · Composition', color: C.red, image: 'https://images.unsplash.com/photo-1507838153414-b4b713384a76?w=600&h=400&fit=crop' },
+  { icon: '', name: 'Entrance Exams', sub: '11+ · 13+ · SAT · UKISET · Common Entrance', color: C.navyLight, image: 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=600&h=400&fit=crop' },
 ]
 
 const formats = [
-  { name: '1-to-1 In-Person', desc: 'Dedicated sessions at our Bloomsbury centre or at your home. Full focus, maximum progress.', icon: '👤', price: '£45/hr' },
-  { name: 'Small Group (2–4)', desc: 'Collaborative learning with peers at the same level. Excellent for exam preparation.', icon: '👥', price: '£25/hr' },
-  { name: 'Online Sessions', desc: 'Live tutoring via our interactive whiteboard platform. Available globally, same great tutors.', icon: '💻', price: '£35/hr' },
+  { name: '1-to-1 In-Person', desc: 'Dedicated sessions at our Bloomsbury centre or at your home. Full focus, maximum progress.', icon: '', price: '£45/hr' },
+  { name: 'Small Group (2–4)', desc: 'Collaborative learning with peers at the same level. Excellent for exam preparation.', icon: '', price: '£25/hr' },
+  { name: 'Online Sessions', desc: 'Live tutoring via our interactive whiteboard platform. Available globally, same great tutors.', icon: '', price: '£35/hr' },
 ]
 
 const tutors = [
-  { name: 'Dr. Sarah Chen', subjects: 'Maths · Physics', qual: 'PhD Cambridge · 12 years', image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&h=300&fit=crop&crop=face', rating: 5.0 },
-  { name: 'James Whitfield', subjects: 'English · History', qual: 'MA Oxford · 9 years', image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&crop=face', rating: 4.9 },
-  { name: 'Amara Diallo', subjects: 'Biology · Chemistry', qual: 'BSc Imperial · 7 years', image: 'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=300&h=300&fit=crop&crop=face', rating: 5.0 },
+  { name: 'Dr. Sarah Chen', subjects: 'Maths · Physics', qual: 'PhD Cambridge · 12 years', image: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&h=300&fit=crop&crop=face', rating: 5.0 },
+  { name: 'James Whitfield', subjects: 'English · History', qual: 'MA Oxford · 9 years', image: 'https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=300&h=300&fit=crop&crop=face', rating: 4.9 },
+  { name: 'Amara Diallo', subjects: 'Biology · Chemistry', qual: 'BSc Imperial · 7 years', image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&h=300&fit=crop&crop=face', rating: 5.0 },
   { name: 'Marco Bernardi', subjects: 'French · Italian · Spanish', qual: 'MA Bologna · 14 years', image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=face', rating: 4.8 },
 ]
 
@@ -142,7 +142,7 @@ const localBusinessJsonLd = {
   description: 'Expert 1-to-1 tutoring for all subjects and ages in London.',
   url: 'https://brightpath.example.com',
   telephone: '+44 20 7946 3344',
-  email: 'hello@brightpath.com',
+  email: 'hello@brightpath.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '12 Scholar Street, Bloomsbury',
@@ -254,62 +254,13 @@ export default function TutorOSPage() {
           ═══════════════════════════════════════ */}
       <section
         className="relative min-h-screen flex items-center overflow-hidden pt-20"
-        style={{
-          background: C.paper,
-          backgroundImage: `
-            repeating-linear-gradient(
-              transparent,
-              transparent 31px,
-              ${C.lineColor} 31px,
-              ${C.lineColor} 32px
-            )
-          `,
-        }}
+        style={{ background: C.paper }}
       >
         {/* Notebook left margin line */}
         <div
           className="absolute top-0 bottom-0 pointer-events-none hidden md:block"
           style={{ left: '7.5%', width: 2, backgroundColor: `${C.red}55` }}
         />
-
-        {/* Floating subject pills */}
-        {[
-          { text: 'Maths', top: '12%', right: '12%', color: C.navy, r: '-5deg', r2: '3deg' },
-          { text: 'English', top: '25%', right: '5%', color: C.red, r: '4deg', r2: '-2deg' },
-          { text: 'Physics', top: '65%', right: '15%', color: C.navyLight, r: '-3deg', r2: '5deg' },
-          { text: 'French', top: '80%', right: '4%', color: C.navy, r: '6deg', r2: '-4deg' },
-          { text: '11+ Prep', top: '40%', right: '8%', color: C.red, r: '-7deg', r2: '2deg' },
-        ].map((pill, i) => (
-          <div
-            key={i}
-            className="absolute pointer-events-none hidden md:block px-4 py-2 rounded font-bold text-sm shadow-md"
-            style={{
-              top: pill.top,
-              right: pill.right,
-              backgroundColor: pill.color,
-              color: C.white,
-              animation: `subject-float ${4 + i * 0.5}s ${i * 0.4}s ease-in-out infinite`,
-              ['--r' as string]: pill.r,
-              ['--r2' as string]: pill.r2,
-            }}
-          >
-            {pill.text}
-          </div>
-        ))}
-
-        {/* Pencil decorative */}
-        <div
-          className="absolute pointer-events-none hidden md:block"
-          style={{
-            right: '28%',
-            top: '10%',
-            fontSize: 80,
-            transform: 'rotate(-20deg)',
-            animation: 'pencil-bob 3s ease-in-out infinite',
-          }}
-        >
-          ✏️
-        </div>
 
         <div className="max-w-7xl mx-auto px-6 md:px-24 relative z-10 w-full">
           {/* Subject floating pills (mobile) */}
@@ -545,7 +496,7 @@ export default function TutorOSPage() {
             </div>
           </div>
           <div className="reveal-right">
-            <BookingWidget
+            <BookingWidget accentColor="#1e3a5f"
               locale="en"
               slots={mockSlots}
               socialProof={{ count: 1200, label: 'students already enrolled' }}

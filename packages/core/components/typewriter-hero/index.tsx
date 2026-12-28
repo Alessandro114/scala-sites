@@ -93,7 +93,7 @@ export function TypewriterHero({
               <span
                 key={word}
                 className="scala-rotating-word"
-                style={{ color: 'var(--color-accent, #6c63ff)' }}
+                style={{ color: 'var(--color-accent, #5046e5)' }}
               >
                 {word}
               </span>
@@ -115,7 +115,7 @@ export function TypewriterHero({
             href={ctaPrimary.href}
             className="inline-flex items-center px-10 py-4 font-bold rounded-lg text-lg transition-transform hover:scale-105 active:scale-95"
             style={{
-              backgroundColor: 'var(--color-accent, #6c63ff)',
+              backgroundColor: 'var(--color-accent, #5046e5)',
               color: '#ffffff',
             }}
           >

@@ -27,7 +27,7 @@ const siteConfig: SiteConfig = {
   },
   contact: {
     phone: '+44 20 7946 0174',
-    email: 'studio@atelierone.example.com',
+    email: 'studio@atelierone.example',
     whatsapp: '+442079460174',
     address: '22 St John Street, Clerkenwell, London EC1M 4AY',
     coordinates: { lat: 51.5225, lng: -0.1016 },
@@ -438,7 +438,7 @@ export default function StudioArchitectureDemo() {
               description: 'Award-winning architecture and interior design practice based in Clerkenwell, London.',
               url: 'https://atelierone.example.com',
               telephone: '+44 20 7946 0174',
-              email: 'studio@atelierone.example.com',
+              email: 'studio@atelierone.example',
               address: {
                 '@type': 'PostalAddress',
                 streetAddress: '22 St John Street',

@@ -35,7 +35,7 @@ const siteConfig: SiteConfig = {
   branding: { primaryColor: C.asphalt, accentColor: C.go },
   contact: {
     phone: '+44 20 7946 0712',
-    email: 'hello@premierdrive.example.com',
+    email: 'hello@premierdrive.example',
     whatsapp: '+442079460712',
     address: '18 Cromwell Road, Kensington, London SW7 2EF',
     coordinates: { lat: 51.4994, lng: -0.1838 },
@@ -140,7 +140,7 @@ const localBusinessJsonLd = {
   description: '94% first-time pass rate driving school in London. DVSA-approved instructors.',
   url: 'https://premierdrive.example.com',
   telephone: '+44 20 7946 0712',
-  email: 'hello@premierdrive.example.com',
+  email: 'hello@premierdrive.example',
   address: {
     '@type': 'PostalAddress',
     streetAddress: '18 Cromwell Road, Kensington',

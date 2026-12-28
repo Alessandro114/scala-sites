@@ -86,16 +86,11 @@ test('no wrong-language stopwords (any language into any other)', () => {
       }
 })
 
-test('template count claimed in metadata and copy matches the catalog', () => {
-  const claim = /(\d+) (?:Industry Website Templates|industry templates|production-ready|templates|template)\b/gi
-  const check = (label, text) => {
-    for (const m of text.matchAll(claim)) assert.equal(Number(m[1]), slugs.length, `${label} claims ${m[1]} templates, catalog has ${slugs.length}`)
-  }
-  const layout = readFileSync(join(root, 'layout.tsx'), 'utf8')
-  assert.ok([...layout.matchAll(claim)].length >= 3, 'expected count claims in layout metadata')
-  check('layout.tsx', layout)
-  check('pricing/layout.tsx', readFileSync(join(root, 'pricing/layout.tsx'), 'utf8'))
-  for (const [k, v] of Object.entries({ ...dict.en.ui, ...dict.en.pr })) check(`en.${k}`, v)
+// 28/12/2026: the gallery shows a curated few, so no page states how many templates there are.
+test('no template count is claimed in metadata or copy', () => {
+  const claim = /\d+ (?:Industry Website Templates|industry templates|production-ready|templates|template)\b/i
+  for (const f of ['layout.tsx', 'pricing/layout.tsx']) assert.doesNotMatch(readFileSync(join(root, f), 'utf8'), claim, f)
+  for (const l of LANGS) for (const [k, v] of Object.entries({ ...dict[l].ui, ...dict[l].pr })) assert.doesNotMatch(v, /\b99\b/, `${l}.${k}`)
 })
 
 // T188 (16/12/2026): OKTAVUS is charged EUR 29/month with a 5-day trial (Stripe price_1UXoY3..., trial_period_days=5).

@@ -23,27 +23,19 @@ const SPECIES: Species[] = ['Dog', 'Cat', 'Rabbit', 'Bird', 'Exotic']
 const CONDITIONS: Condition[] = ['Allergies', 'Heart', 'Diabetes', 'Arthritis', 'None']
 const VACCINATION_STATUSES: VaccinationStatus[] = ['Up to date', 'Due soon', 'Unknown']
 
-const SPECIES_EMOJI: Record<Species, string> = {
-  Dog: '🐶',
-  Cat: '🐱',
-  Rabbit: '🐰',
-  Bird: '🐦',
-  Exotic: '🦎',
-}
-
 const inputStyle: React.CSSProperties = {
   width: '100%',
   padding: '0.625rem 0.875rem',
   borderRadius: '0.5rem',
-  border: '1px solid var(--color-border)',
-  background: 'var(--color-bg)',
-  fontSize: '0.875rem',
-  outline: 'none',
+  border: '1px solid #78716c',
+  background: '#ffffff',
+  color: '#1c1917',
+  fontSize: '1rem',
 }
 
 const labelStyle: React.CSSProperties = {
   display: 'block',
-  fontSize: '0.75rem',
+  fontSize: '0.875rem',
   fontWeight: 600,
   marginBottom: '0.375rem',
   color: 'var(--color-text-muted)',
@@ -91,7 +83,6 @@ export function PetProfile() {
           className="rounded-2xl border p-12"
           style={{ borderColor: 'var(--color-border)', background: 'var(--color-surface)' }}
         >
-          <div className="text-6xl mb-4">{form.species ? SPECIES_EMOJI[form.species as Species] : '🐾'}</div>
           <h2 className="text-2xl font-bold mb-2" style={{ fontFamily: 'var(--font-heading)' }}>
             Welcome to the family!
           </h2>
@@ -119,7 +110,7 @@ export function PetProfile() {
       <h2 className="text-3xl font-bold text-center mb-2" style={{ fontFamily: 'var(--font-heading)' }}>
         Register Your Pet
       </h2>
-      <p className="text-center mb-10" style={{ color: 'var(--color-text-muted)' }}>
+      <p className="pt-muted text-center mb-10" style={{ color: 'var(--color-text-muted)' }}>
         Create a health profile so we can provide the best possible care
       </p>
 
@@ -133,8 +124,9 @@ export function PetProfile() {
             <h3 className="font-bold text-lg mb-4" style={{ fontFamily: 'var(--font-heading)' }}>Pet Details</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label style={labelStyle}>Pet Name *</label>
+                <label htmlFor="pet-name" style={labelStyle}>Pet Name *</label>
                 <input
+                  id="pet-name"
                   required
                   type="text"
                   placeholder="e.g. Biscuit"
@@ -144,8 +136,9 @@ export function PetProfile() {
                 />
               </div>
               <div>
-                <label style={labelStyle}>Breed</label>
+                <label htmlFor="pet-breed" style={labelStyle}>Breed</label>
                 <input
+                  id="pet-breed"
                   type="text"
                   placeholder="e.g. Golden Retriever"
                   value={form.breed}
@@ -165,14 +158,14 @@ export function PetProfile() {
                   key={s}
                   type="button"
                   onClick={() => setForm(p => ({ ...p, species: s }))}
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+                  className="flex items-center gap-1.5 min-h-[44px] px-4 py-2 rounded-lg text-sm font-medium transition-colors"
                   style={{
                     background: form.species === s ? 'var(--color-primary)' : 'var(--color-secondary)',
                     color: form.species === s ? '#fff' : 'inherit',
-                    border: `1px solid ${form.species === s ? 'var(--color-primary)' : 'var(--color-border)'}`,
+                    border: `1px solid ${form.species === s ? 'var(--color-primary)' : '#78716c'}`,
                   }}
                 >
-                  <span>{SPECIES_EMOJI[s]}</span> {s}
+                  {s}
                 </button>
               ))}
             </div>
@@ -181,8 +174,9 @@ export function PetProfile() {
           {/* Age, Weight */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label style={labelStyle}>Age (years)</label>
+              <label htmlFor="pet-age" style={labelStyle}>Age (years)</label>
               <input
+                id="pet-age"
                 type="number"
                 min="0"
                 max="30"
@@ -194,8 +188,9 @@ export function PetProfile() {
               />
             </div>
             <div>
-              <label style={labelStyle}>Weight (kg)</label>
+              <label htmlFor="pet-weight" style={labelStyle}>Weight (kg)</label>
               <input
+                id="pet-weight"
                 type="number"
                 min="0"
                 step="0.1"
@@ -218,11 +213,11 @@ export function PetProfile() {
                     key={c}
                     type="button"
                     onClick={() => toggleCondition(c)}
-                    className="px-3 py-1.5 rounded-full text-xs font-medium transition-colors"
+                    className="min-h-[44px] px-3 py-1.5 rounded-full text-sm font-medium transition-colors"
                     style={{
                       background: selected ? '#f59e0b' : 'var(--color-secondary)',
                       color: selected ? '#fff' : 'inherit',
-                      border: `1px solid ${selected ? '#f59e0b' : 'var(--color-border)'}`,
+                      border: `1px solid ${selected ? '#f59e0b' : '#78716c'}`,
                     }}
                   >
                     {c}
@@ -241,11 +236,11 @@ export function PetProfile() {
                   key={vs}
                   type="button"
                   onClick={() => setForm(p => ({ ...p, vaccinationStatus: vs }))}
-                  className="px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+                  className="min-h-[44px] px-4 py-2 rounded-lg text-sm font-medium transition-colors"
                   style={{
                     background: form.vaccinationStatus === vs ? 'var(--color-primary)' : 'var(--color-secondary)',
                     color: form.vaccinationStatus === vs ? '#fff' : 'inherit',
-                    border: `1px solid ${form.vaccinationStatus === vs ? 'var(--color-primary)' : 'var(--color-border)'}`,
+                    border: `1px solid ${form.vaccinationStatus === vs ? 'var(--color-primary)' : '#78716c'}`,
                   }}
                 >
                   {vs}
@@ -259,8 +254,9 @@ export function PetProfile() {
             <h3 className="font-bold text-lg mb-4" style={{ fontFamily: 'var(--font-heading)' }}>Owner Contact Info</h3>
             <div className="space-y-4">
               <div>
-                <label style={labelStyle}>Full Name *</label>
+                <label htmlFor="pet-owner" style={labelStyle}>Full Name *</label>
                 <input
+                  id="pet-owner"
                   required
                   type="text"
                   placeholder="e.g. Emma Thompson"
@@ -271,8 +267,9 @@ export function PetProfile() {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label style={labelStyle}>Email *</label>
+                  <label htmlFor="pet-email" style={labelStyle}>Email *</label>
                   <input
+                    id="pet-email"
                     required
                     type="email"
                     placeholder="emma@example.com"
@@ -282,8 +279,9 @@ export function PetProfile() {
                   />
                 </div>
                 <div>
-                  <label style={labelStyle}>Phone</label>
+                  <label htmlFor="pet-phone" style={labelStyle}>Phone</label>
                   <input
+                    id="pet-phone"
                     type="tel"
                     placeholder="+44 7700 900000"
                     value={form.ownerPhone}
