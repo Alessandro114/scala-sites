@@ -555,7 +555,11 @@ export default function BookOSDemoPage() {
                   }}
                 />
                 <div className="h-48 overflow-hidden">
-                  <Image src={book.img} alt={book.title} className="w-full h-full object-cover" width={1200} height={800} />
+                  <div aria-hidden="true" className="w-full h-full flex flex-col justify-between p-6 text-center" style={{ background: ['#3a1d07', '#1e293b', '#264653', '#5b2333'][['The Passenger', 'Yellowface', 'Orbital', 'The Women'].indexOf(book.title) % 4], color: '#f5ede1' }}>
+                    <span className="text-xs tracking-[0.3em] uppercase">Staff pick</span>
+                    <span className="text-2xl font-semibold serif leading-snug">{book.title}</span>
+                    <span className="text-sm">{book.author}</span>
+                  </div>
                 </div>
                 <div className="p-6">
                   <span
@@ -778,12 +782,12 @@ export default function BookOSDemoPage() {
       <section id="newsletter" className="py-24 md:py-32 px-6 md:px-16 grain" style={S.sectionInk}>
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
           <div className="reveal-left">
-            <p className="text-xs tracking-widest uppercase mb-4" style={S.leather}>Stay Connected</p>
+            <p className="text-xs tracking-widest uppercase mb-4" style={{ color: '#ffd9a8' }}>Stay Connected</p>
             <h2 className="text-4xl md:text-5xl font-light serif mb-8" style={S.white}>
-              Reserve Your<br />Event Place
+              Visit<br />the Shop
             </h2>
-            <p className="text-base font-light leading-relaxed mb-10" style={{ color: `${C.white}77` }}>
-              Our weekly newsletter covers new arrivals, staff picks, upcoming events, and exclusive offers for subscribers. Written by booksellers, for readers.
+            <p className="text-base font-light leading-relaxed mb-10" style={{ color: '#f5ede1' }}>
+              Come and browse, or book a place at one of our events with the form on this page.
             </p>
             <div className="space-y-5">
               {[
@@ -795,8 +799,8 @@ export default function BookOSDemoPage() {
                 <div key={info.label} className="flex gap-4 items-start">
                   <div className="w-px min-h-[32px] flex-shrink-0" style={{ backgroundColor: `${C.leather}88` }} />
                   <div>
-                    <p className="text-xs tracking-widest uppercase mb-0.5" style={S.leather}>{info.label}</p>
-                    <p className="text-sm font-light" style={{ color: `${C.white}99` }}>{info.value}</p>
+                    <p className="text-xs tracking-widest uppercase mb-0.5" style={{ color: '#ffd9a8' }}>{info.label}</p>
+                    <p className="text-sm font-light" style={{ color: '#f5ede1' }}>{info.value}</p>
                   </div>
                 </div>
               ))}

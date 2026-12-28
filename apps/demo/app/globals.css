@@ -344,3 +344,6 @@ p.font-light, p.font-extralight, li.font-light, p.font-thin { font-weight: 400; 
 /* Veterinario: una colonna sotto i 768 px (28/12). */
 .vet-hero { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 768px) { .vet-hero { grid-template-columns: 1fr 1fr; } }
+
+/* Testi secondari dei modelli curati: almeno 14 px (28/12). */
+main p.text-xs, section p.text-xs, section li.text-xs { font-size: 0.875rem; line-height: 1.5; }

@@ -14,7 +14,7 @@ const vets = [
   {
     id: '1',
     name: 'Dr. Amelia Hartley',
-    photo: '',
+    photo: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=600&h=500&fit=crop',
     title: 'Principal Veterinarian — Small Animals & Surgery',
     specialties: ['Small Animals', 'Surgery'] as ('Small Animals' | 'Exotics' | 'Surgery' | 'Dental')[],
     qualifications: ['BVSc', 'MRCVS', 'CertSAS', 'RCVS Specialist'],
@@ -25,7 +25,7 @@ const vets = [
   {
     id: '2',
     name: 'Dr. Rohan Patel',
-    photo: '',
+    photo: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&h=500&fit=crop',
     title: 'Exotic Animal Specialist',
     specialties: ['Exotics', 'Small Animals'] as ('Small Animals' | 'Exotics' | 'Surgery' | 'Dental')[],
     qualifications: ['BVetMed', 'MRCVS', 'DipECZM', 'CertZooMed'],
@@ -35,7 +35,7 @@ const vets = [
   {
     id: '3',
     name: 'Dr. Sophie Müller',
-    photo: '',
+    photo: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&h=500&fit=crop',
     title: 'Dental & Preventive Care Veterinarian',
     specialties: ['Dental', 'Small Animals'] as ('Small Animals' | 'Exotics' | 'Surgery' | 'Dental')[],
     qualifications: ['MVB', 'MRCVS', 'EVDS Diplomate', 'CertAVP'],
