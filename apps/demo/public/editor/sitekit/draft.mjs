@@ -1,5 +1,5 @@
 // Dai fatti forniti dall'utente a una bozza di sito. Regola unica: l'AI non aggiunge FATTI, solo riscrive quelli forniti.
-// - ogni testo scritto dall'AI finisce in compliance.flags ("da verificare") e il sito non si pubblica finche' il titolare non li conferma;
+// - ogni testo scritto dall'AI finisce in compliance.flags ("da verificare") e il sito non si pubblica finché il titolare non li conferma;
 // - checkInvention() blocca numeri, anni, prezzi, orari e vanti ("migliore", "leader", "dal 1985"...) che non compaiono nei fatti.
 import { getTemplate } from '/editor/sitekit/templates.mjs'
 import { parseMapsUrl } from '/editor/sitekit/maps.mjs'
@@ -29,14 +29,14 @@ export function extractFromText(t = '') {
 
 export function buildPrompt(facts, tpl) {
   return {
-    system: `Sei un redattore di siti per piccole attivita’ italiane. Scrivi in italiano naturale, frasi brevi, tono caldo e concreto. REGOLE ASSOLUTE: usa SOLO i fatti forniti; non inventare orari, prezzi, anni di attivita’, premi, certificazioni, numeri di clienti, recensioni, ingredienti, titoli o nomi; non usare superlativi ("il migliore", "unico", "leader"); se un'informazione manca, lasciala vuota (stringa vuota). Rispondi SOLO con JSON: {"headline":"","subheadline":"","about":""}. headline max 70 caratteri, subheadline max 160, about max 700.`,
+    system: `Sei un redattore di siti per piccole attività italiane. Scrivi in italiano naturale, frasi brevi, tono caldo e concreto. REGOLE ASSOLUTE: usa SOLO i fatti forniti; non inventare orari, prezzi, anni di attività, premi, certificazioni, numeri di clienti, recensioni, ingredienti, titoli o nomi; non usare superlativi ("il migliore", "unico", "leader"); se un'informazione manca, lasciala vuota (stringa vuota). Rispondi SOLO con JSON: {"headline":"","subheadline":"","about":""}. headline max 70 caratteri, subheadline max 160, about max 700.`,
     user: JSON.stringify({ tipo_attivita: tpl.noun, nome: facts.name, citta: facts.address?.city, testo_libero_del_titolare: facts.free_text || '', servizi_forniti: (facts.services || []).map((s) => s.name) }),
   }
 }
 
 const slugify = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40)
 
-// llm: async ({system,user}) => string JSON. Opzionale: senza LLM la bozza e' interamente deterministica.
+// llm: async ({system,user}) => string JSON. Opzionale: senza LLM la bozza è interamente deterministica.
 export async function draftSite({ facts, templateId, llm, id }) {
   const tpl = getTemplate(templateId); if (!tpl) throw new Error('template sconosciuto: ' + templateId)
   const flags = [], notes = []
@@ -57,11 +57,11 @@ export async function draftSite({ facts, templateId, llm, id }) {
   let i = push({ id: 'hero', type: 'hero', headline: ai.headline || facts.name, subheadline: ai.subheadline || [tpl.noun, city && `a ${city}`].filter(Boolean).join(' '), cta: tpl.cta })
   if (ai.headline) flags.push(`sections.${i}.headline`); if (ai.subheadline) flags.push(`sections.${i}.subheadline`)
   const aboutText = ai.about || facts.free_text?.trim()
-  if (aboutText) { i = push({ id: 'about', type: 'about', text: aboutText.slice(0, 1200) }); flags.push(`sections.${i}.text`) } else notes.push('Manca la presentazione: scrivi 2-3 frasi su di voi (la sezione resta nascosta finche’ non c’e’).')
+  if (aboutText) { i = push({ id: 'about', type: 'about', text: aboutText.slice(0, 1200) }); flags.push(`sections.${i}.text`) } else notes.push('Manca la presentazione: scrivi 2-3 frasi su di voi (la sezione resta nascosta finché non c’è).')
   if (tpl.sections.includes('services')) {
     if (facts.services?.length) { i = push({ id: 'services', type: 'services', title: tpl.servicesTitle, items: facts.services.map((s) => ({ name: s.name, ...(s.description ? { description: s.description } : {}), ...(s.price ? { price: s.price } : {}) })) }); facts.services.forEach((s, j) => { if (s.price) flags.push(`sections.${i}.items.${j}.price`) }) } else notes.push(`Mancano ${tpl.servicesTitle.toLowerCase()}: elenca nome (e, se vuoi, prezzo) di ciascuno. Nessun prezzo viene inventato.`)
   }
-  if (facts.hours?.length && tpl.sections.includes('hours')) push({ id: 'hours', type: 'hours' }); else if (tpl.sections.includes('hours')) notes.push('Mancano gli orari: senza non vengono mostrati ne’ inseriti nei dati per Google.')
+  if (facts.hours?.length && tpl.sections.includes('hours')) push({ id: 'hours', type: 'hours' }); else if (tpl.sections.includes('hours')) notes.push('Mancano gli orari: senza non vengono mostrati né inseriti nei dati per Google.')
   if (facts.gallery?.length) push({ id: 'gallery', type: 'gallery', items: facts.gallery }); else notes.push('Nessuna foto caricata: la galleria resta nascosta. Carica foto TUE (nessuna immagine di repertorio viene inserita al posto delle tue).')
   if (facts.reviews?.length) push({ id: 'reviews', type: 'reviews', items: facts.reviews }); else notes.push('Recensioni: aggiungile solo se vere e con il consenso dell’autore. Non vengono mai generate.')
   const faq = faqFromFacts(facts)
