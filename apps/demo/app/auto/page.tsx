@@ -328,15 +328,15 @@ function AutoHero() {
         style={{
           maxWidth: '1280px',
           margin: '0 auto',
-          padding: '120px 48px 80px',
+          padding: '120px clamp(20px, 4vw, 48px) 80px',
           position: 'relative',
           zIndex: 10,
           width: '100%',
           display: 'grid',
-          gridTemplateColumns: '1fr auto',
           gap: '60px',
           alignItems: 'center',
         }}
+        className="auto-hero"
       >
         {/* Left: copy */}
         <div style={{ minWidth: 0 }}>

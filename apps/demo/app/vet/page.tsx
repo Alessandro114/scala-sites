@@ -323,7 +323,7 @@ function VetHero() {
         {/* Left: content */}
         <div
           style={{
-            padding: '64px 56px',
+            padding: '40px clamp(20px, 5vw, 56px)',
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'center',

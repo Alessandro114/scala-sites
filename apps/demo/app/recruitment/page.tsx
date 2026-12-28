@@ -297,7 +297,7 @@ export default function RecruitOSDemoPage() {
             {['Connecting', 'Talent with', 'Opportunity'].map((line, i) => (
               <span
                 key={i}
-                className="reveal-clip-up block font-bold leading-[0.9] tracking-tight"
+                className="reveal-clip-up block font-bold leading-[1.1] pb-2 tracking-tight"
                 style={{
                   fontSize: 'clamp(3rem, 8vw, 7rem)',
                   color: i === 1 ? C.purple : C.white,

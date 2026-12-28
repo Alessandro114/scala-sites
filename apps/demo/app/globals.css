@@ -336,3 +336,7 @@ p.font-light, p.font-extralight, li.font-light, p.font-thin { font-weight: 400; 
 .text-white\/30, .text-white\/40, .text-white\/50, .text-white\/60 { color: rgb(255 255 255 / 0.82) !important; -webkit-text-fill-color: currentColor !important; }
 /* Sui telefoni i due pulsanti fissi coprivano testo e pulsanti: più piccoli e più in basso. */
 @media (max-width: 520px) { .sc-theme-toggle { width: 44px !important; height: 44px !important; left: 8px !important; bottom: 8px !important; } a[href*="wa.me"].fixed { width: 44px !important; height: 44px !important; right: 8px !important; bottom: 8px !important; } }
+
+/* Autosalone: una colonna sotto i 900 px, altrimenti i riquadri schiacciavano il titolo (28/12). */
+.auto-hero { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .auto-hero { grid-template-columns: minmax(0, 1fr) auto; } }

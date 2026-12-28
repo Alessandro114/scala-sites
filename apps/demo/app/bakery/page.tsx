@@ -98,32 +98,6 @@ const dailySelection: BakeryItem[] = [
     tags: ['vegan'],
     image: 'https://images.unsplash.com/photo-1586444248902-2f64eddc13df?w=600&h=600&fit=crop',
   },
-  {
-    name: 'Almond Tart',
-    desc: 'Brown butter frangipane, seasonal stone fruit',
-    price: 5.5,
-    tags: ['vegetarian'],
-    image: 'https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?w=600&h=600&fit=crop',
-  },
-  {
-    name: 'Rye & Caraway',
-    desc: 'Nordic-style, 60% dark rye, caraway seeds',
-    price: 7,
-    tags: ['vegan'],
-    fresh: true,
-  },
-  {
-    name: 'Focaccia Rosmarino',
-    desc: 'Rosemary, fleur de sel, EVOO poolish',
-    price: 5,
-    tags: ['vegan'],
-  },
-  {
-    name: 'Pain de Mie',
-    desc: 'Soft sandwich loaf, enriched dough, sliced',
-    price: 4,
-    tags: ['vegetarian'],
-  },
 ]
 
 const celebrationCakes = [

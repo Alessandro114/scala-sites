@@ -254,17 +254,7 @@ export default function TutorOSPage() {
           ═══════════════════════════════════════ */}
       <section
         className="relative min-h-screen flex items-center overflow-hidden pt-20"
-        style={{
-          background: C.paper,
-          backgroundImage: `
-            repeating-linear-gradient(
-              transparent,
-              transparent 31px,
-              ${C.lineColor} 31px,
-              ${C.lineColor} 32px
-            )
-          `,
-        }}
+        style={{ background: C.paper }}
       >
         {/* Notebook left margin line */}
         <div

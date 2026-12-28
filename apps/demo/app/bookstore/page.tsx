@@ -532,7 +532,7 @@ export default function BookOSDemoPage() {
                 reviewer: 'Priya, Buying',
                 review: 'Vietnam. Nurses. Courage. I sobbed throughout the final third. One of her very best.',
                 genre: 'Historical Fiction',
-                img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=600&fit=crop',
+                img: 'https://images.unsplash.com/photo-1516979187457-637abb4f9353?w=400&h=600&fit=crop',
                 ribbon: '#6a0572',
               },
             ].map((book, i) => (
@@ -592,7 +592,7 @@ export default function BookOSDemoPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 stagger-children">
             {[
               {
-                date: 'Thu 14 Aug',
+                date: 'Second Thursday',
                 time: '18:30',
                 title: 'Author Reading: Maggie O\'Farrell',
                 desc: 'The beloved author of Hamnet and The Marriage Portrait reads from her forthcoming novel. Q&A and book signing to follow.',
@@ -601,7 +601,7 @@ export default function BookOSDemoPage() {
                 seats: '14 seats left',
               },
               {
-                date: 'Sat 23 Aug',
+                date: 'Every Saturday',
                 time: '10:30',
                 title: 'Story Time for Under 7s',
                 desc: 'Our Saturday morning Story Time with Katie, our children\'s storyteller. Interactive, imaginative, and always magical. All ages 2–7 welcome.',
@@ -610,10 +610,10 @@ export default function BookOSDemoPage() {
                 seats: 'Free, drop-in',
               },
               {
-                date: 'Thu 28 Aug',
+                date: 'Last Thursday',
                 time: '18:30',
-                title: 'Book Club: August Selection',
-                desc: 'Monthly book club meeting to discuss our August pick. All members welcome, newcomers encouraged. Wine and conversation provided.',
+                title: 'Book Club: Monthly Selection',
+                desc: 'Monthly book club meeting to discuss this month’s pick. All members welcome, newcomers encouraged. Wine and conversation provided.',
                 type: 'Book Club',
                 col: '#264653',
                 seats: 'Members only',
