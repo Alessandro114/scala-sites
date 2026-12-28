@@ -160,12 +160,12 @@
     "plan.growth.price": "97 €",
     "plan.growth.note": "por mês, IVA excluído",
     "plan.growth.f1": "A plataforma S.C.A.L.A. para um único negócio",
-    "plan.growth.f2": "Complementos disponíveis (abaixo)",
+    "plan.growth.f2": "Utilizadores ilimitados",
     "plan.scale.name": "Scale",
     "plan.scale.price": "197 €",
     "plan.scale.note": "por mês, IVA excluído",
     "plan.scale.f1": "A plataforma S.C.A.L.A. para equipas maiores e volumes mais altos",
-    "plan.scale.f2": "Complementos disponíveis (abaixo)",
+    "plan.scale.f2": "Utilizadores ilimitados",
     "plan.compare": "Comparação completa dos planos em get-scala.com →",
     "plan.ent.name": "Enterprise",
     "plan.ent.price": "À medida",
@@ -225,6 +225,13 @@
     "plan.recommended": "Recomendado",
     "plan.sara.cta": "Experimente OKTAVUS 5 dias",
     "plan.growth.cta": "Experimente Growth 14 dias",
-    "plan.scale.cta": "Ver o plano Scale"
+    "plan.scale.cta": "Ver o plano Scale",
+    "plan.growth.f3": "CRM até 50.000 contactos",
+    "plan.growth.f4": "WhatsApp como complemento",
+    "plan.scale.f3": "CRM até 50.000 contactos",
+    "plan.scale.f4": "WhatsApp Connect incluído, até 1.000 conversas por mês",
+    "addons.wa.desc": "Ligue o seu número de WhatsApp à plataforma",
+    "addons.voice.desc": "Assistente de voz para chamadas",
+    "addons.waapi.desc": "Ligação oficial da Meta para o seu número"
   }
 }

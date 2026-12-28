@@ -165,7 +165,12 @@ export function DoctorBooking({
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
+            // Two or four doctors: at most two columns, so no card is left alone on a row.
+            gridTemplateColumns: filtered.length === 2 || filtered.length === 4
+              ? 'repeat(auto-fit, minmax(min(100%, 460px), 1fr))'
+              : 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))',
+            maxWidth: filtered.length === 2 || filtered.length === 4 ? '1040px' : undefined,
+            margin: '0 auto',
             gap: '28px',
           }}
         >
@@ -181,7 +186,7 @@ export function DoctorBooking({
                   borderRadius: 'var(--radius-lg)',
                   border: '1px solid var(--color-border)',
                   background: 'var(--color-surface)',
-                  padding: '28px',
+                  padding: '28px 20px',
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '16px',
@@ -211,7 +216,7 @@ export function DoctorBooking({
                         display: 'inline-block',
                         padding: '3px 10px',
                         borderRadius: 'var(--radius-full)',
-                        fontSize: '0.7rem',
+                        fontSize: '0.875rem',
                         fontWeight: 700,
                         textTransform: 'uppercase',
                         letterSpacing: '0.05em',
@@ -226,10 +231,10 @@ export function DoctorBooking({
                     {/* Rating */}
                     <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
                       <StarRating rating={doctor.rating} />
-                      <span style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--color-text)' }}>
+                      <span style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-text)' }}>
                         {doctor.rating.toFixed(1)}
                       </span>
-                      <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
+                      <span style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)' }}>
                         ({doctor.reviewCount} reviews)
                       </span>
                     </div>
@@ -251,7 +256,7 @@ export function DoctorBooking({
                           padding: '3px 9px',
                           borderRadius: 'var(--radius-full)',
                           border: '1px solid var(--color-border)',
-                          fontSize: '0.7rem',
+                          fontSize: '0.875rem',
                           fontWeight: 600,
                           color: 'var(--color-text-muted)',
                           background: 'var(--color-bg)',
@@ -291,7 +296,7 @@ export function DoctorBooking({
                     </svg>
                     <span
                       style={{
-                        fontSize: '0.8rem',
+                        fontSize: '0.875rem',
                         fontWeight: 600,
                         color: doctor.nextSlotUrgent ? '#15803d' : 'var(--color-text)',
                       }}
@@ -306,7 +311,7 @@ export function DoctorBooking({
                           borderRadius: 'var(--radius-full)',
                           background: '#16a34a',
                           color: '#fff',
-                          fontSize: '0.62rem',
+                          fontSize: '0.875rem',
                           fontWeight: 700,
                           textTransform: 'uppercase',
                           letterSpacing: '0.06em',
@@ -317,9 +322,9 @@ export function DoctorBooking({
                     )}
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <div>
-                      <span style={{ fontSize: '0.72rem', color: 'var(--color-text-muted)' }}>Consultation fee</span>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
+                    <div style={{ whiteSpace: 'nowrap' }}>
+                      <span style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)' }}>Consultation fee</span>
                       <div
                         style={{
                           fontFamily: 'var(--font-heading)',
@@ -340,11 +345,16 @@ export function DoctorBooking({
                         border: 'none',
                         background: 'var(--color-primary)',
                         color: '#fff',
-                        fontSize: '0.85rem',
+                        fontSize: '0.875rem',
                         fontWeight: 600,
                         cursor: 'pointer',
                         textDecoration: 'none',
-                        display: 'inline-block',
+                        display: 'inline-flex',
+                        flex: '0 1 auto',
+                        minHeight: '44px',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        whiteSpace: 'nowrap',
                         transition: 'opacity 0.2s',
                         opacity: isHovered ? 0.88 : 1,
                         letterSpacing: '0.02em',

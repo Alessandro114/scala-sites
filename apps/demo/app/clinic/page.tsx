@@ -8,6 +8,7 @@ import { BookingWidget } from '@scala-sites/core/components/booking-widget'
 import { Footer } from '@scala-sites/core/components/footer'
 import { FAQAccordion } from '@scala-sites/core/components/faq-accordion'
 import { DoctorBooking } from '@scala-sites/clinicoos/components/doctor-booking'
+import { DemoHeader } from '../components/demo-header'
 import { TreatmentMenu } from '@scala-sites/clinicoos/components/treatment-menu'
 import { InsuranceChecker } from '@scala-sites/clinicoos/components/insurance-checker'
 
@@ -347,6 +348,8 @@ const clinicFaqJsonLd = {
 export default function ClinicDemo() {
   return (
     <div
+      id="top"
+      className="[&_.text-xs]:!text-sm"
       style={
         themeToStyleObject(
           createCustomTheme('minimal', {
@@ -365,6 +368,12 @@ export default function ClinicDemo() {
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(clinicJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(clinicFaqJsonLd) }} />
+      <DemoHeader
+        name="Harley Health Clinic"
+        color="#0d5c63"
+        links={[{ label: 'Doctors', href: '#doctors' }, { label: 'Treatments', href: '#treatments' }, { label: 'Insurance', href: '#insurance' }, { label: 'FAQ', href: '#faq' }]}
+        cta={{ label: 'Book a visit', href: '#book' }}
+      />
       <SplitHero
         title="World-Class Healthcare on Harley Street"
         subtitle="Expert private GP, specialist consultations, and wellness care — same-day appointments available. All major insurers accepted."
@@ -374,7 +383,7 @@ export default function ClinicDemo() {
         ctaSecondary={{ label: 'Check Insurance Cover', href: '#insurance' }}
       />
 
-      <div id="doctors">
+      <div id="doctors" className="scroll-mt-16">
         <DoctorBooking
           doctors={doctors}
           locale="en"
@@ -383,10 +392,11 @@ export default function ClinicDemo() {
         />
       </div>
 
-      <section id="book" style={{ padding: '64px 24px' }}>
+      <section id="book" className="scroll-mt-16 px-6 py-16" style={{ background: 'var(--color-surface)' }}>
+        <h2 className="mb-8 text-center text-3xl font-bold">Book an appointment</h2>
         <BookingWidget
           locale="en"
-          title="Book an appointment"
+          title="Your details"
           submitLabel="Request appointment"
           accentColor="#0f4c5c"
           choice={{ label: 'Service', options: ['GP Consultation', 'Cardiology', 'Dermatology', 'Physiotherapy', 'Full Health MOT'] }}
@@ -396,7 +406,7 @@ export default function ClinicDemo() {
         />
       </section>
 
-      <div id="treatments">
+      <div id="treatments" className="scroll-mt-16">
         <TreatmentMenu
           treatments={treatments}
           locale="en"
@@ -405,7 +415,7 @@ export default function ClinicDemo() {
         />
       </div>
 
-      <div id="insurance">
+      <div id="insurance" className="scroll-mt-16">
         <InsuranceChecker
           providers={insuranceProviders}
           title="Check Your Insurance Coverage"
@@ -415,7 +425,9 @@ export default function ClinicDemo() {
 
       <ReviewCarousel reviews={reviews} locale="en" />
 
-      <FAQAccordion items={faqs} verticalName="ClinicoOS" locale="en" />
+      <div id="faq" className="scroll-mt-16 [&_h2]:!not-sr-only [&_h2]:!text-center [&_h2]:!text-3xl [&_h2]:!font-bold">
+        <FAQAccordion items={faqs} verticalName="ClinicoOS" locale="en" />
+      </div>
 
       <Footer config={siteConfig} locale="en" />
 

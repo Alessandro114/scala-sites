@@ -146,7 +146,7 @@ export function TreatmentMenu({
                 }}
               >
                 {cat !== 'all' && icon && (
-                  <span style={{ fontSize: '0.85rem', lineHeight: 1 }}>{icon}</span>
+                  <span style={{ fontSize: '0.875rem', lineHeight: 1 }}>{icon}</span>
                 )}
                 {cat === 'all' ? 'All Categories' : cat}
               </button>
@@ -252,7 +252,7 @@ export function TreatmentMenu({
                               flexShrink: 0,
                               padding: '3px 9px',
                               borderRadius: 'var(--radius-full)',
-                              fontSize: '0.62rem',
+                              fontSize: '0.875rem',
                               fontWeight: 700,
                               textTransform: 'uppercase',
                               letterSpacing: '0.06em',
@@ -269,7 +269,7 @@ export function TreatmentMenu({
                       {treatment.description && (
                         <p
                           style={{
-                            fontSize: '0.8125rem',
+                            fontSize: '0.875rem',
                             color: 'var(--color-text-muted)',
                             lineHeight: 1.6,
                             margin: 0,
@@ -299,7 +299,7 @@ export function TreatmentMenu({
                               display: 'inline-flex',
                               alignItems: 'center',
                               gap: '4px',
-                              fontSize: '0.78rem',
+                              fontSize: '0.875rem',
                               color: 'var(--color-text-muted)',
                             }}
                           >
@@ -316,7 +316,7 @@ export function TreatmentMenu({
                                 gap: '3px',
                                 padding: '2px 7px',
                                 borderRadius: 'var(--radius-full)',
-                                fontSize: '0.68rem',
+                                fontSize: '0.875rem',
                                 fontWeight: 600,
                                 background: '#f0fdf4',
                                 color: '#16a34a',
@@ -331,7 +331,7 @@ export function TreatmentMenu({
 
                         {/* Price */}
                         <div>
-                          <span style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)', marginRight: '2px' }}>
+                          <span style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)', marginRight: '2px' }}>
                             from
                           </span>
                           <span

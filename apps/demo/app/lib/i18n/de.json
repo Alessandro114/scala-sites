@@ -160,12 +160,12 @@
     "plan.growth.price": "97 €",
     "plan.growth.note": "pro Monat, zzgl. MwSt.",
     "plan.growth.f1": "Die SCALA-AI-OS-Plattform für ein einzelnes Unternehmen",
-    "plan.growth.f2": "Add-ons verfügbar (unten)",
+    "plan.growth.f2": "Unbegrenzte Benutzer",
     "plan.scale.name": "Scale",
     "plan.scale.price": "197 €",
     "plan.scale.note": "pro Monat, zzgl. MwSt.",
     "plan.scale.f1": "Die SCALA-AI-OS-Plattform für größere Teams und höhere Volumen",
-    "plan.scale.f2": "Add-ons verfügbar (unten)",
+    "plan.scale.f2": "Unbegrenzte Benutzer",
     "plan.compare": "Vollständiger Planvergleich auf get-scala.com →",
     "plan.ent.name": "Enterprise",
     "plan.ent.price": "Individuell",
@@ -225,6 +225,13 @@
     "plan.recommended": "Empfohlen",
     "plan.sara.cta": "OKTAVUS 5 Tage testen",
     "plan.growth.cta": "Growth 14 Tage testen",
-    "plan.scale.cta": "Scale-Tarif ansehen"
+    "plan.scale.cta": "Scale-Tarif ansehen",
+    "plan.growth.f3": "CRM mit bis zu 50.000 Kontakten",
+    "plan.growth.f4": "WhatsApp als Zusatzoption",
+    "plan.scale.f3": "CRM mit bis zu 50.000 Kontakten",
+    "plan.scale.f4": "WhatsApp Connect inklusive, bis zu 1.000 Gespräche im Monat",
+    "addons.wa.desc": "Verbinden Sie Ihre WhatsApp-Nummer mit der Plattform",
+    "addons.voice.desc": "Sprachassistent für Anrufe",
+    "addons.waapi.desc": "Offizielle Meta-Anbindung für Ihre Nummer"
   }
 }

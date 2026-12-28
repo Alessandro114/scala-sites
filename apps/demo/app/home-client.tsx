@@ -78,15 +78,13 @@ export default function HomeClient() {
               </span>
             </Link>
           ))}
+          <a href="https://github.com/Alessandro114/scala-sites" target="_blank" rel="noopener noreferrer"
+            className="flex min-h-[200px] items-center justify-center rounded-2xl p-6 text-center text-lg font-semibold hover:border-[#D4AF37]"
+            style={{ border: '1px dashed #64748b', color: '#F1F5F9' }}>
+            {t('gallery.all')} →
+          </a>
         </div>
 
-        <p className="text-center mt-10">
-          <a href="https://github.com/Alessandro114/scala-sites" target="_blank" rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center rounded-xl px-6 text-sm font-semibold"
-            style={{ border: '1px solid #475569', color: '#E2E8F0' }}>
-            {t('gallery.all')}
-          </a>
-        </p>
       </main>
 
       {/* ── PLATFORM BANNER ── */}
@@ -101,7 +99,7 @@ export default function HomeClient() {
             <h2 className="text-3xl font-bold text-white mb-4">
               {t('banner.title')}
             </h2>
-            <p className="text-base max-w-2xl mx-auto mb-8" style={{ color: 'rgba(255,255,255,0.5)', lineHeight: 1.7 }}>
+            <p className="text-base max-w-2xl mx-auto mb-8" style={{ color: '#E2E8F0', lineHeight: 1.7 }}>
               {t('banner.body')}
             </p>
             <div className="flex flex-wrap justify-center gap-4">

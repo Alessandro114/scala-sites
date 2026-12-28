@@ -23,7 +23,7 @@ function InputLabel({ children, htmlFor }: { children: React.ReactNode; htmlFor?
       htmlFor={htmlFor}
       style={{
         display: 'block',
-        fontSize: '0.7rem',
+        fontSize: '0.875rem',
         fontWeight: 700,
         textTransform: 'uppercase',
         letterSpacing: '0.08em',
@@ -364,7 +364,7 @@ export function AvailabilityChecker({
             >
               <span style={{ fontSize: '1.2rem' }}>✓</span>
               <span>
-                Great news — rooms are available for your dates. Scroll up to explore options and book directly.
+                Great news — rooms are available for your dates. See the rooms below and book directly.
               </span>
             </div>
           )}
@@ -387,7 +387,7 @@ export function AvailabilityChecker({
                 display: 'flex',
                 alignItems: 'center',
                 gap: '6px',
-                fontSize: '0.8125rem',
+                fontSize: '0.875rem',
                 color: 'rgba(255,255,255,0.8)',
               }}
             >

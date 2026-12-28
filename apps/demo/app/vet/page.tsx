@@ -10,12 +10,13 @@ import { FAQAccordion } from '@scala-sites/core/components/faq-accordion'
 import { VetBooking } from '@scala-sites/petos/components/vet-booking'
 import { ServicePackages } from '@scala-sites/petos/components/service-packages'
 import { PetProfile } from '@scala-sites/petos/components/pet-profile'
+import { DemoHeader } from '../components/demo-header'
 
 const vets = [
   {
     id: '1',
     name: 'Dr. Amelia Hartley',
-    photo: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=600&h=500&fit=crop',
+    photo: 'https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=600&h=500&fit=crop&crop=faces',
     title: 'Principal Veterinarian — Small Animals & Surgery',
     specialties: ['Small Animals', 'Surgery'] as ('Small Animals' | 'Exotics' | 'Surgery' | 'Dental')[],
     qualifications: ['BVSc', 'MRCVS', 'CertSAS', 'RCVS Specialist'],
@@ -26,7 +27,7 @@ const vets = [
   {
     id: '2',
     name: 'Dr. Rohan Patel',
-    photo: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&h=500&fit=crop',
+    photo: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&h=500&fit=crop&crop=faces',
     title: 'Exotic Animal Specialist',
     specialties: ['Exotics', 'Small Animals'] as ('Small Animals' | 'Exotics' | 'Surgery' | 'Dental')[],
     qualifications: ['BVetMed', 'MRCVS', 'DipECZM', 'CertZooMed'],
@@ -36,7 +37,7 @@ const vets = [
   {
     id: '3',
     name: 'Dr. Sophie Müller',
-    photo: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&h=500&fit=crop',
+    photo: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&h=500&fit=crop&crop=faces',
     title: 'Dental & Preventive Care Veterinarian',
     specialties: ['Dental', 'Small Animals'] as ('Small Animals' | 'Exotics' | 'Surgery' | 'Dental')[],
     qualifications: ['MVB', 'MRCVS', 'EVDS Diplomate', 'CertAVP'],
@@ -226,10 +227,10 @@ function VetHero() {
     <section
       style={{
         position: 'relative',
-        minHeight: '100vh',
+        minHeight: 'calc(100vh - 61px)',
         display: 'flex',
         alignItems: 'center',
-        padding: '80px 24px 60px',
+        padding: '40px 24px',
         background: '#f0fdf4',
         overflow: 'hidden',
       }}
@@ -346,10 +347,10 @@ function VetHero() {
               width: 'fit-content',
             }}
           >
-            <span style={{ color: '#16a34a', fontSize: '0.65rem', fontWeight: 800, letterSpacing: '0.12em', textTransform: 'uppercase' }}>
+            <span style={{ color: '#14532d', fontSize: '0.875rem', fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
               24/7 Emergency Care
             </span>
-            <span style={{ color: '#16a34a', fontSize: '1.1rem', lineHeight: 1 }}>&#10003;</span>
+            <span style={{ color: '#14532d', fontSize: '1.1rem', lineHeight: 1 }}>&#10003;</span>
           </div>
 
           {/* Heading */}
@@ -374,7 +375,7 @@ function VetHero() {
             style={{
               animationDelay: '0.28s',
               fontSize: '1.05rem',
-              color: '#52796f',
+              color: '#2f4f45',
               lineHeight: 1.7,
               marginBottom: '36px',
               fontWeight: 400,
@@ -412,13 +413,13 @@ function VetHero() {
           {/* CTAs */}
           <div className="vet-fade-up" style={{ animationDelay: '0.45s', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
             <a
-              href="#booking"
+              href="#book"
               style={{
                 padding: '14px 32px',
-                background: '#16a34a',
+                background: '#166534',
                 color: '#ffffff',
                 borderRadius: '10px',
-                fontSize: '0.9rem',
+                fontSize: '1rem',
                 fontWeight: 700,
                 textDecoration: 'none',
                 letterSpacing: '-0.01em',
@@ -431,10 +432,10 @@ function VetHero() {
               style={{
                 padding: '14px 28px',
                 background: 'transparent',
-                color: '#16a34a',
-                border: '2px solid #86efac',
+                color: '#14532d',
+                border: '2px solid #166534',
                 borderRadius: '10px',
-                fontSize: '0.9rem',
+                fontSize: '1rem',
                 fontWeight: 600,
                 textDecoration: 'none',
               }}
@@ -479,13 +480,13 @@ function VetHero() {
               }}
             >
               <div style={{ fontWeight: 800, fontSize: '1.15rem', color: '#14532d', letterSpacing: '-0.02em' }}>{val}</div>
-              <div style={{ fontSize: '0.68rem', color: '#52796f', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 600 }}>{label}</div>
+              <div style={{ fontSize: '0.875rem', color: '#2f4f45', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 600 }}>{label}</div>
             </div>
           ))}
 
           {/* Bottom text overlay */}
           <div style={{ position: 'absolute', bottom: '24px', left: '24px', right: '24px' }}>
-            <p style={{ color: 'rgba(240,253,244,0.9)', fontSize: '0.85rem', fontWeight: 500, margin: 0 }}>
+            <p style={{ color: '#ffffff', fontSize: '0.875rem', fontWeight: 500, margin: 0 }}>
               22 Richmond Road &middot; London TW1 3AB
             </p>
           </div>
@@ -498,6 +499,7 @@ function VetHero() {
 export default function VetDemo() {
   return (
     <div
+      id="top"
       style={themeToStyleObject(createCustomTheme('minimal', {
         primary: '#166534',
         primaryHover: '#14532d',
@@ -506,7 +508,7 @@ export default function VetDemo() {
         surface: '#ffffff',
         text: '#1c1917',
         secondary: '#f0fdf4',
-        textMuted: '#78716c',
+        textMuted: '#57534e',
         border: '#d1fae5',
       })) as React.CSSProperties}
     >
@@ -520,16 +522,42 @@ export default function VetDemo() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(vetFaqJsonLd) }}
       />
 
+      {/* Page overrides: darker greys (beats public/contrast/vet.css), visible field borders, visible FAQ title */}
+      <style>{`
+        #top .pt-muted, #top label[for^="pet-"] { color: #57534e !important; -webkit-text-fill-color: #57534e !important; }
+        #booking, #book, #packages, #register, #faq { scroll-margin-top: 64px; }
+        #book input, #book select, #book textarea { background: #fff !important; border: 1px solid #78716c !important; }
+        #faq h2.sr-only { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; text-align: center; font-size: 1.875rem; font-weight: 700; }
+        #faq .mb-12 { margin-bottom: 1.5rem; }
+        #reviews .text-xs { font-size: 0.875rem; line-height: 1.25rem; }
+      `}</style>
+
+      <DemoHeader
+        name="Pawsitive Care"
+        color="#14532d"
+        links={[
+          { label: 'Our vets', href: '#booking' },
+          { label: 'Care packages', href: '#packages' },
+          { label: 'Register your pet', href: '#register' },
+          { label: 'FAQ', href: '#faq' },
+        ]}
+        cta={{ label: 'Book a visit', href: '#book' }}
+      />
+
       <VetHero />
 
       <div id="booking">
         <VetBooking vets={vets} />
       </div>
 
-      <section id="book" style={{ padding: '64px 24px' }}>
+      <section id="book" aria-labelledby="book-title" style={{ padding: '64px 24px', background: 'var(--color-secondary)' }}>
+        <h2 id="book-title" className="text-3xl font-bold text-center mb-2" style={{ fontFamily: 'var(--font-heading)' }}>
+          Book a visit
+        </h2>
+        <p className="pt-muted text-center mb-8">Choose a day and time that suit you and your pet.</p>
         <BookingWidget
           locale="en"
-          title="Book a visit for your pet"
+          title="Your visit details"
           submitLabel="Request visit"
           accentColor="#166534"
           choice={{ label: 'Visit type', options: ['Check-up', 'Vaccination', 'Dental', 'Surgery consultation'] }}
@@ -548,8 +576,12 @@ export default function VetDemo() {
         <PetProfile />
       </div>
 
-      <ReviewCarousel reviews={reviews} locale="en" />
-      <FAQAccordion items={faqs} verticalName="PetOS" locale="en" />
+      <div id="reviews">
+        <ReviewCarousel reviews={reviews} locale="en" />
+      </div>
+      <div id="faq">
+        <FAQAccordion items={faqs} verticalName="PetOS" locale="en" heading="Frequently asked questions" />
+      </div>
       <Footer config={siteConfig} locale="en" />
       <WhatsAppCTA phoneNumber="442083325500" message="Hi, I'd like to book an appointment at Pawsitive Care" />
     </div>

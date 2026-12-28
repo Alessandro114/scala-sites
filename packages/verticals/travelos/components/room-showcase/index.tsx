@@ -57,7 +57,7 @@ function AmenityTag({ label }: { label: string }) {
         padding: '4px 10px',
         borderRadius: 'var(--radius-full)',
         border: '1px solid var(--color-border)',
-        fontSize: '0.75rem',
+        fontSize: '0.875rem',
         color: 'var(--color-text-muted)',
         background: 'var(--color-surface)',
         whiteSpace: 'nowrap',
@@ -198,7 +198,7 @@ export function RoomShowcase({
                     right: '14px',
                     padding: '4px 12px',
                     borderRadius: 'var(--radius-full)',
-                    fontSize: '0.75rem',
+                    fontSize: '0.875rem',
                     fontWeight: 600,
                     background: room.available ? 'rgba(34,197,94,0.9)' : 'rgba(239,68,68,0.9)',
                     color: '#fff',
@@ -216,7 +216,7 @@ export function RoomShowcase({
                     left: '14px',
                     padding: '4px 12px',
                     borderRadius: 'var(--radius-full)',
-                    fontSize: '0.75rem',
+                    fontSize: '0.875rem',
                     fontWeight: 600,
                     background: 'var(--color-primary)',
                     color: '#fff',
@@ -258,7 +258,7 @@ export function RoomShowcase({
                     <AmenityTag key={i} label={a} />
                   ))}
                   {room.amenities.length > 5 && (
-                    <span style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', alignSelf: 'center' }}>
+                    <span style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)', alignSelf: 'center' }}>
                       +{room.amenities.length - 5} more
                     </span>
                   )}
@@ -286,7 +286,7 @@ export function RoomShowcase({
                     >
                       {fmt(room.price, room.currency)}
                     </span>
-                    <span style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', marginLeft: '4px' }}>
+                    <span style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)', marginLeft: '4px' }}>
                       / night
                     </span>
                   </div>

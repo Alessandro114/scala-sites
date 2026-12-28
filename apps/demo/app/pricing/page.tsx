@@ -24,8 +24,8 @@ interface Plan {
 const PLANS: Plan[] = [
   { id: 'free', features: 3, href: GITHUB, cta: 'plan.free.cta' },
   { id: 'sara', features: 3, href: 'https://oktavus.app', cta: 'plan.sara.cta' },
-  { id: 'growth', features: 2, href: PLATFORM, cta: 'plan.growth.cta', accent: true },
-  { id: 'scale', features: 2, href: PLATFORM, cta: 'plan.scale.cta' },
+  { id: 'growth', features: 4, href: PLATFORM, cta: 'plan.growth.cta', accent: true },
+  { id: 'scale', features: 4, href: PLATFORM, cta: 'plan.scale.cta' },
   { id: 'ent', features: 3, href: CONTACT, cta: 'plan.ent.cta' },
 ]
 
@@ -70,8 +70,8 @@ export default function PricingPage() {
               <h2 className="text-sm font-semibold uppercase tracking-wide mb-4" style={{ color: '#F3DE8A' }}>{p(`plan.${pl.id}.name`)}</h2>
               {pl.accent && <span className="absolute -top-3 left-5 rounded-full px-3 py-1 text-xs font-bold" style={{ ...gradient, color: '#0B1120' }}>{p('plan.recommended')}</span>}
               <div className="text-3xl font-extrabold">{p(`plan.${pl.id}.price`)}</div>
-              {pl.id !== 'free' && <div className="text-xs mt-1 mb-5" style={muted}>{p(`plan.${pl.id}.note`)}</div>}
-              {pl.id === 'free' && <div className="text-xs mt-1 mb-5" style={muted}>{p('plan.free.note')}</div>}
+              {pl.id !== 'free' && <div className="text-sm mt-1 mb-5" style={muted}>{p(`plan.${pl.id}.note`)}</div>}
+              {pl.id === 'free' && <div className="text-sm mt-1 mb-5" style={muted}>{p('plan.free.note')}</div>}
               <ul className="space-y-2 text-sm flex-1 mb-6" style={{ color: 'rgba(255,255,255,0.75)' }}>
                 {Array.from({ length: pl.features }, (_, i) => (
                   <li key={i} className="flex gap-2"><span aria-hidden="true" style={{ color: '#34d399' }}>✓</span><span>{p(`plan.${pl.id}.f${i + 1}`)}</span></li>
@@ -90,7 +90,7 @@ export default function PricingPage() {
         <p className="text-center mt-6 text-sm">
           <a href={PLATFORM} target="_blank" rel="noopener noreferrer" style={{ color: '#F3DE8A' }}>{p('plan.compare')}</a>
         </p>
-        <p className="text-center mt-2 text-xs" style={muted}>{p('plan.vat')}</p>
+        <p className="text-center mt-2 text-sm" style={muted}>{p('plan.vat')}</p>
       </section>
 
       {/* ADD-ONS */}
@@ -101,10 +101,11 @@ export default function PricingPage() {
             <div key={a} className="rounded-xl p-5 text-center" style={card}>
               <div className="font-semibold mb-1">{p(`addons.${a}`)}</div>
               <div style={{ color: '#F3DE8A' }}>{p(`addons.${a}.price`)}</div>
+              <p className="text-sm mt-2" style={muted}>{p(`addons.${a}.desc`)}</p>
             </div>
           ))}
         </div>
-        <p className="text-xs text-center mt-4" style={muted}>{p('addons.note')} {p('plan.vat')}</p>
+        <p className="text-sm text-center mt-4" style={muted}>{p('addons.note')} {p('plan.vat')}</p>
       </section>
 
       {/* WHY A PLATFORM */}
@@ -141,7 +142,7 @@ export default function PricingPage() {
             </tbody>
           </table>
         </div>
-        <p className="text-xs text-center mt-4" style={muted}>{p('tco.note')}</p>
+        <p className="text-sm text-center mt-4" style={muted}>{p('tco.note')}</p>
       </section>
 
       {/* FAQ */}

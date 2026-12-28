@@ -199,7 +199,7 @@ export function ExperienceGrid({
                       left: '12px',
                       padding: '4px 12px',
                       borderRadius: 'var(--radius-full)',
-                      fontSize: '0.7rem',
+                      fontSize: '0.875rem',
                       fontWeight: 700,
                       textTransform: 'uppercase',
                       letterSpacing: '0.06em',
@@ -218,7 +218,7 @@ export function ExperienceGrid({
                       right: '12px',
                       padding: '4px 10px',
                       borderRadius: 'var(--radius-full)',
-                      fontSize: '0.75rem',
+                      fontSize: '0.875rem',
                       fontWeight: 600,
                       background: 'rgba(0,0,0,0.65)',
                       color: '#fff',
@@ -257,10 +257,10 @@ export function ExperienceGrid({
                   {/* Rating */}
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <StarRating rating={exp.rating} />
-                    <span style={{ fontSize: '0.8rem', fontWeight: 600, color: 'var(--color-text)' }}>
+                    <span style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-text)' }}>
                       {exp.rating.toFixed(1)}
                     </span>
-                    <span style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>
+                    <span style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)' }}>
                       ({exp.reviewCount} reviews)
                     </span>
                   </div>
@@ -286,7 +286,7 @@ export function ExperienceGrid({
                       >
                         {fmt(exp.price, exp.currency)}
                       </span>
-                      <span style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)', marginLeft: '4px' }}>
+                      <span style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)', marginLeft: '4px' }}>
                         / person
                       </span>
                     </div>
@@ -300,7 +300,7 @@ export function ExperienceGrid({
                         border: `2px solid ${catColor}`,
                         background: isHovered ? catColor : 'transparent',
                         color: isHovered ? '#fff' : catColor,
-                        fontSize: '0.825rem',
+                        fontSize: '0.875rem',
                         fontWeight: 600,
                         cursor: 'pointer',
                         transition: 'all 0.2s',
