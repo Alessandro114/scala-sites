@@ -250,7 +250,7 @@ $('photos').addEventListener('change', async (e) => {
   e.target.value = ''; photosUI(); savePhotos(); refresh()
 })
 $('import').addEventListener('change', async (e) => {
-  try { const j = JSON.parse(await e.target.files[0].text()); if (!j.editor_state?.state) throw new Error('file non riconosciuto'); st = { ...blank(), ...j.editor_state.state, photos: [] }; savePhotos(); fill(); $('msg').innerHTML = '<p class="ok">Sito riaperto. Le foto vanno caricate di nuovo.</p>'; refresh() } catch (err) { $('msg').innerHTML = `<p class="err">${esc(err.message)}</p>` }
+  try { const j = JSON.parse(await e.target.files[0].text()); if (!j.editor_state?.state) throw new Error('file non riconosciuto'); if (st.photos.length && !confirm('Riaprendo un altro sito le foto caricate qui vengono tolte. Continuare?')) { e.target.value = ''; return } for (const p of Object.keys(assets)) delete assets[p]; for (const u of Object.keys(urls)) { URL.revokeObjectURL(urls[u]); delete urls[u] } st = { ...blank(), ...j.editor_state.state, photos: [] }; savePhotos(); fill(); $('msg').innerHTML = '<p class="ok">Sito riaperto. Le foto vanno caricate di nuovo.</p>'; refresh() } catch (err) { $('msg').innerHTML = `<p class="err">${esc(err.message)}</p>` }
 })
 function doExport() {
   if (!site) { fieldError('name', 'Scrivi il nome dell’attività'); return goTo('name') }
