@@ -340,3 +340,7 @@ p.font-light, p.font-extralight, li.font-light, p.font-thin { font-weight: 400; 
 /* Autosalone: una colonna sotto i 900 px, altrimenti i riquadri schiacciavano il titolo (28/12). */
 .auto-hero { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 900px) { .auto-hero { grid-template-columns: minmax(0, 1fr) auto; } }
+
+/* Veterinario: una colonna sotto i 768 px (28/12). */
+.vet-hero { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 768px) { .vet-hero { grid-template-columns: 1fr 1fr; } }

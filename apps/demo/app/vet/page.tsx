@@ -316,9 +316,9 @@ function VetHero() {
           boxShadow: '0 8px 60px rgba(22,101,52,0.10), 0 2px 12px rgba(22,101,52,0.06)',
           overflow: 'hidden',
           display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
           minHeight: '580px',
         }}
+        className="vet-hero"
       >
         {/* Left: content */}
         <div
