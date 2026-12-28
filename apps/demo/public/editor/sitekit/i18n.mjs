@@ -1,16 +1,16 @@
-// Etichette dell'interfaccia dei siti generati. Il contenuto dell'attivita' e' nella lingua scelta dal proprietario.
+// Etichette dell'interfaccia dei siti generati. Il contenuto dell'attività è nella lingua scelta dal proprietario.
 export const UI = {
   it: {
     skip: 'Vai al contenuto', menu: 'Sezioni del sito', call: 'Chiama', whatsapp: 'Scrivici su WhatsApp', directions: 'Indicazioni',
     hours: 'Orari', closed: 'Chiuso', services: 'Servizi', gallery: 'Galleria', reviews: 'Recensioni', contact: 'Contatti', faq: 'Domande frequenti', about: 'Chi siamo',
     address: 'Indirizzo', phone: 'Telefono', email: 'Email', area: 'Zona servita', openMap: 'Apri la mappa', price: 'Prezzo', from: 'da',
-    reqTitle: 'Scrivici', reqLead: 'Lasciaci i tuoi dati: ti rispondiamo noi, appena possibile. Questa non e’ una prenotazione confermata.',
+    reqTitle: 'Scrivici', reqLead: 'Lasciaci i tuoi dati: ti rispondiamo noi, appena possibile. Questa non è una prenotazione confermata.',
     fName: 'Il tuo nome', fPhone: 'Telefono', fEmail: 'Email', fMsg: 'Messaggio', fSend: 'Invia la richiesta', fNeedOne: 'Indica almeno un telefono o un’email.',
-    fConsent: 'Acconsento a essere ricontattato da {name} per rispondere a questa richiesta. Ho letto l’informativa privacy.', fMarketing: 'Voglio ricevere anche novita’ e offerte da {name} (facoltativo).',
+    fConsent: 'Acconsento a essere ricontattato da {name} per rispondere a questa richiesta. Ho letto l’informativa privacy.', fMarketing: 'Voglio ricevere anche novità e offerte da {name} (facoltativo).',
     privacy: 'Informativa privacy', cookies: 'Cookie', report: 'Segnala questo sito', madeWith: 'Sito creato con S.C.A.L.A.', preview: 'ANTEPRIMA — non pubblicata, non indicizzata', toVerify: 'da verificare', thanks: 'Grazie, abbiamo ricevuto la richiesta.',
     wa_msg: 'Buongiorno, vi scrivo dal vostro sito. ', days: { lun: 'Lun', mar: 'Mar', mer: 'Mer', gio: 'Gio', ven: 'Ven', sab: 'Sab', dom: 'Dom' },
     disclaimerMed: 'Le informazioni di questo sito hanno carattere generale e non sostituiscono una visita o un parere medico.',
-    disclaimerPro: 'Le informazioni di questo sito hanno carattere generale e non costituiscono consulenza professionale ne’ promessa di risultato.',
+    disclaimerPro: 'Le informazioni di questo sito hanno carattere generale e non costituiscono consulenza professionale né promessa di risultato.',
     linksLead: 'Scrivici o chiamaci: ti rispondiamo noi, appena possibile.', mailSubject: 'Richiesta dal sito di', writeEmail: 'Scrivici una email',
     vat: 'P. IVA', event: 'Evento', when: 'Quando', where: 'Dove',
   },

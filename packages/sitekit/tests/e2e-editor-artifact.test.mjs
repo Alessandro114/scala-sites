@@ -35,7 +35,7 @@ for (const t of TEMPLATES) {
     const p = B.page; await p.goto(S.base + '/editor'); await p.evaluate(() => localStorage.clear()); await p.reload()
     await p.selectOption('#template', t.id)
     await p.fill('#name', `Attivita Prova ${t.id}`); await p.fill('#street', 'Via Prova 1'); await p.fill('#postal_code', '10100'); await p.fill('#city', 'Torino'); await p.fill('#province', 'to')
-    await p.fill('#phone', '+39 000 0000000'); await p.fill('#email', 'info@prova.invalid'); await p.fill('#free_text', 'Testo di prova scritto dal titolare.')
+    await p.fill('#phone', '+39 333 0000000'); await p.fill('#email', 'info@prova.invalid'); await p.fill('#free_text', 'Testo di prova scritto dal titolare.')
     await p.click('#add-hours'); await p.click('#add-service'); await p.fill('#sn0', 'Voce di prova')
     await p.waitForTimeout(500)
     const [d] = await Promise.all([p.waitForEvent('download'), p.click('#export')]); const z = path.join(dir, `${t.id}.zip`); await d.saveAs(z)
@@ -54,7 +54,7 @@ for (const t of TEMPLATES) {
         return { overflow: document.documentElement.scrollWidth > innerWidth, brokenAnchors, small, ld, h1: document.querySelectorAll('h1').length, links: [...document.querySelectorAll('a[href^="tel:"],a[href^="https://wa.me/"],a[href^="mailto:"]')].map((a) => a.getAttribute('href')) }
       })
       assert.equal(m.overflow, false, `${t.id} overflow a ${w}px`); assert.deepEqual(m.brokenAnchors, []); assert.deepEqual(m.small, [], `${t.id} controlli < 44px a ${w}px`); assert.ok(m.ld >= 1); assert.equal(m.h1, 1)
-      assert.ok(m.links.some((l) => l.startsWith('tel:+390000000000')), 'tel'); assert.ok(m.links.some((l) => /^https:\/\/wa\.me\/390000000000\?text=/.test(l)), 'wa.me'); assert.ok(m.links.some((l) => l.startsWith('mailto:info@prova.invalid')))
+      assert.ok(m.links.some((l) => l.startsWith('tel:+393330000000')), 'tel'); assert.ok(m.links.some((l) => /^https:\/\/wa\.me\/393330000000\?text=/.test(l)), 'wa.me'); assert.ok(m.links.some((l) => l.startsWith('mailto:info@prova.invalid')))
       assert.deepEqual(X.log.external, [], `${t.id}: richieste esterne`); assert.deepEqual(X.log.errors, [], `${t.id}: errori in console`)
       for (const pth of ['privacy/', 'cookie/']) { const r = await X.page.goto(E.base + '/' + pth); assert.equal(r.status(), 200); assert.match(await X.page.title(), /Informativa|Cookie/) }
       await X.browser.close()

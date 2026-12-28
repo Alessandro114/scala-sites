@@ -17,20 +17,20 @@ export function privacyHtml(site, formMode = false) {
 <p><strong>Modello generato automaticamente. Il titolare deve verificarlo prima di considerarlo definitivo.</strong></p>
 <h2>Titolare del trattamento</h2>
 <p>${esc(name)}${c.vat_id || b.vat_id ? ', P. IVA ' + esc(c.vat_id || b.vat_id) : ''}${addr ? ', ' + esc(addr) : ''}. Contatto privacy: ${c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : 'indicato nei contatti del sito'}.</p>
-<h2>Quali dati trattiamo e perche\u2019</h2>
-${formMode ? '' : `<p>Questo sito <strong>non raccoglie dati</strong> con moduli. Se ci scrivi o ci chiami (WhatsApp, email, telefono) usiamo i recapiti che ci dai solo per risponderti (art. 6.1 b/f GDPR); WhatsApp e il tuo gestore di posta trattano i dati secondo le proprie condizioni. Conserviamo la conversazione il tempo necessario a gestirla.</p>`}
-${formMode ? `<p>Se compili il modulo di contatto trattiamo nome, telefono e/o email e il messaggio, <strong>solo per risponderti</strong> (misure precontrattuali e legittimo interesse a rispondere alle richieste, art. 6.1 b/f GDPR). Se scegli la casella facoltativa per le novita\u2019, usiamo i tuoi recapiti anche per comunicazioni promozionali (consenso, art. 6.1 a), revocabile in ogni momento.</p>
+<h2>Quali dati trattiamo e perché</h2>
+${formMode ? '' : `<p>Questo sito <strong>non raccoglie dati</strong> con moduli. Se ci scrivi o ci chiami (${[b.whatsapp && 'WhatsApp', b.email && 'email', b.phone && 'telefono'].filter(Boolean).join(', ')}) usiamo i recapiti che ci dai solo per risponderti (art. 6.1 b/f GDPR); ${b.whatsapp ? 'WhatsApp e ' : ''}i fornitori di posta e telefonia trattano i dati secondo le proprie condizioni. Conserviamo la conversazione il tempo necessario a gestirla.</p>`}
+${formMode ? `<p>Se compili il modulo di contatto trattiamo nome, telefono e/o email e il messaggio, <strong>solo per risponderti</strong> (misure precontrattuali e legittimo interesse a rispondere alle richieste, art. 6.1 b/f GDPR). Se scegli la casella facoltativa per le novità, usiamo i tuoi recapiti anche per comunicazioni promozionali (consenso, art. 6.1 a), revocabile in ogni momento.</p>
 <p>Registriamo il testo e la versione del consenso che hai accettato, la data e un indirizzo IP <strong>troncato</strong> (ultimi bit azzerati) come prova del consenso.</p>
 <h2>Per quanto tempo</h2>
 <p>Le richieste sono conservate per ${RETENTION_MONTHS} mesi dall\u2019ultimo scambio, poi cancellate. Le prove di consenso per lo stesso periodo.</p>` : ''}
 <h2>Chi li riceve</h2>
 ${formMode ? `<p>Il titolare. I dati del modulo sono gestiti per suo conto da S.C.A.L.A. (responsabile del trattamento, art. 28 GDPR) con server nell\u2019Unione Europea. Nessuna vendita dei dati, nessuna profilazione, nessun trasferimento extra-UE di questi dati.</p>` : `<p>Solo il titolare. Nessuna vendita dei dati, nessuna profilazione.</p>`}
 <h2>I tuoi diritti</h2>
-<p>Accesso, rettifica, cancellazione, limitazione, opposizione, portabilita\u2019, revoca del consenso: scrivi al contatto privacy qui sopra. Puoi proporre reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
+<p>Accesso, rettifica, cancellazione, limitazione, opposizione, portabilità, revoca del consenso: scrivi al contatto privacy qui sopra. Puoi proporre reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
 <h2>Navigazione</h2>
 <p>Questo sito non usa cookie, non usa strumenti di analisi di terzi, non carica font o script da altri siti.</p>`
 }
 
 export function cookieHtml() {
-  return `<h1>Cookie</h1><p>Questo sito <strong>non installa cookie</strong> e non usa tracciamenti. Non c\u2019e\u2019 nulla da accettare o rifiutare. Se in futuro il titolare attivasse strumenti che li richiedono, comparira\u2019 un avviso con il rifiuto come scelta predefinita.</p>`
+  return `<h1>Cookie</h1><p>Questo sito <strong>non installa cookie</strong> e non usa tracciamenti. Non c\u2019è nulla da accettare o rifiutare. Se in futuro il titolare attivasse strumenti che li richiedono, comparirà un avviso con il rifiuto come scelta predefinita.</p>`
 }
