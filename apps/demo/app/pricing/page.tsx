@@ -24,7 +24,7 @@ interface Plan {
 const PLANS: Plan[] = [
   { id: 'free', features: 3, href: GITHUB, cta: 'plan.free.cta' },
   { id: 'sara', features: 3, href: 'https://oktavus.app', cta: 'plan.sara.cta' },
-  { id: 'growth', features: 4, href: PLATFORM, cta: 'plan.growth.cta', accent: true },
+  { id: 'growth', features: 3, href: PLATFORM, cta: 'plan.growth.cta', accent: true },
   { id: 'scale', features: 4, href: PLATFORM, cta: 'plan.scale.cta' },
   { id: 'ent', features: 3, href: CONTACT, cta: 'plan.ent.cta' },
 ]

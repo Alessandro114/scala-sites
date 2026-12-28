@@ -250,7 +250,7 @@ export function FinanceCalculator({
             {/* Disclaimer */}
             <p style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)', marginTop: '16px', lineHeight: 1.5, textAlign: 'center' }}>
               Representative example: {fmt(details.vehiclePrice - details.deposit)} borrowed over {term} months at {apr}% APR.
-              Monthly repayment {fmtDec(details.monthlyPayment)}. Total amount repayable {fmt(details.totalRepayable)}.
+              Monthly repayment {fmtDec(details.monthlyPayment)}. Total payable including the {fmt(details.deposit)} deposit: {fmt(details.totalRepayable)}.
               Subject to status. Finance provided by authorised lenders. 18+ only.
             </p>
           </div>
