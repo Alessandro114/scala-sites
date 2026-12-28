@@ -355,4 +355,4 @@ main p.text-xs, section p.text-xs, section li.text-xs { font-size: 0.875rem; lin
 h1, h2 { text-wrap: balance; }
 
 /* Clinica sul telefono: la foto non deve spingere titolo e pulsante sotto la prima schermata. */
-@media (max-width: 767px) { .clinic-hero img { max-height: 220px; object-fit: cover; } .clinic-hero [class*="min-h-"] { min-height: 0 !important; } }
+@media (max-width: 767px) { .clinic-hero section, .clinic-hero section > div { min-height: 0 !important; } .clinic-hero section > div > div:last-child { flex: none; min-height: 220px !important; height: 220px; } .clinic-hero section > div > div:first-child { padding-top: 24px !important; padding-bottom: 32px !important; } }
