@@ -264,7 +264,7 @@ function doExport() {
   if (!site) { fieldError('name', 'Scrivi il nome dell’attività'); return goTo('name') }
   if (noContact()) { fieldError('phone', 'Scrivi un telefono, WhatsApp o email'); return goTo('phone') }
   const half = halfRows()
-  if (half.length) { for (const h of half) fieldError(h.id, `${h.label}: ${h.msg}.`); return goTo(half[0].id) }
+  if (half.length) { for (const h of half) fieldError(h.id, `${h.msg[0].toUpperCase()}${h.msg.slice(1)}.`); return goTo(half[0].id) }
   if (noAlt().length) { const i = noAlt()[0]; fieldError('pa' + i, 'Descrivi la foto o toglila'); return goTo('pa' + i) }
   try {
     const r = buildExport(site.s, { assets, baseUrl: st.base_url || undefined })
