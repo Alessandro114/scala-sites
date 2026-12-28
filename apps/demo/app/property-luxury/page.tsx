@@ -715,7 +715,7 @@ function ConsultationBooking() {
 
           {/* Right widget */}
           <div className="reveal-right">
-            <BookingWidget accentColor="#6b5520"
+            <BookingWidget
               locale="en"
               showGuestCount={false}
               accentColor={C.gold}

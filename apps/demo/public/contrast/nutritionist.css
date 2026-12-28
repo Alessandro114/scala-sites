@@ -1,0 +1,52 @@
+html body .tracking-wide > span:nth-child(1){color:#4c6519!important;-webkit-text-fill-color:#4c6519!important;opacity:1!important}
+html body .tracking-wide > span:nth-child(2){color:#5d5d4d!important;-webkit-text-fill-color:#5d5d4d!important;opacity:1!important}
+html body .py-2\.5{color:#0b0b0b!important;-webkit-text-fill-color:#0b0b0b!important;opacity:1!important}
+html body .px-3.py-1\.5:nth-child(1){color:#465d17!important;-webkit-text-fill-color:#465d17!important;opacity:1!important}
+html body .mb-8.flex-wrap.gap-2 > .px-3.py-1\.5:nth-child(3){color:#913e04!important;-webkit-text-fill-color:#913e04!important;opacity:1!important}
+html body .flex-col.flex:nth-child(1) > .mt-0\.5{color:#585848!important;-webkit-text-fill-color:#585848!important;opacity:1!important}
+html body .flex-col.flex:nth-child(2) > .text-2xl{color:#913e04!important;-webkit-text-fill-color:#913e04!important;opacity:1!important}
+html body .flex-col.flex:nth-child(2) > .mt-0\.5{color:#585848!important;-webkit-text-fill-color:#585848!important;opacity:1!important}
+html body .flex-col.flex:nth-child(3) > .mt-0\.5{color:#585848!important;-webkit-text-fill-color:#585848!important;opacity:1!important}
+html body .px-8.py-4[href$="#booking"]{color:#0b0b0b!important;-webkit-text-fill-color:#0b0b0b!important;opacity:1!important}
+html body .px-8.py-4[href$="#programs"]{color:#4c6519!important;-webkit-text-fill-color:#4c6519!important;opacity:1!important}
+html body #programs > .max-w-7xl.mx-auto > .mb-16.text-center.reveal-up > .tracking-\[0\.3em\].uppercase.mb-3{color:#496118!important;-webkit-text-fill-color:#496118!important;opacity:1!important}
+html body #process > .max-w-7xl.mx-auto > .mb-16.text-center.reveal-up > .tracking-\[0\.3em\].uppercase.mb-3{color:#4c6519!important;-webkit-text-fill-color:#4c6519!important;opacity:1!important}
+html body .max-w-4xl > .mb-12.text-center.reveal-up > .tracking-\[0\.3em\].uppercase.mb-3{color:#465d17!important;-webkit-text-fill-color:#465d17!important;opacity:1!important}
+html body .max-w-4xl > .mb-12.text-center.reveal-up > p:nth-child(3){color:#585848!important;-webkit-text-fill-color:#585848!important;opacity:1!important}
+html body .grid-cols-4 > .p-4.rounded-xl.bg-white:nth-child(1) > .mt-0\.5.text-xs{color:#5d5d4d!important;-webkit-text-fill-color:#5d5d4d!important;opacity:1!important}
+html body .grid-cols-4 > .p-4.rounded-xl.bg-white:nth-child(2) > .mt-0\.5.text-xs{color:#5d5d4d!important;-webkit-text-fill-color:#5d5d4d!important;opacity:1!important}
+html body .p-4.rounded-xl.bg-white:nth-child(3) > .text-xl.font-bold{color:#9b4204!important;-webkit-text-fill-color:#9b4204!important;opacity:1!important}
+html body .grid-cols-4 > .p-4.rounded-xl.bg-white:nth-child(3) > .mt-0\.5.text-xs{color:#5d5d4d!important;-webkit-text-fill-color:#5d5d4d!important;opacity:1!important}
+html body .p-4.rounded-xl.bg-white:nth-child(4) > .text-xl.font-bold{color:#4e6122!important;-webkit-text-fill-color:#4e6122!important;opacity:1!important}
+html body .grid-cols-4 > .p-4.rounded-xl.bg-white:nth-child(4) > .mt-0\.5.text-xs{color:#5d5d4d!important;-webkit-text-fill-color:#5d5d4d!important;opacity:1!important}
+html body .p-4.rounded-xl.gap-4:nth-child(1) > .font-mono.w-12.mt-0\.5{color:#5d5d4d!important;-webkit-text-fill-color:#5d5d4d!important;opacity:1!important}
+html body .p-4.rounded-xl.gap-4:nth-child(1) > .flex-1 > .tracking-wider.mb-1.uppercase{color:#4c6519!important;-webkit-text-fill-color:#4c6519!important;opacity:1!important}
+html body .p-4.rounded-xl.gap-4:nth-child(1) > .text-right.flex-shrink-0 > .mt-0\.5.text-xs{color:#5d5d4d!important;-webkit-text-fill-color:#5d5d4d!important;opacity:1!important}
+html body .p-4.rounded-xl.gap-4:nth-child(2) > .font-mono.w-12.mt-0\.5{color:#5d5d4d!important;-webkit-text-fill-color:#5d5d4d!important;opacity:1!important}
+html body .p-4.rounded-xl.gap-4:nth-child(2) > .flex-1 > .tracking-wider.mb-1.uppercase{color:#4c6519!important;-webkit-text-fill-color:#4c6519!important;opacity:1!important}
+html body .p-4.rounded-xl.gap-4:nth-child(2) > .text-right.flex-shrink-0 > .mt-0\.5.text-xs{color:#5d5d4d!important;-webkit-text-fill-color:#5d5d4d!important;opacity:1!important}
+html body .p-4.rounded-xl.gap-4:nth-child(3) > .font-mono.w-12.mt-0\.5{color:#5d5d4d!important;-webkit-text-fill-color:#5d5d4d!important;opacity:1!important}
+html body .p-4.rounded-xl.gap-4:nth-child(3) > .flex-1 > .tracking-wider.mb-1.uppercase{color:#4c6519!important;-webkit-text-fill-color:#4c6519!important;opacity:1!important}
+html body .p-4.rounded-xl.gap-4:nth-child(3) > .text-right.flex-shrink-0 > .mt-0\.5.text-xs{color:#5d5d4d!important;-webkit-text-fill-color:#5d5d4d!important;opacity:1!important}
+html body .p-4.rounded-xl.gap-4:nth-child(4) > .font-mono.w-12.mt-0\.5{color:#5d5d4d!important;-webkit-text-fill-color:#5d5d4d!important;opacity:1!important}
+html body .p-4.rounded-xl.gap-4:nth-child(4) > .flex-1 > .tracking-wider.mb-1.uppercase{color:#4c6519!important;-webkit-text-fill-color:#4c6519!important;opacity:1!important}
+html body .p-4.rounded-xl.gap-4:nth-child(4) > .text-right.flex-shrink-0 > .mt-0\.5.text-xs{color:#5d5d4d!important;-webkit-text-fill-color:#5d5d4d!important;opacity:1!important}
+html body .p-4.rounded-xl.gap-4:nth-child(5) > .font-mono.w-12.mt-0\.5{color:#5d5d4d!important;-webkit-text-fill-color:#5d5d4d!important;opacity:1!important}
+html body .p-4.rounded-xl.gap-4:nth-child(5) > .flex-1 > .tracking-wider.mb-1.uppercase{color:#4c6519!important;-webkit-text-fill-color:#4c6519!important;opacity:1!important}
+html body .p-4.rounded-xl.gap-4:nth-child(5) > .text-right.flex-shrink-0 > .mt-0\.5.text-xs{color:#5d5d4d!important;-webkit-text-fill-color:#5d5d4d!important;opacity:1!important}
+html body .p-4.rounded-xl.gap-4:nth-child(6) > .font-mono.w-12.mt-0\.5{color:#5d5d4d!important;-webkit-text-fill-color:#5d5d4d!important;opacity:1!important}
+html body .p-4.rounded-xl.gap-4:nth-child(6) > .flex-1 > .tracking-wider.mb-1.uppercase{color:#4c6519!important;-webkit-text-fill-color:#4c6519!important;opacity:1!important}
+html body .p-4.rounded-xl.gap-4:nth-child(6) > .text-right.flex-shrink-0 > .mt-0\.5.text-xs{color:#5d5d4d!important;-webkit-text-fill-color:#5d5d4d!important;opacity:1!important}
+html body .mb-14 > .tracking-\[0\.3em\].uppercase.mb-3{color:#4c6519!important;-webkit-text-fill-color:#4c6519!important;opacity:1!important}
+html body #fees > .max-w-3xl.mx-auto > .mb-12.text-center.reveal-up > .tracking-\[0\.3em\].uppercase.mb-3{color:#496118!important;-webkit-text-fill-color:#496118!important;opacity:1!important}
+html body .max-w-3xl.mx-auto > .mb-12.text-center.reveal-up > p:nth-child(3){color:#5b5b4b!important;-webkit-text-fill-color:#5b5b4b!important;opacity:1!important}
+html body .p-6.justify-between.rounded-2xl:nth-child(1) > div:nth-child(1) > .text-xs{color:#5d5d4d!important;-webkit-text-fill-color:#5d5d4d!important;opacity:1!important}
+html body .p-6.justify-between.rounded-2xl:nth-child(2) > div:nth-child(1) > .text-xs{color:#5d5d4d!important;-webkit-text-fill-color:#5d5d4d!important;opacity:1!important}
+html body .p-6.justify-between.rounded-2xl:nth-child(3) > div:nth-child(1) > .text-xs{color:#5d5d4d!important;-webkit-text-fill-color:#5d5d4d!important;opacity:1!important}
+html body .mb-12.max-w-7xl.md\:px-16 > .tracking-\[0\.3em\].uppercase.mb-3{color:#4c6519!important;-webkit-text-fill-color:#4c6519!important;opacity:1!important}
+html body .reveal-left > .tracking-\[0\.3em\].uppercase.mb-3{color:#465d17!important;-webkit-text-fill-color:#465d17!important;opacity:1!important}
+html body .space-y-4 > .gap-4.flex:nth-child(1) > div:nth-child(2) > .tracking-wider.mb-1.uppercase{color:#465d17!important;-webkit-text-fill-color:#465d17!important;opacity:1!important}
+html body .space-y-4 > .gap-4.flex:nth-child(2) > div:nth-child(2) > .tracking-wider.mb-1.uppercase{color:#465d17!important;-webkit-text-fill-color:#465d17!important;opacity:1!important}
+html body .space-y-4 > .gap-4.flex:nth-child(3) > div:nth-child(2) > .tracking-wider.mb-1.uppercase{color:#465d17!important;-webkit-text-fill-color:#465d17!important;opacity:1!important}
+html body .space-y-4 > .gap-4.flex:nth-child(4) > div:nth-child(2) > .tracking-wider.mb-1.uppercase{color:#465d17!important;-webkit-text-fill-color:#465d17!important;opacity:1!important}
+html body .py-24.md\:py-32.md\:px-16:nth-child(12) > .max-w-3xl.mx-auto > .mb-12.text-center.reveal-up > .tracking-\[0\.3em\].uppercase.mb-3{color:#4c6519!important;-webkit-text-fill-color:#4c6519!important;opacity:1!important}
