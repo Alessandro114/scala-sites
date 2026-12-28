@@ -1,10 +1,10 @@
-html body .absolute{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;opacity:1!important}
-html body .overflow-hidden.rounded-xl.flex-col:nth-child(1) > .p-6.flex-1.flex-col > .gap-1.mb-3.flex-wrap > .py-0\.5.px-2.rounded-full:nth-child(1){color:#166534!important;-webkit-text-fill-color:#166534!important;opacity:1!important}
-html body .overflow-hidden.rounded-xl.flex-col:nth-child(1) > .p-6.flex-1.flex-col > .gap-1.mb-3.flex-wrap > .py-0\.5.px-2.rounded-full:nth-child(2){color:#166534!important;-webkit-text-fill-color:#166534!important;opacity:1!important}
-html body .overflow-hidden.rounded-xl.flex-col:nth-child(2) > .p-6.flex-1.flex-col > .gap-1.mb-3.flex-wrap > .py-0\.5.px-2.rounded-full:nth-child(1){color:#166534!important;-webkit-text-fill-color:#166534!important;opacity:1!important}
-html body .overflow-hidden.rounded-xl.flex-col:nth-child(2) > .p-6.flex-1.flex-col > .gap-1.mb-3.flex-wrap > .py-0\.5.px-2.rounded-full:nth-child(2){color:#166534!important;-webkit-text-fill-color:#166534!important;opacity:1!important}
-html body .overflow-hidden.rounded-xl.flex-col:nth-child(3) > .p-6.flex-1.flex-col > .gap-1.mb-3.flex-wrap > .py-0\.5.px-2.rounded-full:nth-child(1){color:#166534!important;-webkit-text-fill-color:#166534!important;opacity:1!important}
-html body .overflow-hidden.rounded-xl.flex-col:nth-child(3) > .p-6.flex-1.flex-col > .gap-1.mb-3.flex-wrap > .py-0\.5.px-2.rounded-full:nth-child(2){color:#166534!important;-webkit-text-fill-color:#166534!important;opacity:1!important}
+html body .top-3{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;opacity:1!important}
+html body .overflow-hidden.rounded-xl.flex-col:nth-child(1) > .p-6.flex-1.flex-col > .gap-1.mb-3.flex-wrap > .py-0\.5.rounded-full.px-2:nth-child(1){color:#166534!important;-webkit-text-fill-color:#166534!important;opacity:1!important}
+html body .overflow-hidden.rounded-xl.flex-col:nth-child(1) > .p-6.flex-1.flex-col > .gap-1.mb-3.flex-wrap > .py-0\.5.rounded-full.px-2:nth-child(2){color:#166534!important;-webkit-text-fill-color:#166534!important;opacity:1!important}
+html body .overflow-hidden.rounded-xl.flex-col:nth-child(2) > .p-6.flex-1.flex-col > .gap-1.mb-3.flex-wrap > .py-0\.5.rounded-full.px-2:nth-child(1){color:#166534!important;-webkit-text-fill-color:#166534!important;opacity:1!important}
+html body .overflow-hidden.rounded-xl.flex-col:nth-child(2) > .p-6.flex-1.flex-col > .gap-1.mb-3.flex-wrap > .py-0\.5.rounded-full.px-2:nth-child(2){color:#166534!important;-webkit-text-fill-color:#166534!important;opacity:1!important}
+html body .overflow-hidden.rounded-xl.flex-col:nth-child(3) > .p-6.flex-1.flex-col > .gap-1.mb-3.flex-wrap > .py-0\.5.rounded-full.px-2:nth-child(1){color:#166534!important;-webkit-text-fill-color:#166534!important;opacity:1!important}
+html body .overflow-hidden.rounded-xl.flex-col:nth-child(3) > .p-6.flex-1.flex-col > .gap-1.mb-3.flex-wrap > .py-0\.5.rounded-full.px-2:nth-child(2){color:#166534!important;-webkit-text-fill-color:#166534!important;opacity:1!important}
 html body .rounded-2xl.p-6.flex-col:nth-child(1) > .px-3.py-1\.5.mb-4{color:#166534!important;-webkit-text-fill-color:#166534!important;opacity:1!important}
 html body .ring-2 > .px-3.py-1\.5.mb-4{color:#166534!important;-webkit-text-fill-color:#166534!important;opacity:1!important}
 html body .rounded-2xl.p-6.flex-col:nth-child(3) > .px-3.py-1\.5.mb-4{color:#166534!important;-webkit-text-fill-color:#166534!important;opacity:1!important}

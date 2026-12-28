@@ -379,6 +379,7 @@ export default function ClinicDemo() {
         links={[{ label: 'Doctors', href: '#doctors' }, { label: 'Treatments', href: '#treatments' }, { label: 'Insurance', href: '#insurance' }, { label: 'FAQ', href: '#faq' }]}
         cta={{ label: 'Book a visit', href: '#book' }}
       />
+      <div className="clinic-hero">
       <SplitHero
         title="World-Class Healthcare on Harley Street"
         subtitle="Expert private GP, specialist consultations, and wellness care — same-day appointments available. All major insurers accepted."
@@ -387,6 +388,7 @@ export default function ClinicDemo() {
         ctaPrimary={{ label: 'Book a Consultation', href: '#doctors' }}
         ctaSecondary={{ label: 'Check Insurance Cover', href: '#insurance' }}
       />
+      </div>
 
       <div id="doctors" className="scroll-mt-16">
         <DoctorBooking
