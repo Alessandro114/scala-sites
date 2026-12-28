@@ -366,7 +366,7 @@ function VetHero() {
               marginBottom: '18px',
             }}
           >
-            Exceptional Care<br />for Every Paw,<br />Wing &amp; Scale
+            Exceptional Care <br className="hidden sm:inline" />for Every Paw, <br className="hidden sm:inline" />Wing &amp; Scale
           </h1>
 
           {/* Subtitle */}
@@ -461,7 +461,7 @@ function VetHero() {
 
           {/* Floating stat chips */}
           {[
-            { top: '20px', right: '20px', val: '4.9★', label: 'Google Rating', delay: '0.6s' },
+            { top: '20px', right: '20px', val: '4.9★', label: 'Sample rating', delay: '0.6s' },
             { top: '90px', right: '20px', val: '2,400+', label: 'Pets Treated', delay: '0.72s' },
           ].map(({ top, right, val, label, delay }) => (
             <div

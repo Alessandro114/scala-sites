@@ -116,6 +116,8 @@ export function VehicleInventory({ vehicles, locale = 'en-GB', onViewDetails, on
     setPriceMax(0)
   }
 
+  const [showFilters, setShowFilters] = useState(false)
+
   const hasFilters = conditions.length > 0 || bodyStyles.length > 0 || fuels.length > 0 || priceMin > 0 || priceMax > 0
 
   return (
@@ -128,8 +130,12 @@ export function VehicleInventory({ vehicles, locale = 'en-GB', onViewDetails, on
           Every vehicle HPI-checked, prepared, and ready to drive away
         </p>
 
-        {/* Filters panel */}
-        <div style={{
+        {/* Filters panel: closed by default on phones, so the cars come first */}
+        <button type="button" className="vi-toggle" aria-expanded={showFilters} onClick={() => setShowFilters(v => !v)}
+          style={{ width: '100%', minHeight: '48px', marginBottom: '16px', borderRadius: '12px', border: '1px solid var(--color-border)', background: 'var(--color-surface)', color: 'var(--color-text)', fontWeight: 700 }}>
+          {showFilters ? 'Hide filters' : 'Show filters'}
+        </button>
+        <div className={showFilters ? 'vi-filters open' : 'vi-filters'} style={{
           background: 'var(--color-surface)',
           border: '1px solid var(--color-border)',
           borderRadius: '16px',

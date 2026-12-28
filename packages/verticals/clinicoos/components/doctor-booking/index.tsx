@@ -234,7 +234,7 @@ export function DoctorBooking({
                       <span style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-text)' }}>
                         {doctor.rating.toFixed(1)}
                       </span>
-                      <span style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)' }}>
+                      <span style={{ fontSize: '0.875rem', color: 'var(--color-text-muted)', whiteSpace: 'nowrap' }}>
                         ({doctor.reviewCount} reviews)
                       </span>
                     </div>

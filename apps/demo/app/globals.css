@@ -347,3 +347,7 @@ p.font-light, p.font-extralight, li.font-light, p.font-thin { font-weight: 400; 
 
 /* Testi secondari dei modelli curati: almeno 14 px (28/12). */
 main p.text-xs, section p.text-xs, section li.text-xs { font-size: 0.875rem; line-height: 1.5; }
+
+/* Autosalone: filtri richiusi sul telefono (28/12). */
+.vi-toggle { display: none; }
+@media (max-width: 767px) { .vi-toggle { display: block; } .vi-filters:not(.open) { display: none; } }

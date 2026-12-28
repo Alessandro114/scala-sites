@@ -233,7 +233,7 @@ export function TreatmentMenu({
                       />
 
                       {/* Name + badge */}
-                      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '10px' }}>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'space-between', gap: '10px' }}>
                         <h4
                           style={{
                             fontFamily: 'var(--font-heading)',

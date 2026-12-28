@@ -47,7 +47,7 @@ export default function HomeClient() {
       </nav>
 
       {/* ── HERO ── */}
-      <header className="pt-28 pb-10 px-4 sm:px-6 text-center">
+      <header className="pt-28 pb-6 px-4 sm:px-6 text-center">
         <div className="max-w-3xl mx-auto">
           <h1 className="text-4xl sm:text-6xl font-extrabold text-white leading-tight mb-5" style={{ letterSpacing: '-0.03em' }}>
             <span className="block">{t('hero.title1')}</span>
@@ -121,9 +121,9 @@ export default function HomeClient() {
       {/* ── FOOTER ── */}
       <footer className="border-t px-6 py-8" style={{ borderColor: 'rgba(255,255,255,0.07)' }}>
         <div className="max-w-6xl mx-auto mb-6"><EcosystemBar /></div>
-        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs"
-          style={{ color: 'rgba(255,255,255,0.65)' }}>
-          <div className="flex flex-wrap items-center gap-4">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-center"
+          style={{ color: '#CBD5E1' }}>
+          <div className="flex flex-wrap justify-center items-center gap-4">
             <span>S.C.A.L.A. Sites</span>
             <span style={{ color: 'rgba(255,255,255,0.12)' }}>·</span>
             <a href="https://github.com/Alessandro114/scala-sites" target="_blank" rel="noopener noreferrer"
@@ -131,7 +131,7 @@ export default function HomeClient() {
             <span style={{ color: 'rgba(255,255,255,0.12)' }}>·</span>
             <span>{t('footer.licensed')}</span>
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap justify-center items-center gap-1.5">
             <span>{t('footer.builtWith')}</span>
             <span className="font-medium" style={{ color: 'rgba(255,255,255,0.5)' }}>Next.js + TypeScript</span>
             <span style={{ color: 'rgba(255,255,255,0.12)' }}>·</span>
