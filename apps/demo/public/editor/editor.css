@@ -46,4 +46,8 @@ fieldset>.btn{margin-bottom:var(--s-3)}.field>.note,#wa-hint{margin:var(--s-2) 0
 #review li{margin-bottom:var(--s-3)}#review li .linkbtn{display:inline-block;min-height:0;padding:10px 0;margin:-10px 0}
 .dhead{display:flex;justify-content:space-between;align-items:center;gap:var(--s-3)}
 @media(min-width:560px){.times>.btn{margin-top:1.75rem}}
-@media(max-width:359px){.days{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:359px){fieldset{padding:var(--s-3)}.hrow{padding:4px}.days{gap:2px}.days label{font-size:.8125rem;gap:2px;padding:0}.days input{margin:0;width:14px}}
+#add-hours,#add-service,.field input.file+label.btn{margin-top:var(--s-3)}
+.field :is(input:not([type=checkbox]):not([type=color]):not([type=file]),select,textarea),.btn-secondary,.jump select,.jump button,.days label{border-color:var(--fg-muted)}
+.preview>h2,#form>h1{margin-top:0}
+@media(min-width:1000px){#jump-export{display:none}}
