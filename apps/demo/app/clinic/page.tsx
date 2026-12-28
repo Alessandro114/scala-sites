@@ -360,7 +360,7 @@ export default function ClinicDemo() {
             surface: '#f8fafb',
             text: '#1a2e2f',
             secondary: '#eef4f5',
-            textMuted: '#5a7a7c',
+            textMuted: '#2f4d50',
             border: '#d4e3e5',
           })
         ) as React.CSSProperties

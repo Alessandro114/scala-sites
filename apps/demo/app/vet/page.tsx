@@ -472,6 +472,8 @@ function VetHero() {
                 position: 'absolute',
                 top,
                 right,
+                width: '140px',
+                textAlign: 'center',
                 background: 'rgba(255,255,255,0.95)',
                 backdropFilter: 'blur(8px)',
                 borderRadius: '12px',

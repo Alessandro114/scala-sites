@@ -66,7 +66,7 @@ export function ServicePackages({ packages, locale = 'en-GB', title = 'Care Pack
                   className="mb-4 px-3 py-1.5 rounded-lg text-sm font-semibold text-center"
                   style={{ background: '#dcfce7', color: '#166534' }}
                 >
-                  Save {fmt(pkg.savingsVsIndividual, pkg.currency)} vs individual bookings
+                  Sample saving: {fmt(pkg.savingsVsIndividual, pkg.currency)} vs individual bookings
                 </div>
               )}
 

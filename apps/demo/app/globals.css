@@ -351,3 +351,5 @@ main p.text-xs, section p.text-xs, section li.text-xs { font-size: 0.875rem; lin
 /* Autosalone: filtri richiusi sul telefono (28/12). */
 .vi-toggle { display: none; }
 @media (max-width: 767px) { .vi-toggle { display: block; } .vi-filters:not(.open) { display: none; } }
+
+h1, h2 { text-wrap: balance; }

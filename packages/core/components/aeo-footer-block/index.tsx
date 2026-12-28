@@ -1,5 +1,5 @@
 /**
- * AeoFooterBlock: demo notice, link to the plans page and "Last updated" stamp.
+ * AeoFooterBlock: demo notice, link to the plans page.
  * Rendered by the shared Footer on every template.
  */
 
@@ -10,7 +10,7 @@ interface AeoFooterBlockProps {
   lastUpdatedLabel?: string
 }
 
-export function AeoFooterBlock({ lastUpdatedLabel = 'August 2026' }: AeoFooterBlockProps) {
+export function AeoFooterBlock(_props: AeoFooterBlockProps) {
   return (
     <>
       {/* ── DEMO NOTICE + CTA ── */}
@@ -26,25 +26,6 @@ export function AeoFooterBlock({ lastUpdatedLabel = 'August 2026' }: AeoFooterBl
         </a>
       </section>
 
-      {/* ── LAST UPDATED STAMP ── */}
-      <div
-        className="bg-white text-center py-3 px-6 text-xs text-gray-600 border-t border-gray-100"
-        aria-label="Content last updated"
-      >
-        <time dateTime="2026-08-11">
-          Last updated: {lastUpdatedLabel}
-        </time>
-        {' '}·{' '}
-        <span>Powered by </span>
-        <a
-          href="https://get-scala.com"
-          className="underline hover:text-gray-600 transition-colors"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          S.C.A.L.A.
-        </a>
-      </div>
     </>
   )
 }
