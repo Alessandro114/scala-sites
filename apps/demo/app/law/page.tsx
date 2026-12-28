@@ -137,7 +137,7 @@ const lawyers: Lawyer[] = [
 const practiceAreas: PracticeAreaCard[] = [
   {
     id: '1',
-    icon: '',
+    icon: '🏛',
     title: 'Corporate & M&A',
     description:
       'Strategic counsel across the full transaction lifecycle — from initial structuring through due diligence, execution and post-completion integration.',
@@ -148,7 +148,7 @@ const practiceAreas: PracticeAreaCard[] = [
   },
   {
     id: '2',
-    icon: '',
+    icon: '⚖',
     title: 'Commercial Litigation',
     description:
       'Resolving high-stakes commercial disputes through strategic advocacy before the English courts and major international arbitration tribunals.',
@@ -159,7 +159,7 @@ const practiceAreas: PracticeAreaCard[] = [
   },
   {
     id: '3',
-    icon: '',
+    icon: '🏢',
     title: 'Real Estate',
     description:
       'Comprehensive commercial property counsel for investors, developers, and institutional landlords on the UK\'s most significant transactions.',
@@ -170,7 +170,7 @@ const practiceAreas: PracticeAreaCard[] = [
   },
   {
     id: '4',
-    icon: '',
+    icon: '🤝',
     title: 'Employment',
     description:
       'Expert employment law advice for employers, senior executives, and boards — from day-to-day HR matters to complex whistleblowing investigations.',
@@ -181,7 +181,7 @@ const practiceAreas: PracticeAreaCard[] = [
   },
   {
     id: '5',
-    icon: '',
+    icon: '💡',
     title: 'Intellectual Property',
     description:
       'Protecting and monetising IP assets for innovators, brands, and creative businesses across the UK and international markets.',
@@ -192,7 +192,7 @@ const practiceAreas: PracticeAreaCard[] = [
   },
   {
     id: '6',
-    icon: '',
+    icon: '👑',
     title: 'Private Client',
     description:
       'Discreet, expert advice for ultra-high-net-worth individuals, family offices, and foundations on wealth structuring, succession and philanthropy.',
