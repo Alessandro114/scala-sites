@@ -10,7 +10,7 @@ import { esc } from '../src/html.mjs'
 const THEME_NAMES = { sabbia: 'Sabbia (crema e ruggine)', salvia: 'Salvia (verde)', mare: 'Mare (blu)', terracotta: 'Terracotta (rosso mattone)', grafite: 'Grafite (grigio)', notte: 'Notte (scuro e oro)' }
 const $ = (id) => document.getElementById(id)
 const KEY = 'scala-sites-editor-v1'
-const blank = () => ({ template: 'ristorante', name: '', legal_name: '', vat_id: '', street: '', postal_code: '', city: '', province: '', phone: '', whatsapp: '', wa_phone: null, email: '', maps_url: '', service_area: '', free_text: '', hours: [], services: [], theme: '', accent: '', use_accent: false, lead_mode: 'links', base_url: '', confirm_all: false, photos: [] })
+const blank = () => ({ template: 'ristorante', name: '', legal_name: '', vat_id: '', street: '', postal_code: '', city: '', province: '', phone: '', whatsapp: '', wa_phone: null, email: '', maps_url: '', service_area: '', free_text: '', hours: [], closed_rest: false, services: [], theme: '', accent: '', use_accent: false, lead_mode: 'links', base_url: '', confirm_all: false, photos: [] })
 let st = blank()
 const assets = {}          // 'assets/foto-1.webp' -> Uint8Array
 const urls = {}            // 'assets/foto-1.webp' -> object URL (solo anteprima)
@@ -45,6 +45,7 @@ function toFacts() {
   }
   if (num(g.street) || num(g.city)) facts.address = { street: num(g.street), postal_code: num(g.postal_code), city: num(g.city), province: num(g.province).toUpperCase(), country: 'IT' }
   if (!facts.hours.length) delete facts.hours
+  else if (g.closed_rest) facts.hours_closed = true
   return { facts, t }
 }
 
@@ -82,7 +83,7 @@ function renderPreview() {
   } catch (e) {
     // si tiene l'ultima anteprima valida: un campo sbagliato non deve svuotarla
     if (!$('frame').srcdoc) $('frame').srcdoc = sample
-    $('stale').textContent = `Anteprima ferma: correggi ${(e.errors || []).map((x) => human(x.path)[1]).join(', ') || 'i dati'} per aggiornarla.`; $('stale').hidden = false
+    $('stale').innerHTML = `Anteprima ferma: correggi ${(e.errors || []).map((x) => jump(x.path)).join(', ') || 'i dati'} per aggiornarla.`; $('stale').hidden = false
     return e
   }
 }
@@ -109,7 +110,7 @@ const fromText = (e) => { const m = /^([\w.]+): (.*)$/.exec(e); return m ? `${ju
 // righe compilate a meta': non si scartano in silenzio
 function halfRows() {
   const out = []
-  st.hours.forEach((h, i) => { const msg = !h.days.length ? 'scegli almeno un giorno' : !h.opens || !h.closes ? 'scrivi apertura e chiusura' : ''; if (msg && (h.days.length || h.opens || h.closes)) out.push({ id: !h.days.length ? `day${i}` : (!h.opens ? 'ho' : 'hc') + i, label: `Orari, fascia ${i + 1}`, msg }) })
+  st.hours.forEach((h, i) => { if (!h.days.length && !h.opens && !h.closes) return; const add = (id, msg) => out.push({ id, label: `Orari, fascia ${i + 1}`, msg }); if (!h.days.length) add(`day${i}`, 'scegli almeno un giorno'); if (!h.opens) add(`ho${i}`, 'scrivi l’apertura'); if (!h.closes) add(`hc${i}`, 'scrivi la chiusura') })
   st.services.forEach((s, i) => { if (!s.name.trim() && (s.price?.trim() || s.description?.trim())) out.push({ id: 'sn' + i, label: `Voce ${i + 1}`, msg: 'scrivi il nome' }) })
   return out
 }
@@ -175,13 +176,18 @@ function fill() {
   $('theme').innerHTML = `<option value="">Consigliati per questa attività</option>` + CLIENT_THEMES.map((t) => `<option value="${t}">${THEME_NAMES[t] || t}</option>`).join('')
   for (const k of ['template', 'name', 'legal_name', 'vat_id', 'street', 'postal_code', 'city', 'province', 'phone', 'whatsapp', 'email', 'maps_url', 'service_area', 'free_text', 'theme', 'lead_mode', 'base_url']) $(k).value = st[k] ?? ''
   if (st.accent) $('accent').value = st.accent; $('use-accent').checked = !!st.use_accent; $('confirm_all').checked = !!st.confirm_all
-  $('wa_phone').checked = hasWa(); for (const id of Object.keys(RULES)) check(id)
+  $('closed_rest').checked = !!st.closed_rest; waUI(); for (const id of Object.keys(RULES)) check(id)
   hoursUI(); servicesUI(); photosUI(); help()
 }
+// numero fisso non spuntato (anche salvataggi vecchi): lo diciamo, non presumiamo
+const waUI = () => { $('wa_phone').checked = hasWa(); $('wa-hint').hidden = !st.phone.trim() || hasWa() || !!st.whatsapp.trim() }
 const help = () => { const t = getTemplate(st.template); $('tpl-help').textContent = t ? `Ti chiederemo: ${t.ask.join('; ')}.` : ''; $('services-legend').firstChild.textContent = `4 di 7 · ${t.servicesTitle} `; steps() }
-const steps = () => { $('jump').innerHTML = [...document.querySelectorAll('#form legend')].map((l, i) => `<option value="${i}">${i + 1}/7 · ${['Attività', 'Dati', 'Orari', esc(getTemplate(st.template).servicesTitle), 'Foto', 'Aspetto', 'Scarica'][i]}</option>`).join('') }
+const stepNames = () => ['Attività', 'Dati', 'Orari', getTemplate(st.template).servicesTitle, 'Foto', 'Aspetto', 'Scarica']
+const steps = () => { $('jump').innerHTML = stepNames().map((n, i) => `<option value="${i}">${i + 1}/7 · ${esc(n)}</option>`).join(''); $('chips').innerHTML = stepNames().map((n, i) => `<button type="button" data-step="${i}">${i + 1}. ${esc(n)}</button>`).join(''); ticks() }
+// spunta sui passi gia' compilati
+const ticks = () => { const done = [false, !!st.name.trim() && !noContact(), st.hours.some((h) => h.days.length && h.opens && h.closes), st.services.some((s) => s.name.trim()), st.photos.length > 0, false, false]; [...$('chips').children].forEach((b, i) => b.classList.toggle('done', done[i])) }
 
-function refresh() { clearTimeout(timer); timer = setTimeout(async () => { save(); await build(); renderReview(renderPreview()) }, 250) }
+function refresh() { clearTimeout(timer); timer = setTimeout(async () => { save(); ticks(); await build(); renderReview(renderPreview()) }, 250) }
 
 // foto: ridimensiona a max 1600 px e converte in WebP nel browser
 async function addPhoto(file) {
@@ -201,6 +207,7 @@ document.addEventListener('input', (e) => {
   else if (k === 'sname') st.services[i].name = t.value; else if (k === 'sdesc') st.services[i].description = t.value; else if (k === 'sprice') st.services[i].price = t.value
   else if (k === 'palt') { st.photos[i].alt = t.value; fieldError(t.id, ''); savePhotos() }
   else if (t.id === 'wa_phone') st.wa_phone = t.checked
+  else if (t.id === 'closed_rest') st.closed_rest = t.checked
   else if (t.id === 'use-accent') st.use_accent = t.checked
   else if (t.id === 'confirm_all') st.confirm_all = t.checked
   else if (t.id in st && t.id !== 'photos') { st[t.id] = t.value; if (t.id === 'template') { help(); st.theme = '' ; $('theme').value = '' } }
@@ -208,12 +215,12 @@ document.addEventListener('input', (e) => {
   $('msg').innerHTML = ''
   if (row && (k === 'day' || k === 'opens' || k === 'closes' || k === 'sname')) row.querySelectorAll('.ferr').forEach((p) => { document.querySelector(`[aria-describedby="${p.id}"]`)?.removeAttribute('aria-invalid'); p.remove() })
   if (['phone', 'whatsapp', 'email'].includes(t.id) && t.value.trim() && $('phone').getAttribute('aria-invalid') && !$('phone').value.trim()) fieldError('phone', '')
-  if (t.id === 'phone') $('wa_phone').checked = hasWa()
+  if (['phone', 'whatsapp', 'wa_phone'].includes(t.id)) waUI()
   if (t.id === 'name' && t.value.trim()) fieldError('name', '')
   else if (t.getAttribute('aria-invalid')) check(t.id)
   refresh()
 })
-const seen = () => { const f = [...document.querySelectorAll('#form fieldset')]; let i = 0; f.forEach((el, k) => { if (el.getBoundingClientRect().top < innerHeight * 0.4) i = k }); if (document.activeElement !== $('jump')) $('jump').value = i }
+const seen = () => { const f = [...document.querySelectorAll('#form fieldset')]; let i = 0; f.forEach((el, k) => { if (el.getBoundingClientRect().top < innerHeight * 0.4) i = k }); if (document.activeElement !== $('jump')) $('jump').value = i; [...$('chips').children].forEach((b, k) => k === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')) }
 addEventListener('scroll', seen, { passive: true })
 $('jump').addEventListener('change', (e) => document.querySelectorAll('#form fieldset')[+e.target.value].scrollIntoView())
 document.addEventListener('focusout', (e) => check(e.target.id))
@@ -230,6 +237,7 @@ function showLegal() {
 }
 document.addEventListener('click', (e) => {
   const k = e.target.dataset?.k, i = +e.target.closest('[data-i]')?.dataset.i
+  if (e.target.dataset?.step) return void document.querySelectorAll('#form fieldset')[+e.target.dataset.step].scrollIntoView()
   if (e.target.dataset?.goto) return goTo(e.target.dataset.goto)
   if (e.target.id === 'tab-form' || e.target.id === 'tab-preview') return show(e.target.id === 'tab-preview')
   if (e.target.id === 'show-privacy') return showLegal()
@@ -255,8 +263,8 @@ $('import').addEventListener('change', async (e) => {
 function doExport() {
   if (!site) { fieldError('name', 'Scrivi il nome dell’attività'); return goTo('name') }
   if (noContact()) { fieldError('phone', 'Scrivi un telefono, WhatsApp o email'); return goTo('phone') }
-  const half = halfRows()[0]
-  if (half) { fieldError(half.id, `${half.label}: ${half.msg}.`); return goTo(half.id) }
+  const half = halfRows()
+  if (half.length) { for (const h of half) fieldError(h.id, `${h.msg[0].toUpperCase()}${h.msg.slice(1)}.`); return goTo(half[0].id) }
   if (noAlt().length) { const i = noAlt()[0]; fieldError('pa' + i, 'Descrivi la foto o toglila'); return goTo('pa' + i) }
   try {
     const r = buildExport(site.s, { assets, baseUrl: st.base_url || undefined })

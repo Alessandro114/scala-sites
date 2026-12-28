@@ -11,7 +11,7 @@
 <body>
 <a class="skip" href="#form">Vai al modulo</a>
 <header class="bar"><div class="wrap"><strong>S.C.A.L.A. Sites</strong><span class="note">Il sito è tuo: lo pubblichi sul tuo dominio. I dati restano nel tuo browser.</span></div></header>
-<nav class="jump" aria-label="Passi"><label for="jump">Vai al passo</label><select id="jump"></select><button type="button" id="jump-export">Vai a scaricare</button></nav>
+<nav class="jump" aria-label="Passi"><label for="jump">Vai al passo</label><select id="jump"></select><div id="chips"></div><button type="button" id="jump-export">Vai a scaricare</button></nav>
 <main class="wrap grid2">
   <form id="form" autocomplete="off" novalidate>
     <h1>Crea il tuo sito</h1>
@@ -27,9 +27,10 @@
       <div class="field"><label for="legal_name">Ragione sociale (per il piè di pagina e la privacy)</label><input id="legal_name" maxlength="120"></div>
       <div class="field"><label for="vat_id">Partita IVA</label><input id="vat_id" maxlength="30" inputmode="text"></div>
       <div class="row"><div class="field"><label for="street">Via e numero</label><input id="street" maxlength="80"></div><div class="field s"><label for="postal_code">CAP</label><input id="postal_code" maxlength="5" inputmode="numeric"></div></div>
-      <div class="row"><div class="field"><label for="city">Città</label><input id="city" maxlength="80"></div><div class="field s"><label for="province">Provincia (sigla)</label><input id="province" maxlength="2"></div></div>
+      <div class="row"><div class="field"><label for="city">Città</label><input id="city" maxlength="80"></div><div class="field s"><label for="province">Provincia</label><input id="province" maxlength="2" placeholder="es. RM"></div></div>
       <div class="field"><label for="phone">Telefono</label><input id="phone" type="tel" maxlength="20"></div>
       <div class="chk"><input type="checkbox" id="wa_phone"><label for="wa_phone">Questo numero ha WhatsApp</label></div>
+      <p class="note" id="wa-hint" hidden>Se su questo numero usi WhatsApp, spunta la casella: senza, sul sito non compare il pulsante WhatsApp.</p>
       <div class="field"><label for="whatsapp">WhatsApp, se è un altro numero</label><input id="whatsapp" type="tel" maxlength="20"></div>
       <div class="field"><label for="email">Email</label><input id="email" type="email" maxlength="120"></div>
       <div class="field"><label for="maps_url">Link di Google Maps della tua scheda (facoltativo)</label><input id="maps_url" type="url" placeholder="Incolla il link"><p class="note">Leggiamo solo nome e posizione dal link che incolli: orari e recensioni non vengono presi da Google.</p></div>
@@ -38,7 +39,8 @@
     </fieldset>
 
     <fieldset><legend>3 di 7 · Orari <span class="note">(facoltativo)</span></legend>
-      <p class="note">Scegli i giorni e scrivi apertura e chiusura. Se fai pausa (es. pranzo e cena), aggiungi due fasce.</p><div id="hours"></div><button type="button" class="btn btn-secondary" id="add-hours">Aggiungi una fascia oraria</button>
+      <p class="note">Scegli i giorni e scrivi apertura e chiusura. Se fai pausa (es. pranzo e cena), aggiungi due fasce. Se chiudi dopo mezzanotte scrivi l’ora vera, es. 19:00 – 01:00.</p><div id="hours"></div><button type="button" class="btn btn-secondary" id="add-hours">Aggiungi una fascia oraria</button>
+      <div class="chk"><input type="checkbox" id="closed_rest"><label for="closed_rest">Nei giorni che non ho indicato siamo chiusi (sul sito compare «Chiuso»)</label></div>
     </fieldset>
 
     <fieldset><legend id="services-legend">4 di 7 · Servizi o prodotti <span class="note">(facoltativo)</span></legend>
@@ -48,7 +50,7 @@
 
     <fieldset><legend>5 di 7 · Le tue foto <span class="note">(facoltativo)</span></legend>
       <p class="note">Solo foto tue o che hai il diritto di usare. Vengono ridotte e convertite nel tuo browser: non partono dal tuo computer.</p>
-      <div class="field"><label for="photos">Scegli le foto</label><input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple></div>
+      <div class="field"><input class="file" id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple><label class="btn btn-secondary" for="photos">Scegli le foto</label></div>
       <div id="photo-list"></div>
     </fieldset>
 
@@ -66,14 +68,14 @@
       <p><button type="button" class="linkbtn" id="show-privacy">Leggi la privacy e i cookie del tuo sito</button></p>
       <div class="btns"><button type="button" class="btn btn-primary" id="export">Scarica il sito (ZIP)</button><button type="button" class="btn btn-secondary" id="open-preview">Apri anteprima a tutto schermo</button></div>
       <div id="msg" role="status" aria-live="polite"></div>
-      <div class="field"><label for="import">Riapri un sito già scaricato (file site.json)</label><input id="import" type="file" accept="application/json"><p class="note">Estrai lo ZIP scaricato e scegli il file site.json.</p></div>
+      <div class="field"><input class="file" id="import" type="file" accept="application/json"><label class="btn btn-secondary" for="import">Riapri un sito già scaricato (site.json)</label><p class="note">Estrai lo ZIP scaricato e scegli il file site.json.</p></div>
       <p class="reset-row"><button type="button" class="linkbtn" id="reset">Ricomincia da capo (cancella i dati)</button></p>
     </fieldset>
   </form>
   <aside class="preview" aria-label="Anteprima"><h2>Anteprima</h2><p class="warn" id="stale" role="status" hidden></p><p class="note">È la tua anteprima privata: non è pubblicata e non è indicizzata.</p><iframe id="frame" title="Anteprima del sito" sandbox="allow-same-origin"></iframe></aside>
 </main>
 <nav class="switch" aria-label="Modulo o anteprima"><button type="button" id="tab-form" aria-pressed="true">Modifica</button><button type="button" id="tab-preview" aria-pressed="false">Anteprima</button></nav>
-<dialog id="legal" aria-label="Privacy e cookie"><form method="dialog"><button class="btn btn-secondary">Chiudi</button></form><iframe title="Privacy e cookie del tuo sito" sandbox="allow-same-origin"></iframe></dialog>
+<dialog id="legal" aria-label="Privacy e cookie"><form method="dialog" class="dhead"><strong>Privacy e cookie del tuo sito</strong><button class="btn btn-secondary">Chiudi</button></form><iframe title="Privacy e cookie del tuo sito" sandbox="allow-same-origin"></iframe></dialog>
 <script type="module" src="app.mjs"></script>
 </body>
 </html>

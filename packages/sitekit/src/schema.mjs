@@ -46,7 +46,7 @@ export function validateSite(site) {
   for (const [i, h] of (b.hours || []).entries()) {
     if (!Array.isArray(h.days) || !h.days.length || h.days.some((d) => !DAYS.includes(d))) err(`business.hours.${i}.days`, 'giorni: ' + DAYS.join(','))
     if (!TIME.test(h.opens || '') || !TIME.test(h.closes || '')) err(`business.hours.${i}`, 'orari HH:MM')
-    else if (h.opens >= h.closes) err(`business.hours.${i}`, 'apertura prima della chiusura (per orari oltre mezzanotte usare due fasce)')
+    else if (h.opens === h.closes) err(`business.hours.${i}`, 'apertura e chiusura non possono essere uguali')
   }
   for (const k of ['instagram', 'facebook']) if (b.social?.[k] && !HTTPS.test(b.social[k]) && k === 'facebook') err(`business.social.${k}`, 'https://')
 
