@@ -51,3 +51,4 @@ fieldset>.btn{margin-bottom:var(--s-3)}.field>.note,#wa-hint{margin:var(--s-2) 0
 .field :is(input:not([type=checkbox]):not([type=color]):not([type=file]),select,textarea),.btn-secondary,.jump select,.jump button,.days label{border-color:var(--fg-muted)}
 .preview>h2,#form>h1{margin-top:0}
 @media(min-width:1000px){#jump-export{display:none}}
+.dhead{padding:var(--s-3) var(--s-3) 0}
