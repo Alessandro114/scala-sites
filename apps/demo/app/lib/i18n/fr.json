@@ -5,7 +5,7 @@
     "hero.badge": "Open source · Licence MIT",
     "hero.title1": "Modèles de site.",
     "hero.title2": "Open source.",
-    "hero.sub": "Des sites prêts pour la production pour restaurants, hôtels, cliniques, salles de sport, cabinets d’avocats et plus encore. Construits avec Next.js + TypeScript. Bouton WhatsApp et client API SCALA prêt à l’emploi inclus, avec formulaire de réservation sur la plupart des modèles.",
+    "hero.sub": "Démos en ligne pour un hôtel, une clinique, un restaurant, un vétérinaire et un concessionnaire. D’autres modèles sur GitHub. Next.js + TypeScript, MIT.",
     "hero.tagTemplates": "{n} modèles",
     "cta.github": "Voir sur GitHub",
     "cta.platform": "S.C.A.L.A.",

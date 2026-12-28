@@ -5,7 +5,7 @@
     "hero.badge": "Código abierto · Licencia MIT",
     "hero.title1": "Plantillas web.",
     "hero.title2": "Código abierto.",
-    "hero.sub": "Sitios web listos para producción para restaurantes, hoteles, clínicas, gimnasios, despachos de abogados y más. Creados con Next.js + TypeScript. Incluyen botón de WhatsApp y un cliente de la API de SCALA listo para usar, con formulario de reservas en la mayoría de las plantillas.",
+    "hero.sub": "Demos en vivo para hotel, clínica, restaurante, veterinario y concesionario. Más plantillas en GitHub. Next.js + TypeScript, MIT.",
     "hero.tagTemplates": "{n} plantillas",
     "cta.github": "Ver en GitHub",
     "cta.platform": "S.C.A.L.A.",

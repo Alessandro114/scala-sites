@@ -462,7 +462,7 @@ function VetHero() {
           {/* Floating stat chips */}
           {[
             { top: '20px', right: '20px', val: '4.9★', label: 'Sample rating', delay: '0.6s' },
-            { top: '90px', right: '20px', val: '2,400+', label: 'Pets Treated', delay: '0.72s' },
+            { top: '124px', right: '20px', val: '2,400+', label: 'Pets Treated', delay: '0.72s' },
           ].map(({ top, right, val, label, delay }) => (
             <div
               key={label}

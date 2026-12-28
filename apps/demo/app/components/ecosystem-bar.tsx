@@ -16,8 +16,8 @@ const PRODUCTS = [
 export function EcosystemBar() {
   const { t } = useLang()
   return (
-    <nav aria-label={t('eco.title')} className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
-      <span style={{ color: 'rgba(255,255,255,0.45)' }}>{t('eco.title')}</span>
+    <nav aria-label={t('eco.title')} className="grid grid-cols-3 sm:flex sm:flex-wrap items-center justify-items-start gap-x-4 gap-y-1 text-sm">
+      <span className="col-span-3" style={{ color: '#CBD5E1' }}>{t('eco.title')}</span>
       {PRODUCTS.map((p) => (
         <a key={p.name} href={p.href} target="_blank" rel="noopener noreferrer"
           className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center font-medium hover:text-white transition-colors" style={{ color: 'rgba(255,255,255,0.7)' }}>

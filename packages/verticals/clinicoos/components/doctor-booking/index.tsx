@@ -229,7 +229,7 @@ export function DoctorBooking({
                       {doctor.specialty}
                     </span>
                     {/* Rating */}
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '5px', flexWrap: 'wrap' }}>
                       <StarRating rating={doctor.rating} />
                       <span style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--color-text)' }}>
                         {doctor.rating.toFixed(1)}

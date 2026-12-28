@@ -85,7 +85,7 @@ export function SplitHero({
             aria-label={imageAlt}
           />
           {/* Subtle gradient edge toward text panel */}
-          <div
+          <div className="hidden md:block"
             className={`absolute inset-y-0 w-24 pointer-events-none ${reversed ? 'right-0' : 'left-0'}`}
             style={{
               background: reversed
