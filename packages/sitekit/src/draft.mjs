@@ -69,7 +69,7 @@ export async function draftSite({ facts, templateId, llm, id }) {
   push({ id: 'contact', type: 'contact' }); push({ id: 'request', type: 'request' })
   const site = {
     schema_version: 1, id: id || undefined, slug: slugify(facts.name || 'sito'), locale: 'it', template: tpl.id, status: 'draft',
-    business: { name: facts.name, legal_name: facts.legal_name, vat_id: facts.vat_id, address: facts.address, geo: facts.geo, phone: facts.phone, whatsapp: facts.whatsapp, email: facts.email, hours: facts.hours, service_area: facts.service_area, price_range: facts.price_range, social: facts.social },
+    business: { name: facts.name, legal_name: facts.legal_name, vat_id: facts.vat_id, address: facts.address, geo: facts.geo, phone: facts.phone, whatsapp: facts.whatsapp, email: facts.email, hours: facts.hours, hours_closed: facts.hours_closed, service_area: facts.service_area, price_range: facts.price_range, social: facts.social },
     brand: { theme: tpl.theme, accent: facts.accent },
     sections,
     seo: { title: `${facts.name}${city ? ` — ${tpl.noun} a ${city}` : ''}`.slice(0, 70), description: (ai.subheadline || `${tpl.noun}${city ? ' a ' + city : ''}: ${facts.name}. Contatti, orari e indicazioni.`).slice(0, 170), indexable: false },
