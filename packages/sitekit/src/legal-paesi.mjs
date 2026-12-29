@@ -2,7 +2,7 @@
 // MODELLI, non parere legale: li fa validare un professionista. Il PAESE dell'attività decide pagina e autorità; la LINGUA del sito decide le parole.
 import { esc } from './html.mjs'
 import { LEGAL, RETENTION_MONTHS } from './legal.mjs'
-import { countryOf as businessCountry } from './countries.mjs'
+import { COUNTRIES, countryOf as businessCountry } from './countries.mjs'
 
 // Stessa regola del sito (countries.mjs): senza paese = IT, 'XX' = altro. Il paese del titolare, se indicato, prevale.
 export const countryOf = (site) => businessCountry(site.compliance?.controller?.country ? { country: site.compliance.controller.country } : site.business)
@@ -88,6 +88,19 @@ const P = {
 
 const pick = (l) => (P[l] ? l : 'it')
 
+// Etichetta dell'identificativo fiscale: segue il PAESE dell'attività, come nel piè di pagina; per IT e «altro» la lingua.
+export const vatLabel = (site, locale = site.locale) => { const k = countryOf(site); return k === 'ES' ? 'NIF' : k === 'IT' || k === 'XX' ? LEGAL[pick(locale)].vat : COUNTRIES[k].vatName }
+
+// Conferma che l'editor chiede al titolare prima di pubblicare (al posto dell'avviso sul sito).
+export const OWNER_CONFIRM = {
+  it: 'L\u2019informativa privacy e le note legali sono modelli generati automaticamente. Le ho lette, ho controllato i miei dati e le pubblico sotto la mia responsabilità.',
+  en: 'The privacy notice and legal information are automatically generated templates. I have read them, checked my details and I publish them under my own responsibility.',
+  es: 'La política de privacidad y el aviso legal son modelos generados automáticamente. Los he leído, he comprobado mis datos y los publico bajo mi responsabilidad.',
+  pt: 'A política de privacidade e a informação legal são modelos gerados automaticamente. Li-os, verifiquei os meus dados e publico-os sob a minha responsabilidade.',
+  de: 'Die Datenschutzerklärung und die Anbieterangaben sind automatisch erstellte Vorlagen. Ich habe sie gelesen, meine Angaben geprüft und veröffentliche sie in eigener Verantwortung.',
+  fr: 'La politique de confidentialité et les mentions légales sont des modèles générés automatiquement. Je les ai lus, j\u2019ai vérifié mes informations et je les publie sous ma responsabilité.',
+}
+
 // Campi che l'editor deve chiedere al titolare, oltre a country e is_company (entrambi obbligatori).
 export const FIELD_ORDER = Object.keys(P.it.f)
 export function fieldsFor(country, isCompany = false) {
@@ -122,22 +135,22 @@ export function noticeHtml(site, locale = site.locale) {
   const title = !native || native === t.notice ? t.notice : `${t.notice} (${native})`
   const { required, optional } = fieldsFor(country, !!v.is_company)
   const rows = FIELD_ORDER.filter((k) => required.includes(k) || (optional.includes(k) && v[k]))
-    .map((k) => `<p><strong>${t.f[k]}</strong><br>${v[k] ? esc(String(v[k])) : `[${t.todo}]`}</p>`).join('\n')
+    .map((k) => `<p><strong>${k === 'vat_id' ? vatLabel(site, locale) : t.f[k]}</strong><br>${v[k] ? esc(String(v[k])) : `[${t.todo}]`}</p>`).join('\n')
   // Livro de Reclamações: solo PT e solo se il titolare conferma di esserne soggetto (domanda sì/no nell'editor).
   const livro = country === 'PT' && v.complaints_book ? '\n<p><a href="https://www.livroreclamacoes.pt/">Livro de Reclamações eletrónico</a></p>' : ''
   return `<h1>${title}</h1>\n${rows}${livro}`
 }
 
-export function privacyHtml(site, formMode = false, locale = site.locale) {
+// draft: true solo in editor/anteprima; sul sito pubblicato l'avviso «modello» non compare.
+export function privacyHtml(site, formMode = false, locale = site.locale, { draft = false } = {}) {
   const l = pick(locale), t = LEGAL[l], p = P[l], v = values(site), b = site.business, country = countryOf(site)
   const c = site.compliance?.controller || {}
   const channels = [b.whatsapp && t.channels.whatsapp, b.email && t.channels.email, b.phone && t.channels.phone].filter(Boolean).join(', ')
   const a = AUTHORITY[country]
   const auth = a ? `${a[0]} (<a href="${a[1]}">${a[1].replace(/^https:\/\/(www\.)?/, '').split('/')[0]}</a>)` : p.anyAuth
   const html = `<h1>${t.privacyTitle}</h1>
-<p><strong>${t.template}</strong></p>
-<h2>${t.hController}</h2>
-<p>${esc(v.name)}${v.vat_id ? `, ${t.vat} ` + esc(v.vat_id) : ''}${v.address ? ', ' + esc(v.address) : ''}. ${t.contact}: ${c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : t.contactFallback}.</p>
+${draft ? `<p><strong>${t.template}</strong></p>\n` : ''}<h2>${t.hController}</h2>
+<p>${esc(v.name)}${v.vat_id ? `, ${vatLabel(site, locale)} ` + esc(v.vat_id) : ''}${v.address ? ', ' + esc(v.address) : ''}. ${t.contact}: ${c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : t.contactFallback}.</p>
 <h2>${t.hData}</h2>
 ${formMode ? `<p>${t.form1}</p>
 <p>${p.form2}</p>

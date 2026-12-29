@@ -93,3 +93,13 @@ test('en/es/pt/de/fr: nessuna frase dell’editor identica all’italiano (salvo
   const same = new Set(['es:province', 'es:theme_salvia', 'es:thePhoto', 'pt:sName', 'es:email', 'es:cEmail', 'pt:email', 'pt:cEmail', 'en:email', 'en:cEmail', 'es:co_IT', 'es:co_AT', 'es:co_FR', 'en:co_AT', 'en:no', 'es:no'])
   for (const l of ['en', 'es', 'pt', 'de', 'fr']) for (const [k, v] of Object.entries(DICT[l])) if (v === DICT.it[k]) assert.ok(same.has(`${l}:${k}`), `${l}.${k}: ${v}`)
 })
+
+test('avviso «modello»: solo in bozza, mai sul sito confermato dal titolare', async () => {
+  const { draftSite } = await import('../src/draft.mjs'), { renderSite } = await import('../src/render.mjs'), { LEGAL } = await import('../src/legal.mjs')
+  const { site } = await draftSite({ facts: { name: 'X', phone: '+39 000 0000000', email: 'x@esempio.invalid' }, templateId: 'ristorante' })
+  site.slug = 'x-bar'
+  const privacy = () => renderSite(site, { mode: 'export' }).files['privacy/index.html']
+  assert.ok(privacy().includes('<p><strong>Modello'))
+  site.compliance.owner_confirm = { at: '2026-12-29T00:00:00Z', version: '2026-12-29', lang: 'it' }
+  assert.ok(!privacy().includes('<p><strong>Modello'))
+})

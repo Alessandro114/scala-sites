@@ -6,7 +6,7 @@ import { resolveTheme, themeVars } from './theme.mjs'
 import { buildJsonLd, jsonLdScript } from './jsonld.mjs'
 import { cookieHtml, consentText, marketingText, CONSENT_VERSION } from './legal.mjs'
 import { validateSite } from './schema.mjs'
-import { privacyHtml, noticeHtml } from './legal-paesi.mjs'
+import { privacyHtml, noticeHtml, vatLabel } from './legal-paesi.mjs'
 
 const CSS = `*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
 img{max-width:100%;height:auto;display:block}a{color:var(--link)}h1,h2,h3{line-height:1.2;margin:0 0 .5em;overflow-wrap:break-word;hyphens:auto}.legal h1{font-size:clamp(1.5rem,7vw,3rem)}.legal h2,.legal h3{hyphens:manual;font-size:clamp(1.15rem,5.2vw,1.6rem)}h1{font-size:clamp(1.9rem,6vw,3rem)}h2{font-size:clamp(1.4rem,3.5vw,1.9rem)}h3{font-size:1.1rem}p{margin:0 0 1em}
@@ -104,7 +104,6 @@ export function renderSite(site, opts = {}) {
   const disclaimer = reg === 'health' ? ui.disclaimerMed : reg === 'legal' || reg === 'finance' ? ui.disclaimerPro : ''
   const vat = site.compliance?.controller?.vat_id || b.vat_id
   // nome nazionale del numero IVA; Italia e "altro" tengono l'etichetta nella lingua del sito
-  const vatLabel = country === 'IT' || country === 'XX' ? ui.vat : COUNTRIES[country].vatName
   const canonical = base ? `${base}/` : ''
   const notice = noticeHtml(site), noticeTitle = /<h1>(.*?)<\/h1>/.exec(notice)[1]
   const robots = indexable ? 'index,follow' : 'noindex,nofollow'
@@ -120,12 +119,12 @@ ${cover && canonical && indexable ? `<meta property="og:image" content="${esc(ca
 <body${bar ? ' class="has-bar"' : ''}>${preview ? `<div class="prev" role="status"${own === ui ? '' : ` lang="${opts.uiLang}"`}>${own.preview}</div>` : ''}<a class="skip" href="#main">${ui.skip}</a>
 <header class="top"><div class="w"><a class="brand" href="${path ? '../' : './'}">${esc(b.name)}</a><nav aria-label="${ui.menu}"><ul>${path ? '' : nav}</ul></nav>${path || !nav ? '' : `<details class="m-nav"><summary aria-label="${ui.menu}"></summary><ul>${nav}</ul></details>`}${path ? '' : topCta}</div></header>
 <main id="main">${inner}</main>
-<footer><div class="w">${disclaimer ? `<p>${disclaimer}</p>` : ''}<p>${esc(site.compliance?.controller?.name || b.legal_name || b.name)}${vat ? ` — ${vatLabel} ${esc(vat)}` : ''}${b.address && (b.address.street || b.address.city) ? `<br>${[b.address.street, b.address.city].filter(Boolean).map(esc).join(', ')}` : ''}</p>
+<footer><div class="w">${disclaimer ? `<p>${disclaimer}</p>` : ''}<p>${esc(site.compliance?.controller?.name || b.legal_name || b.name)}${vat ? ` — ${vatLabel(site)} ${esc(vat)}` : ''}${b.address && (b.address.street || b.address.city) ? `<br>${[b.address.street, b.address.city].filter(Boolean).map(esc).join(', ')}` : ''}</p>
 <p><a href="${path ? '../' : ''}note-legali/">${noticeTitle}</a><a href="${path ? '../' : ''}privacy/">${ui.privacy}</a><a href="${path ? '../' : ''}cookie/">${ui.cookies}</a>${opts.mode === 'export' && !opts.reportUrl ? '' : `<a href="${esc(opts.reportUrl || '/segnala/')}?site=${esc(site.slug)}" rel="nofollow">${ui.report}</a>`}${site.brand?.badge === false && opts.allowRemoveBadge ? '' : `<a href="https://get-scala.com/?ref=site-${esc(site.slug)}" rel="nofollow noopener">${ui.madeWith}</a>`}</p></div></footer>${bar ? `<div class="bar-m">${bar}</div>` : ''}</body></html>`
 
   const files = {
     'index.html': page(body),
-    'privacy/index.html': page(`<section class="legal"><div class="w">${privacyHtml(site, formMode)}</div></section>`, { t: `${ui.privacy} — ${b.name}`, d: ui.privacy, path: 'privacy/' }),
+    'privacy/index.html': page(`<section class="legal"><div class="w">${privacyHtml(site, formMode, site.locale, { draft: preview || !site.compliance?.owner_confirm })}</div></section>`, { t: `${ui.privacy} — ${b.name}`, d: ui.privacy, path: 'privacy/' }),
     'note-legali/index.html': page(`<section class="legal"><div class="w">${notice}</div></section>`, { t: `${noticeTitle} — ${b.name}`, d: noticeTitle, path: 'note-legali/' }),
     'cookie/index.html': page(`<section class="legal"><div class="w">${cookieHtml(site.locale)}</div></section>`, { t: `${ui.cookies} — ${b.name}`, d: ui.cookies, path: 'cookie/' }),
     'robots.txt': indexable && base ? `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n',

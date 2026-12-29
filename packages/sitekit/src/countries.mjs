@@ -2,7 +2,7 @@
 // Un sito senza paese e' italiano. 'XX' = altro paese: nessun formato imposto, il prefisso va scritto a mano.
 export const COUNTRIES = {
   IT: { dial: '39', cap: /^\d{5}$/, capErr: 'cap5', capLen: 5, capMode: 'numeric', capEx: '', vatName: 'Partita IVA', vat: /^(IT)?\s?\d{11}$/i, mobile: /^3/, phoneEx: '+39 333 000 0000' },
-  ES: { dial: '34', cap: /^\d{5}$/, capErr: 'cap5', capLen: 5, capMode: 'numeric', capEx: '28001', vatName: 'NIF/CIF', vat: /^(ES)?\s?[A-Z0-9]\d{7}[A-Z0-9]$/i, mobile: /^[67]/, phoneEx: '+34 600 000 000' },
+  ES: { dial: '34', cap: /^\d{5}$/, capErr: 'cap5', capLen: 5, capMode: 'numeric', capEx: '28001', vatName: 'NIF', vat: /^(ES)?\s?[A-Z0-9]\d{7}[A-Z0-9]$/i, mobile: /^[67]/, phoneEx: '+34 600 000 000' },
   PT: { dial: '351', cap: /^\d{4}-\d{3}$/, capErr: 'capPT', capLen: 8, capMode: 'text', capEx: '1000-001', vatName: 'NIF', vat: /^(PT)?\s?\d{9}$/i, mobile: /^9[1236]/, phoneEx: '+351 910 000 000' },
   DE: { dial: '49', trunk: true, cap: /^\d{5}$/, capErr: 'cap5', capLen: 5, capMode: 'numeric', capEx: '10115', vatName: 'USt-IdNr.', vat: /^(DE)?\s?\d{9}$/i, mobile: /^1[567]/, phoneEx: '+49 151 00000000' },
   AT: { dial: '43', trunk: true, cap: /^\d{4}$/, capErr: 'cap4', capLen: 4, capMode: 'numeric', capEx: '1010', vatName: 'UID', vat: /^(AT)?\s?U\d{8}$/i, mobile: /^6[5-9]/, phoneEx: '+43 660 0000000' },

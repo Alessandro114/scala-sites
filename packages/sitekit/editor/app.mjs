@@ -9,7 +9,7 @@ import { siteLangs } from '../src/site-langs.mjs'
 import { tr as msg } from '../src/messages.mjs'
 import { DICT, pickLang } from './strings.mjs'
 import { esc } from '../src/html.mjs'
-import { fieldsFor, missingFields, noticeHtml } from '../src/legal-paesi.mjs'
+import { fieldsFor, missingFields, noticeHtml, OWNER_CONFIRM } from '../src/legal-paesi.mjs'
 import { COUNTRIES, COUNTRY_CODES, LANG_COUNTRY, isMobile } from '../src/countries.mjs'
 
 const $ = (id) => document.getElementById(id)
@@ -19,7 +19,7 @@ let lang = pickLang({ search: location.search, saved: savedLang(), languages: na
 const L = (k, ...a) => a.reduce((s, x, i) => s.split(`{${i}}`).join(x), DICT[lang][k])
 // lingua del SITO (distinta da quella dell'interfaccia): solo lingue con testo legale
 const siteLang = () => { const ok = siteLangs(); return ok.includes(st.site_lang) ? st.site_lang : ok.includes(lang) ? lang : 'en' }
-const blank = () => ({ site_lang: '', country: '', is_company: '', complaints_book: '', legal: {}, template: 'ristorante', name: '', legal_name: '', vat_id: '', street: '', postal_code: '', city: '', province: '', phone: '', whatsapp: '', wa_phone: null, email: '', maps_url: '', service_area: '', free_text: '', hours: [], closed_rest: false, services: [], theme: '', accent: '', use_accent: false, lead_mode: 'links', base_url: '', confirm_all: false, photos: [] })
+const blank = () => ({ confirm_owner: '', site_lang: '', country: '', is_company: '', complaints_book: '', legal: {}, template: 'ristorante', name: '', legal_name: '', vat_id: '', street: '', postal_code: '', city: '', province: '', phone: '', whatsapp: '', wa_phone: null, email: '', maps_url: '', service_area: '', free_text: '', hours: [], closed_rest: false, services: [], theme: '', accent: '', use_accent: false, lead_mode: 'links', base_url: '', confirm_all: false, photos: [] })
 let st = blank()
 const assets = {}          // 'assets/foto-1.webp' -> Uint8Array
 const urls = {}            // 'assets/foto-1.webp' -> object URL (solo anteprima)
@@ -103,6 +103,7 @@ async function build() {
   if (country() === 'PT' && st.complaints_book) ctl.complaints_book = st.complaints_book === '1'
   if (st.confirm_all) { s.compliance.content_reviewed = true; s.compliance.flags = []; s.seo.indexable = true }
   if (s.compliance.regulated && s.compliance.regulated !== 'none') s.compliance.regulated_ack = st.confirm_all
+  if (st.confirm_owner) s.compliance.owner_confirm = { at: st.confirm_owner, version: '2026-12-29', lang }
   s.editor_state = { v: 1, state: { ...st, photos: st.photos.map((p) => ({ path: p.path, alt: p.alt, w: p.w, h: p.h })) } }
   site = { s, notes, facts, t }
 }
@@ -183,7 +184,7 @@ function renderReview(err) {
   if (noContact()) out.push(`<p class="err">${L('blockContact', `<button type="button" class="linkbtn" data-goto="phone">${L('contactAny')}</button>`)}</p>`)
   else if (noAlt().length) out.push(`<p class="err">${L('blockAlt', noAlt().map((i) => `<button type="button" class="linkbtn" data-goto="pa${i}">${L('thePhoto', i + 1)}</button>`).join(', '))}</p>`)
   else if (half.length || (gaps.length && !p.errors.length)) {} else if (p.errors.length) out.push(`<p class="err">${L('blocked')}</p><ul>${p.errors.map((e) => `<li>${fromText(e)}</li>`).join('')}</ul>`)
-  else if (st.confirm_all && st.base_url && !gaps.length) out.push(`<p class="ok">${L('ready')}</p>`)
+  else if (st.confirm_all && st.confirm_owner && st.base_url && !gaps.length) out.push(`<p class="ok">${L('ready')}</p>`)
   else out.push(`<p>${L('draftOk')}</p>`)
   el.innerHTML = out.join('')
 }
@@ -225,7 +226,7 @@ function fill() {
   $('template').innerHTML = TEMPLATES.map(({ id }) => `<option value="${id}">${esc(getTemplate(id, lang).label)}</option>`).join('')
   $('theme').innerHTML = `<option value="">${L('themeDefault')}</option>` + CLIENT_THEMES.map((t) => `<option value="${t}">${DICT[lang]['theme_' + t] || t}</option>`).join('')
   for (const k of ['template', 'name', 'legal_name', 'vat_id', 'street', 'postal_code', 'city', 'province', 'phone', 'whatsapp', 'email', 'maps_url', 'service_area', 'free_text', 'theme', 'lead_mode', 'base_url']) $(k).value = st[k] ?? ''
-  if (st.accent) $('accent').value = st.accent; $('use-accent').checked = !!st.use_accent; $('confirm_all').checked = !!st.confirm_all
+  if (st.accent) $('accent').value = st.accent; $('use-accent').checked = !!st.use_accent; $('confirm_all').checked = !!st.confirm_all; $('confirm_owner').checked = !!st.confirm_owner
   siteLangUI(); countryUI(); legalUI()
   $('closed_rest').checked = !!st.closed_rest; waUI(); for (const id of Object.keys(RULES)) check(id)
   hoursUI(); servicesUI(); photosUI(); help()
@@ -248,6 +249,7 @@ function countryUI() {
 function applyLang() {
   document.documentElement.lang = lang
   for (const el of document.querySelectorAll('[data-i18n]')) el.innerHTML = L(el.dataset.i18n)
+  $('confirm-owner-text').textContent = OWNER_CONFIRM[lang]
   for (const el of document.querySelectorAll('[data-i18n-attr]')) for (const pair of el.dataset.i18nAttr.split(';')) { const [a, k] = pair.split(':'); el.setAttribute(a, L(k)) }
   $('services-legend').firstChild.textContent = L('legend4', L('servicesInitial')) + ' '
   $('ui-lang').innerHTML = LANGS.map((l) => `<option value="${l}" lang="${l}">${LOCALES[l].name}</option>`).join(''); $('ui-lang').value = lang
@@ -285,6 +287,7 @@ document.addEventListener('input', (e) => {
   else if (t.id === 'closed_rest') st.closed_rest = t.checked
   else if (t.id === 'use-accent') st.use_accent = t.checked
   else if (t.id === 'confirm_all') st.confirm_all = t.checked
+  else if (t.id === 'confirm_owner') st.confirm_owner = t.checked ? new Date().toISOString() : ''
   else if (t.id.startsWith('lg_')) st.legal[t.id.slice(3)] = t.value
   else if (t.id in st && t.id !== 'photos') { st[t.id] = t.value; if (t.id === 'template') { help(); st.theme = '' ; $('theme').value = '' } }
   else return
