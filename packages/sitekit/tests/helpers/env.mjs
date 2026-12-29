@@ -28,10 +28,10 @@ export function serve(rootDir, { editorHeaders = false, post } = {}) {
 }
 
 // Chromium headless LOCALE. Ogni richiesta non locale viene abortita e registrata: i test falliscono se ce n'e' anche una.
-export async function launch({ width = 390, height = 844 } = {}) {
+export async function launch({ width = 390, height = 844, locale = 'it-IT' } = {}) {
   const { chromium } = createRequire(process.env.SITEKIT_PW_PKG || path.join(os.homedir(), 'scala-vetrina/package.json'))('playwright-core')
   const browser = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] })
-  const ctx = await browser.newContext({ viewport: { width, height }, acceptDownloads: true, isMobile: width < 700 })
+  const ctx = await browser.newContext({ viewport: { width, height }, acceptDownloads: true, isMobile: width < 700, locale })
   const log = { external: [], errors: [] }
   await ctx.route('**/*', (r) => { const u = r.request().url(); if (!/^(http:\/\/127\.0\.0\.1|blob:|data:|about:)/.test(u)) { log.external.push(u); return r.abort() } r.continue() })
   const page = await ctx.newPage()

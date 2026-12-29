@@ -3,15 +3,19 @@
 // - checkInvention() blocca numeri, anni, prezzi, orari e vanti ("migliore", "leader", "dal 1985"...) che non compaiono nei fatti.
 import { getTemplate } from './templates.mjs'
 import { parseMapsUrl } from './maps.mjs'
+import { tr, SITE_TEXT } from './messages.mjs'
 
 const CLAIMS = /\b(migliore|migliori|leader|unic[oa]|premiat[oaie]|certificat[oaie]|garantit[oaie]|storic[oa]|generazioni|ventennale|decennale|n\.? ?1|numero 1|a km 0|biologic[oaie]|artigianal[ei])\b|\b(da|dal|dall['’]) ?(oltre|piu['’]|più)?\s*\d+|\boltre \d+|\b\d+ anni\b|\bsince\b/gi
 const NUM = /\d[\d.,:]*/g
 const norm = (s) => String(s).toLowerCase()
 
-export function checkInvention(text, factsCorpus) {
+// vanti nelle altre lingue (il filtro storico copre l'italiano): solo quando il sito non e' in italiano
+const CLAIMS_INTL = /(?<![a-zà-ÿ])(best|leading|unique|award|awarded|certified|guaranteed|mejor|único|premiado|certificado|garantizado|melhor|beste[rn]?|führend|zertifiziert|garantiert|meilleure?|primé|certifié|garanti)(?![a-zà-ÿ])/gi
+
+export function checkInvention(text, factsCorpus, lang = 'it') {
   const corpus = norm(factsCorpus), found = []
   for (const n of String(text).match(NUM) || []) if (!corpus.includes(norm(n).replace(/[.,:]+$/, ''))) found.push({ kind: 'numero', value: n })
-  for (const c of String(text).match(CLAIMS) || []) if (!corpus.includes(norm(c).trim())) found.push({ kind: 'vanto', value: c })
+  for (const c of [...(String(text).match(CLAIMS) || []), ...((lang !== 'it' && String(text).match(CLAIMS_INTL)) || [])]) if (!corpus.includes(norm(c).trim())) found.push({ kind: 'vanto', value: c })
   return { ok: found.length === 0, found }
 }
 
@@ -27,9 +31,10 @@ export function extractFromText(t = '') {
   }
 }
 
-export function buildPrompt(facts, tpl) {
+const PROMPT_LANG = { it: 'italiano', en: 'inglese', es: 'spagnolo', pt: 'portoghese europeo', de: 'tedesco', fr: 'francese' }
+export function buildPrompt(facts, tpl, lang = 'it') {
   return {
-    system: `Sei un redattore di siti per piccole attività italiane. Scrivi in italiano naturale, frasi brevi, tono caldo e concreto. REGOLE ASSOLUTE: usa SOLO i fatti forniti; non inventare orari, prezzi, anni di attività, premi, certificazioni, numeri di clienti, recensioni, ingredienti, titoli o nomi; non usare superlativi ("il migliore", "unico", "leader"); se un'informazione manca, lasciala vuota (stringa vuota). Rispondi SOLO con JSON: {"headline":"","subheadline":"","about":""}. headline max 70 caratteri, subheadline max 160, about max 700.`,
+    system: `Sei un redattore di siti per piccole attività italiane. Scrivi in ${PROMPT_LANG[lang]} naturale, frasi brevi, tono caldo e concreto. REGOLE ASSOLUTE: usa SOLO i fatti forniti; non inventare orari, prezzi, anni di attività, premi, certificazioni, numeri di clienti, recensioni, ingredienti, titoli o nomi; non usare superlativi ("il migliore", "unico", "leader"); se un'informazione manca, lasciala vuota (stringa vuota). Rispondi SOLO con JSON: {"headline":"","subheadline":"","about":""}. headline max 70 caratteri, subheadline max 160, about max 700.`,
     user: JSON.stringify({ tipo_attivita: tpl.noun, nome: facts.name, citta: facts.address?.city, testo_libero_del_titolare: facts.free_text || '', servizi_forniti: (facts.services || []).map((s) => s.name) }),
   }
 }
@@ -37,8 +42,10 @@ export function buildPrompt(facts, tpl) {
 const slugify = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40)
 
 // llm: async ({system,user}) => string JSON. Opzionale: senza LLM la bozza è interamente deterministica.
-export async function draftSite({ facts, templateId, llm, id }) {
-  const tpl = getTemplate(templateId); if (!tpl) throw new Error('template sconosciuto: ' + templateId)
+// lang = lingua del sito generato; uiLang = lingua delle note per il titolare
+export async function draftSite({ facts, templateId, llm, id, lang = 'it', uiLang = lang }) {
+  const tpl = getTemplate(templateId, lang)
+  const T = SITE_TEXT[lang], t = (k, ...a) => tr(uiLang, k, ...a), uiTitle = getTemplate(templateId, uiLang)?.servicesTitle; if (!tpl) throw new Error('template sconosciuto: ' + templateId)
   const flags = [], notes = []
   const maps = facts.maps_url ? parseMapsUrl(facts.maps_url) : null
   if (maps?.name && !facts.name) facts = { ...facts, name: maps.name }
@@ -47,32 +54,32 @@ export async function draftSite({ facts, templateId, llm, id }) {
   let ai = { headline: '', subheadline: '', about: '' }
   if (llm) {
     try {
-      const raw = await llm(buildPrompt(facts, tpl)); const j = JSON.parse(String(raw).replace(/^```json\s*|```$/g, ''))
+      const raw = await llm(buildPrompt(facts, tpl, lang)); const j = JSON.parse(String(raw).replace(/^```json\s*|```$/g, ''))
       for (const k of Object.keys(ai)) if (typeof j[k] === 'string') ai[k] = j[k].trim()
-    } catch { notes.push('AI non disponibile o risposta non valida: bozza dai soli fatti') }
-    for (const k of Object.keys(ai)) if (ai[k]) { const c = checkInvention(ai[k], corpus); if (!c.ok) { notes.push(`scartato "${k}" scritto dall’AI: contiene ${c.found.map((x) => x.value).join(', ')}`); ai[k] = '' } }
+    } catch { notes.push(t('noteAiDown')) }
+    for (const k of Object.keys(ai)) if (ai[k]) { const c = checkInvention(ai[k], corpus, lang); if (!c.ok) { notes.push(t('noteAiDropped', k, c.found.map((x) => x.value).join(', '))); ai[k] = '' } }
   }
   const sections = []
   const push = (s) => { sections.push(s); return sections.length - 1 }
-  let i = push({ id: 'hero', type: 'hero', headline: ai.headline || facts.name, subheadline: ai.subheadline || [tpl.noun, city && `a ${city}`].filter(Boolean).join(' '), cta: tpl.cta })
+  let i = push({ id: 'hero', type: 'hero', headline: ai.headline || facts.name, subheadline: ai.subheadline || [tpl.noun, city && `${T.in} ${city}`].filter(Boolean).join(' '), cta: tpl.cta })
   if (ai.headline) flags.push(`sections.${i}.headline`); if (ai.subheadline) flags.push(`sections.${i}.subheadline`)
   const aboutText = ai.about || facts.free_text?.trim()
-  if (aboutText) { i = push({ id: 'about', type: 'about', text: aboutText.slice(0, 1200) }); flags.push(`sections.${i}.text`) } else notes.push('Manca la presentazione: scrivi 2-3 frasi su di voi (la sezione resta nascosta finché non c’è).')
+  if (aboutText) { i = push({ id: 'about', type: 'about', text: aboutText.slice(0, 1200) }); flags.push(`sections.${i}.text`) } else notes.push(t('noteAbout'))
   if (tpl.sections.includes('services')) {
-    if (facts.services?.length) { i = push({ id: 'services', type: 'services', title: tpl.servicesTitle, items: facts.services.map((s) => ({ name: s.name, ...(s.description ? { description: s.description } : {}), ...(s.price ? { price: s.price } : {}) })) }); facts.services.forEach((s, j) => { if (s.price) flags.push(`sections.${i}.items.${j}.price`) }) } else notes.push(`Mancano ${tpl.servicesTitle.toLowerCase()}: elenca nome (e, se vuoi, prezzo) di ciascuno. Nessun prezzo viene inventato.`)
+    if (facts.services?.length) { i = push({ id: 'services', type: 'services', title: tpl.servicesTitle, items: facts.services.map((s) => ({ name: s.name, ...(s.description ? { description: s.description } : {}), ...(s.price ? { price: s.price } : {}) })) }); facts.services.forEach((s, j) => { if (s.price) flags.push(`sections.${i}.items.${j}.price`) }) } else notes.push(t('noteServices', uiLang === 'it' || uiLang === 'en' ? uiTitle.toLowerCase() : uiTitle))
   }
-  if (facts.hours?.length && tpl.sections.includes('hours')) push({ id: 'hours', type: 'hours' }); else if (tpl.sections.includes('hours')) notes.push('Mancano gli orari: senza non vengono mostrati né inseriti nei dati per Google.')
-  if (facts.gallery?.length) push({ id: 'gallery', type: 'gallery', items: facts.gallery }); else notes.push('Nessuna foto caricata: la galleria resta nascosta. Carica foto TUE (nessuna immagine di repertorio viene inserita al posto delle tue).')
-  if (facts.reviews?.length) push({ id: 'reviews', type: 'reviews', items: facts.reviews }); else notes.push('Recensioni: aggiungile solo se vere e con il consenso dell’autore. Non vengono mai generate.')
-  const faq = faqFromFacts(facts)
+  if (facts.hours?.length && tpl.sections.includes('hours')) push({ id: 'hours', type: 'hours' }); else if (tpl.sections.includes('hours')) notes.push(t('noteHours'))
+  if (facts.gallery?.length) push({ id: 'gallery', type: 'gallery', items: facts.gallery }); else notes.push(t('noteGallery'))
+  if (facts.reviews?.length) push({ id: 'reviews', type: 'reviews', items: facts.reviews }); else notes.push(t('noteReviews'))
+  const faq = faqFromFacts(facts, lang)
   if (faq.length) push({ id: 'faq', type: 'faq', items: faq })
   push({ id: 'contact', type: 'contact' }); push({ id: 'request', type: 'request' })
   const site = {
-    schema_version: 1, id: id || undefined, slug: slugify(facts.name || 'sito'), locale: 'it', template: tpl.id, status: 'draft',
+    schema_version: 1, id: id || undefined, slug: slugify(facts.name || 'sito'), locale: lang, template: tpl.id, status: 'draft',
     business: { name: facts.name, legal_name: facts.legal_name, vat_id: facts.vat_id, address: facts.address, geo: facts.geo, phone: facts.phone, whatsapp: facts.whatsapp, email: facts.email, hours: facts.hours, hours_closed: facts.hours_closed, service_area: facts.service_area, price_range: facts.price_range, social: facts.social },
     brand: { theme: tpl.theme, accent: facts.accent },
     sections,
-    seo: { title: `${facts.name}${city ? ` — ${tpl.noun} a ${city}` : ''}`.slice(0, 70), description: (ai.subheadline || `${tpl.noun}${city ? ' a ' + city : ''}: ${facts.name}. Contatti, orari e indicazioni.`).slice(0, 170), indexable: false },
+    seo: { title: `${facts.name}${city ? ` — ${tpl.noun} ${T.in} ${city}` : ''}`.slice(0, 70), description: (ai.subheadline || `${tpl.noun}${city ? ` ${T.in} ${city}` : ''}: ${facts.name}. ${T.seo}`).slice(0, 170), indexable: false },
     schema_org: { type: facts.schema_type && tpl.schemaTypes.includes(facts.schema_type) ? facts.schema_type : tpl.schemaTypes[0] },
     compliance: { content_reviewed: false, flags, regulated: tpl.regulated, controller: { name: facts.legal_name || facts.name, vat_id: facts.vat_id, email: facts.email }, cookie_mode: 'none' },
   }
@@ -80,10 +87,10 @@ export async function draftSite({ facts, templateId, llm, id }) {
   return { site, notes, flags }
 }
 
-export function faqFromFacts(f) {
-  const out = [], a = f.address
-  if (a?.street && a?.city) out.push({ q: 'Dove siete?', a: `${a.street}, ${a.postal_code || ''} ${a.city}${a.province ? ' (' + a.province.toUpperCase() + ')' : ''}.`.replace(/\s+,/g, ',').replace(/\s{2,}/g, ' ') })
-  if (f.phone || f.whatsapp || f.email) out.push({ q: 'Come vi contatto?', a: [f.phone && `Telefono ${f.phone}`, f.whatsapp && `WhatsApp ${f.whatsapp}`, f.email && `email ${f.email}`].filter(Boolean).join(', ') + '.' })
+export function faqFromFacts(f, lang = 'it') {
+  const out = [], a = f.address, T = SITE_TEXT[lang]
+  if (a?.street && a?.city) out.push({ q: T.where, a: `${a.street}, ${a.postal_code || ''} ${a.city}${a.province ? ' (' + a.province.toUpperCase() + ')' : ''}.`.replace(/\s+,/g, ',').replace(/\s{2,}/g, ' ') })
+  if (f.phone || f.whatsapp || f.email) out.push({ q: T.how, a: [f.phone && `${T.phone} ${f.phone}`, f.whatsapp && `WhatsApp ${f.whatsapp}`, f.email && `${T.email} ${f.email}`].filter(Boolean).join(', ') + '.' })
   for (const x of f.faq || []) if (x.q && x.a) out.push({ q: x.q, a: x.a })
   return out
 }

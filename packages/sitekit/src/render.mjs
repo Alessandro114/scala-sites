@@ -1,9 +1,9 @@
 // Renderer unico: sito (JSON) -> HTML statico. Zero JavaScript inviato al browser, CSS inline (~3 KB), nessuna risorsa di terzi.
 import { esc, digits } from './html.mjs'
-import { UI, DAYS } from './i18n.mjs'
+import { UI, DAYS, LOCALES } from './i18n.mjs'
 import { resolveTheme, themeVars } from './theme.mjs'
 import { buildJsonLd, jsonLdScript } from './jsonld.mjs'
-import { privacyHtml, cookieHtml, consentText, CONSENT_VERSION } from './legal.mjs'
+import { privacyHtml, cookieHtml, consentText, marketingText, CONSENT_VERSION } from './legal.mjs'
 import { validateSite } from './schema.mjs'
 
 const CSS = `*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font:1rem/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--fg)}
@@ -33,13 +33,15 @@ export const hoursRows = (hours, ui) => hours.map((h) => ({ days: h.days.length 
 const isRange = (ds) => { const ix = ds.map((d) => DAYS.indexOf(d)); return ix.every((v, i) => i === 0 || v === ix[i - 1] + 1) }
 
 export function renderSite(site, opts = {}) {
-  const v = validateSite(site)
+  const v = validateSite(site, { lang: opts.uiLang || 'it' })
   if (!v.ok) { const e = new Error('sito non valido: ' + v.errors.map((x) => `${x.path}: ${x.msg}`).join('; ')); e.errors = v.errors; throw e }
   // preview = anteprima privata (noindex, evidenzia "da verificare"); export = file per il dominio del CLIENTE (nessun hosting nostro);
   // live = hosting nostro: disattivato in beta e non necessario nel modello "esporta e pubblica sul tuo dominio".
   const mode = opts.mode || 'preview'
   if (mode === 'live' && !opts.publishEnabled) throw new Error('pubblicazione disattivata (beta chiusa): usare mode "preview" o "export"')
   const ui = UI[site.locale], b = site.business, preview = mode === 'preview'
+  // banner e marcatori "da verificare" parlano al titolare: lingua dell'editor, se diversa da quella del sito
+  const own = UI[opts.uiLang] || ui
   const formMode = site.lead?.mode === 'form'
   const indexable = !preview && site.seo.indexable === true && site.compliance?.content_reviewed === true && (mode === 'live' || !!opts.baseUrl)
   const flags = new Set(site.compliance?.flags || [])
@@ -49,7 +51,7 @@ export function renderSite(site, opts = {}) {
   const wa = b.whatsapp || null
   const waHref = wa ? `https://wa.me/${digits(wa)}?text=${encodeURIComponent(ui.wa_msg + `[${site.slug}]`)}` : null
   // Testo che l'AI ha scritto o che l'utente non ha ancora confermato: in anteprima e' evidenziato "da verificare".
-  const f = (path, html) => preview && flags.has(path) ? `<mark class="tbv">${html}<span class="note"> (${ui.toVerify})</span></mark>` : html
+  const f = (path, html) => preview && flags.has(path) ? `<mark class="tbv">${html}<span class="note"> (${own.toVerify})</span></mark>` : html
   const visible = site.sections.filter((s) => s.visible !== false)
   const sid = (s) => `s-${esc(s.id)}`
   const navTypes = new Set(['services', 'gallery', 'reviews', 'hours', 'faq', 'contact', 'request', 'about', 'event', 'links'])
@@ -82,15 +84,15 @@ export function renderSite(site, opts = {}) {
     faq: (s, i) => `<section id="${sid(s)}"><div class="w"><h2>${title(s, ui.faq)}</h2>${s.items.map((it, j) => `<details><summary>${f(`sections.${i}.items.${j}.q`, esc(it.q))}</summary><p>${f(`sections.${i}.items.${j}.a`, esc(it.a))}</p></details>`).join('')}</div></section>`,
     request: (s) => formMode ? `<section id="${sid(s)}"><div class="w"><h2>${title(s, ui.reqTitle)}</h2><p class="lead">${ui.reqLead}</p>
 <form method="post" action="${esc(endpoint)}" style="max-width:34rem"><input type="hidden" name="consent_version" value="${CONSENT_VERSION}"><input type="hidden" name="site" value="${esc(site.id || site.slug)}">
-<div class="hp" aria-hidden="true"><label for="website">Non compilare</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<div class="hp" aria-hidden="true"><label for="website">${ui.hp}</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
 <div class="field"><label for="f-name">${ui.fName}</label><input type="text" id="f-name" name="name" required maxlength="80" autocomplete="name"></div>
 <div class="field"><label for="f-phone">${ui.fPhone}</label><input type="tel" id="f-phone" name="phone" maxlength="20" autocomplete="tel"></div>
 <div class="field"><label for="f-email">${ui.fEmail}</label><input type="email" id="f-email" name="email" maxlength="120" autocomplete="email"><p class="note" id="need">${ui.fNeedOne}</p></div>
 <div class="field"><label for="f-msg">${ui.fMsg}</label><textarea id="f-msg" name="message" required maxlength="1000"></textarea></div>
 <div class="chk"><input type="checkbox" id="f-consent" name="consent" value="1" required><label for="f-consent">${esc(consentText(b.name, site.locale))} <a href="privacy/">${ui.privacy}</a></label></div>
-<div class="chk"><input type="checkbox" id="f-mkt" name="marketing" value="1"><label for="f-mkt">${esc(ui.fMarketing.replace('{name}', b.name))}</label></div>
+<div class="chk"><input type="checkbox" id="f-mkt" name="marketing" value="1"><label for="f-mkt">${esc(marketingText(b.name, site.locale))}</label></div>
 <p><button class="btn" type="submit">${ui.fSend}</button></p></form></div></section>` : merged ? '' : `<section id="${sid(s)}"><div class="w"><h2>${title(s, ui.reqTitle)}</h2><p class="lead">${ui.linksLead}</p><div class="btns">${linkBtns()}</div></div></section>`,
-    event: (s, i) => `<section id="${sid(s)}"><div class="w"><h2>${title(s, ui.event)}</h2><p><strong>${ui.when}:</strong> <time datetime="${esc(s.starts_at)}">${esc(new Date(s.starts_at).toLocaleString(site.locale === 'en' ? 'en-GB' : 'it-IT', { dateStyle: 'full', timeStyle: 'short', timeZone: 'Europe/Rome' }))}</time></p>${s.place ? `<p><strong>${ui.where}:</strong> ${esc(s.place)}</p>` : ''}${s.text ? `<p>${f(`sections.${i}.text`, esc(s.text))}</p>` : ''}</div></section>`,
+    event: (s, i) => `<section id="${sid(s)}"><div class="w"><h2>${title(s, ui.event)}</h2><p><strong>${ui.when}:</strong> <time datetime="${esc(s.starts_at)}">${esc(new Date(s.starts_at).toLocaleString(LOCALES[site.locale].tag, { dateStyle: 'full', timeStyle: 'short', timeZone: 'Europe/Rome' }))}</time></p>${s.place ? `<p><strong>${ui.where}:</strong> ${esc(s.place)}</p>` : ''}${s.text ? `<p>${f(`sections.${i}.text`, esc(s.text))}</p>` : ''}</div></section>`,
     links: (s) => `<section id="${sid(s)}"><div class="w"><div class="btns" style="flex-direction:column;max-width:28rem">${s.items.map((it) => `<a class="btn alt" href="${esc(it.url)}" rel="noopener nofollow">${esc(it.label)}</a>`).join('')}</div></div></section>`,
   }
   const body = visible.map((s) => R[s.type](s, site.sections.indexOf(s))).join('\n')
@@ -107,9 +109,9 @@ export function renderSite(site, opts = {}) {
   const page = (inner, { t, d, path = '' } = {}) => `<!doctype html>
 <html lang="${site.locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(t || site.seo.title)}</title><meta name="description" content="${esc(d || site.seo.description)}"><meta name="robots" content="${robots}">
-${canonical && indexable ? `<link rel="canonical" href="${esc(canonical + path)}">` : ''}<meta property="og:title" content="${esc(t || site.seo.title)}"><meta property="og:description" content="${esc(d || site.seo.description)}"><meta property="og:type" content="website"><meta property="og:locale" content="${site.locale === 'en' ? 'en_GB' : 'it_IT'}">
+${canonical && indexable ? `<link rel="canonical" href="${esc(canonical + path)}">` : ''}<meta property="og:title" content="${esc(t || site.seo.title)}"><meta property="og:description" content="${esc(d || site.seo.description)}"><meta property="og:type" content="website"><meta property="og:locale" content="${LOCALES[site.locale].og}">
 ${cover && canonical && indexable ? `<meta property="og:image" content="${esc(canonical + cover.src)}">` : ''}<link rel="icon" href="${favicon}"><meta name="color-scheme" content="${theme.scheme}"><style>:root{${themeVars(theme)}}${CSS}</style>${path === '' ? jsonLdScript(buildJsonLd(site, canonical || undefined)) : ''}</head>
-<body${bar ? ' class="has-bar"' : ''}>${preview ? `<div class="prev" role="status">${ui.preview}</div>` : ''}<a class="skip" href="#main">${ui.skip}</a>
+<body${bar ? ' class="has-bar"' : ''}>${preview ? `<div class="prev" role="status"${own === ui ? '' : ` lang="${opts.uiLang}"`}>${own.preview}</div>` : ''}<a class="skip" href="#main">${ui.skip}</a>
 <header class="top"><div class="w"><a class="brand" href="${path ? '../' : './'}">${esc(b.name)}</a><nav aria-label="${ui.menu}"><ul>${path ? '' : nav}</ul></nav>${path || !nav ? '' : `<details class="m-nav"><summary aria-label="${ui.menu}"></summary><ul>${nav}</ul></details>`}${path ? '' : topCta}</div></header>
 <main id="main">${inner}</main>
 <footer><div class="w">${disclaimer ? `<p>${disclaimer}</p>` : ''}<p>${esc(site.compliance?.controller?.name || b.legal_name || b.name)}${vat ? ` — ${ui.vat} ${esc(vat)}` : ''}${b.address && (b.address.street || b.address.city) ? `<br>${[b.address.street, b.address.city].filter(Boolean).map(esc).join(', ')}` : ''}</p>
@@ -118,7 +120,7 @@ ${cover && canonical && indexable ? `<meta property="og:image" content="${esc(ca
   const files = {
     'index.html': page(body),
     'privacy/index.html': page(`<section><div class="w">${privacyHtml(site, formMode)}</div></section>`, { t: `${ui.privacy} — ${b.name}`, d: ui.privacy, path: 'privacy/' }),
-    'cookie/index.html': page(`<section><div class="w">${cookieHtml()}</div></section>`, { t: `${ui.cookies} — ${b.name}`, d: ui.cookies, path: 'cookie/' }),
+    'cookie/index.html': page(`<section><div class="w">${cookieHtml(site.locale)}</div></section>`, { t: `${ui.cookies} — ${b.name}`, d: ui.cookies, path: 'cookie/' }),
     'robots.txt': indexable && base ? `User-agent: *\nAllow: /\nSitemap: ${base}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n',
     '_headers': `/*\n  X-Robots-Tag: ${robots}\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Content-Security-Policy: default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; form-action ${formMode ? "'self' " + (endpoint.startsWith('http') ? new URL(endpoint).origin : '') : "'none'"}; base-uri 'none'; frame-ancestors 'none'\n`,
   }

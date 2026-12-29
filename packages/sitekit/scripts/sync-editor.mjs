@@ -13,8 +13,14 @@ const walk = (rel) => { // rel: percorso sotto ROOT, es. src/render.mjs
 }
 let app = fs.readFileSync(path.join(ROOT, 'editor/app.mjs'), 'utf8')
 for (const m of app.matchAll(/from '\.\.\/src\/([^']+\.mjs)'/g)) walk('src/' + m[1])
-app = app.replace(/from '\.\.\/src\//g, "from '/editor/sitekit/")
-for (const k of Object.keys(files)) files[k] = files[k].replace(/from '\.\/([^']+\.mjs)'/g, "from '/editor/sitekit/$1'")
+// moduli locali dell'editor (dizionari): copiati accanto ad app.mjs
+for (const m of app.matchAll(/from '\.\/([^']+\.mjs)'/g)) {
+  const s = fs.readFileSync(path.join(ROOT, 'editor', m[1]), 'utf8')
+  for (const n of s.matchAll(/from '\.\.\/src\/([^']+\.mjs)'/g)) walk('src/' + n[1])
+  files[m[1]] = s.replace(/from '\.\.\/src\//g, "from '/editor/sitekit/")
+}
+app = app.replace(/from '\.\.\/src\//g, "from '/editor/sitekit/").replace(/from '\.\/([^']+\.mjs)'/g, "from '/editor/$1'")
+for (const k of Object.keys(files).filter((k) => k.startsWith('sitekit/'))) files[k] = files[k].replace(/from '\.\/([^']+\.mjs)'/g, "from '/editor/sitekit/$1'")
 files['app.mjs'] = app
 files['editor.css'] = fs.readFileSync(path.join(ROOT, 'editor/editor.css'), 'utf8')
 files['tokens.css'] = fs.readFileSync(path.join(ROOT, 'vendor/tokens.css'), 'utf8')

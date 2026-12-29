@@ -24,7 +24,7 @@ export function buildJsonLd(site, baseUrl) {
   if (b.vat_id) node.vatID = b.vat_id
   const out = [node]
   const ev = (site.sections || []).find((s) => s.type === 'event' && s.visible !== false)
-  if (ev) out.push({ '@context': 'https://schema.org', '@type': 'Event', name: ev.title || b.name, startDate: ev.starts_at, ...(ev.ends_at ? { endDate: ev.ends_at } : {}), ...(ev.place ? { location: { '@type': 'Place', name: ev.place } } : {}), eventStatus: 'https://schema.org/EventScheduled', organizer: { '@type': 'Organization', name: b.name } })
+  if (ev) out.push({ '@context': 'https://schema.org', '@type': 'Event', name: ev.title || b.name, ...(site.locale ? { inLanguage: site.locale } : {}), startDate: ev.starts_at, ...(ev.ends_at ? { endDate: ev.ends_at } : {}), ...(ev.place ? { location: { '@type': 'Place', name: ev.place } } : {}), eventStatus: 'https://schema.org/EventScheduled', organizer: { '@type': 'Organization', name: b.name } })
   return out
 }
 // '<' escapato: il JSON dentro <script type=application/ld+json> non puo' chiudere il tag.
