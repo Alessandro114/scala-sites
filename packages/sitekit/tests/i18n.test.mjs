@@ -85,7 +85,7 @@ test('bozza, errori e guida nella lingua dell’editor, sito nella sua', async (
   const { site, notes } = await draftSite({ facts: { name: 'X Bar', phone: '+39 000 0000000', address: { street: 'Via A 1', postal_code: '10100', city: 'Torino', province: 'TO' } }, templateId: 'ristorante', lang: 'de', uiLang: 'fr' })
   assert.equal(site.locale, 'de'); assert.equal(site.sections[0].subheadline, 'Restaurant in Torino'); assert.ok(notes.includes(MESSAGES.noteReviews[5]))
   assert.match(validateSite({ ...site, business: { name: 'X' } }, { lang: 'de' }).errors[0].msg, /Telefon/)
-  const x = buildExport(site, { lang: 'fr' }); assert.match(x.files['LEGGIMI-PUBBLICA.txt'], /PUBLIEZ VOTRE SITE/); assert.match(x.warnings.join(), /noindex/)
+  const x = buildExport(site, { lang: 'fr' }); assert.match(x.files['LISEZMOI-PUBLIER.txt'], /PUBLIEZ VOTRE SITE/); assert.match(x.warnings.join(), /noindex/)
   assert.match(buildExport(site).files['LEGGIMI-PUBBLICA.txt'], /PUBBLICA IL TUO SITO/)
 })
 

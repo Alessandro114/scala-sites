@@ -23,12 +23,13 @@ export function prepareExport(site, { assets = {}, baseUrl, lang = 'it' } = {}) 
   return { ok: errors.length === 0, errors, warnings, moderation: m }
 }
 
+export const GUIDE_FILE = { it: 'LEGGIMI-PUBBLICA.txt', en: 'README-PUBLISH.txt', es: 'LEEME-PUBLICAR.txt', pt: 'LEIA-PUBLICAR.txt', de: 'ANLEITUNG-VEROEFFENTLICHEN.txt', fr: 'LISEZMOI-PUBLIER.txt' }
 export const GUIDE = (site, baseUrl, indexable, lang = 'it') => (GUIDES[lang] || GUIDES.en)(site, baseUrl, indexable)
 
 export function buildExport(site, { assets = {}, baseUrl, lang = 'it' } = {}) {
   const p = prepareExport(site, { assets, baseUrl, lang })
   if (!p.ok) { const e = new Error(tr(lang, 'exportBlocked', p.errors.join('; '))); e.errors = p.errors; throw e }
   const r = renderSite(site, { mode: 'export', baseUrl, uiLang: lang })
-  const files = { ...r.files, ...assets, 'LEGGIMI-PUBBLICA.txt': GUIDE(site, baseUrl, r.meta.indexable, lang), 'site.json': JSON.stringify(site, null, 2) }
+  const files = { ...r.files, ...assets, [GUIDE_FILE[lang] || GUIDE_FILE.en]: GUIDE(site, baseUrl, r.meta.indexable, lang), 'site.json': JSON.stringify(site, null, 2) }
   return { files, zip: zipStore(files), meta: r.meta, warnings: p.warnings }
 }

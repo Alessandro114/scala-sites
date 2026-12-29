@@ -56,3 +56,7 @@ fieldset>.btn{margin-bottom:var(--s-3)}.field>.note,#wa-hint{margin:var(--s-2) 0
 @media(max-width:600px){.bar .note{order:3;flex-basis:100%;padding-bottom:6px}}
 #chips{flex-wrap:wrap}.field input.file+label.btn,.btns .btn,.switch button{height:auto;white-space:normal;text-align:center}
 @media(max-width:559px){label.inline{white-space:normal}}
+
+legend{float:left;width:100%;padding:0;margin:0 0 var(--s-4)}legend+*{clear:both}
+@media(max-width:999px){.jump select{flex:1;min-width:0}.jump button{max-width:42%;white-space:normal;line-height:1.2}}
+#jump-export[hidden]{display:none}
