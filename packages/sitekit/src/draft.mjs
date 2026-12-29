@@ -4,6 +4,7 @@
 import { getTemplate } from './templates.mjs'
 import { parseMapsUrl } from './maps.mjs'
 import { tr, SITE_TEXT } from './messages.mjs'
+import { countryOf } from './countries.mjs'
 
 const CLAIMS = /\b(migliore|migliori|leader|unic[oa]|premiat[oaie]|certificat[oaie]|garantit[oaie]|storic[oa]|generazioni|ventennale|decennale|n\.? ?1|numero 1|a km 0|biologic[oaie]|artigianal[ei])\b|\b(da|dal|dall['’]) ?(oltre|piu['’]|più)?\s*\d+|\boltre \d+|\b\d+ anni\b|\bsince\b/gi
 const NUM = /\d[\d.,:]*/g
@@ -76,7 +77,7 @@ export async function draftSite({ facts, templateId, llm, id, lang = 'it', uiLan
   push({ id: 'contact', type: 'contact' }); push({ id: 'request', type: 'request' })
   const site = {
     schema_version: 1, id: id || undefined, slug: slugify(facts.name || 'sito'), locale: lang, template: tpl.id, status: 'draft',
-    business: { name: facts.name, legal_name: facts.legal_name, vat_id: facts.vat_id, address: facts.address, geo: facts.geo, phone: facts.phone, whatsapp: facts.whatsapp, email: facts.email, hours: facts.hours, hours_closed: facts.hours_closed, service_area: facts.service_area, price_range: facts.price_range, social: facts.social },
+    business: { name: facts.name, country: facts.country, legal_name: facts.legal_name, vat_id: facts.vat_id, address: facts.address, geo: facts.geo, phone: facts.phone, whatsapp: facts.whatsapp, email: facts.email, hours: facts.hours, hours_closed: facts.hours_closed, service_area: facts.service_area, price_range: facts.price_range, social: facts.social },
     brand: { theme: tpl.theme, accent: facts.accent },
     sections,
     seo: { title: `${facts.name}${city ? ` — ${tpl.noun} ${T.in} ${city}` : ''}`.slice(0, 70), description: (ai.subheadline || `${tpl.noun}${city ? ` ${T.in} ${city}` : ''}: ${facts.name}. ${T.seo}`).slice(0, 170), indexable: false },
@@ -89,7 +90,7 @@ export async function draftSite({ facts, templateId, llm, id, lang = 'it', uiLan
 
 export function faqFromFacts(f, lang = 'it') {
   const out = [], a = f.address, T = SITE_TEXT[lang]
-  if (a?.street && a?.city) out.push({ q: T.where, a: `${a.street}, ${a.postal_code || ''} ${a.city}${a.province ? ' (' + a.province.toUpperCase() + ')' : ''}.`.replace(/\s+,/g, ',').replace(/\s{2,}/g, ' ') })
+  if (a?.street && a?.city) out.push({ q: T.where, a: `${a.street}, ${a.postal_code || ''} ${a.city}${a.province && countryOf(f) === 'IT' ? ' (' + a.province.toUpperCase() + ')' : ''}.`.replace(/\s+,/g, ',').replace(/\s{2,}/g, ' ') })
   if (f.phone || f.whatsapp || f.email) out.push({ q: T.how, a: [f.phone && `${T.phone} ${f.phone}`, f.whatsapp && `WhatsApp ${f.whatsapp}`, f.email && `${T.email} ${f.email}`].filter(Boolean).join(', ') + '.' })
   for (const x of f.faq || []) if (x.q && x.a) out.push({ q: x.q, a: x.a })
   return out

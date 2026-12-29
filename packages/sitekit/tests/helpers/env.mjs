@@ -55,3 +55,11 @@ export function startPg() {
   return { url: `postgres://postgres@127.0.0.1:${port}/postgres`, stop: () => { spawnSync(`${bin}/pg_ctl`, ['-D', dir, '-m', 'immediate', 'stop'], { stdio: 'ignore' }); fs.rmSync(dir, { recursive: true, force: true }) } }
 }
 export const pgClient = (url) => new (createRequire(process.env.SITEKIT_PG_PKG || path.join(os.homedir(), 'scala-backend/package.json'))('pg').Client)({ connectionString: url })
+
+// Compila i dati delle note legali con valori di prova, per poter scaricare.
+export async function fillLegal(page) {
+  if (await page.inputValue('#is_company') === '') await page.selectOption('#is_company', '0')
+  if (await page.locator('#complaints_book').isVisible()) await page.selectOption('#complaints_book', '0')
+  for (const [id, v] of [['email', 'prova@esempio.invalid'], ['street', 'Test 1'], ['city', 'Test'], ['vat_id', '00000000000']]) if (!await page.inputValue('#' + id)) await page.fill('#' + id, v)
+  for (const el of await page.locator('#legal-fields input').all()) if (!await el.inputValue()) await el.fill('Test')
+}

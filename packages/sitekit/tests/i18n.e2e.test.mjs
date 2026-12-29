@@ -2,7 +2,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import path from 'node:path'
-import { E2E, PUBLIC, serve, launch, unzip, tmp } from './helpers/env.mjs'
+import { E2E, PUBLIC, serve, launch, unzip, tmp, fillLegal } from './helpers/env.mjs'
 import { DICT } from '../editor/strings.mjs'
 const T = E2E ? test : test.skip
 const SIX = ['it', 'en', 'es', 'pt', 'de', 'fr']
@@ -39,7 +39,7 @@ for (const lang of SIX) for (const width of [320, 375, 1440]) T(`${lang} a ${wid
     await fill(p); assert.deepEqual(await overflow(p), [], 'compilato')
     await p.click('#export'); await p.waitForTimeout(400); assert.deepEqual(await overflow(p), [], 'con errori')
     if (lang === 'en' || lang === 'de') assert.deepEqual(italian(await seen(p)), [])
-    await p.fill('#sn0', 'Test'); await p.fill('#pa0', 'Test'); await p.fill('#ho0', '09:00'); await p.fill('#hc0', '18:00'); await p.check('#day0'); await p.waitForTimeout(500)
+    await p.fill('#sn0', 'Test'); await p.fill('#pa0', 'Test'); await p.fill('#ho0', '09:00'); await p.fill('#hc0', '18:00'); await p.check('#day0'); await fillLegal(p); await p.waitForTimeout(500)
     const [d] = await Promise.all([p.waitForEvent('download'), p.click('#export')]); const dir = tmp('i18n'), z = path.join(dir, 's.zip'); await d.saveAs(z); unzip(z, path.join(dir, 'out'))
     await p.locator('#msg details').evaluate((e) => { e.open = true }); assert.deepEqual(await overflow(p), [], 'scaricato')
     if (lang === 'en' || lang === 'de') assert.deepEqual(italian(await seen(p)), [])

@@ -60,3 +60,8 @@ fieldset>.btn{margin-bottom:var(--s-3)}.field>.note,#wa-hint{margin:var(--s-2) 0
 legend{float:left;width:100%;padding:0;margin:0 0 var(--s-4)}legend+*{clear:both}
 @media(max-width:999px){.jump select{flex:1;min-width:0}.jump button{max-width:42%;white-space:normal;line-height:1.2}}
 #jump-export[hidden]{display:none}
+
+.row:has(>[hidden]){grid-template-columns:minmax(0,1fr)}
+/* etichette che vanno su due righe: servono margine sopra e sotto */
+.btn,.switch button,.jump button,.field input.file+label.btn{padding-top:8px;padding-bottom:8px;line-height:1.3}
+h2.sub{font-size:var(--fs-lg);margin:var(--s-5) 0 var(--s-2)}

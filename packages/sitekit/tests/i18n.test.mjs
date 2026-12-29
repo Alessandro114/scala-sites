@@ -82,7 +82,7 @@ test('siti in 6 lingue: interfaccia, legali, data evento, og:locale, inLanguage,
 })
 
 test('bozza, errori e guida nella lingua dell’editor, sito nella sua', async () => {
-  const { site, notes } = await draftSite({ facts: { name: 'X Bar', phone: '+39 000 0000000', address: { street: 'Via A 1', postal_code: '10100', city: 'Torino', province: 'TO' } }, templateId: 'ristorante', lang: 'de', uiLang: 'fr' })
+  const { site, notes } = await draftSite({ facts: { name: 'X Bar', phone: '+39 000 0000000', email: 'x@esempio.invalid', vat_id: 'IT00000000000', address: { street: 'Via A 1', postal_code: '10100', city: 'Torino', province: 'TO' } }, templateId: 'ristorante', lang: 'de', uiLang: 'fr' })
   assert.equal(site.locale, 'de'); assert.equal(site.sections[0].subheadline, 'Restaurant in Torino'); assert.ok(notes.includes(MESSAGES.noteReviews[5]))
   assert.match(validateSite({ ...site, business: { name: 'X' } }, { lang: 'de' }).errors[0].msg, /Telefon/)
   const x = buildExport(site, { lang: 'fr' }); assert.match(x.files['LISEZMOI-PUBLIER.txt'], /PUBLIEZ VOTRE SITE/); assert.match(x.warnings.join(), /noindex/)
@@ -90,6 +90,6 @@ test('bozza, errori e guida nella lingua dell’editor, sito nella sua', async (
 })
 
 test('en/es/pt/de/fr: nessuna frase dell’editor identica all’italiano (salvo parole uguali per lingua)', () => {
-  const same = new Set(['es:province', 'es:theme_salvia', 'es:thePhoto', 'pt:sName', 'es:email', 'es:cEmail', 'pt:email', 'pt:cEmail', 'en:email', 'en:cEmail'])
+  const same = new Set(['es:province', 'es:theme_salvia', 'es:thePhoto', 'pt:sName', 'es:email', 'es:cEmail', 'pt:email', 'pt:cEmail', 'en:email', 'en:cEmail', 'es:co_IT', 'es:co_AT', 'es:co_FR', 'en:co_AT', 'en:no', 'es:no'])
   for (const l of ['en', 'es', 'pt', 'de', 'fr']) for (const [k, v] of Object.entries(DICT[l])) if (v === DICT.it[k]) assert.ok(same.has(`${l}:${k}`), `${l}.${k}: ${v}`)
 })

@@ -2,6 +2,7 @@
 // Modello "il sito è del cliente": lo carica sul SUO dominio/hosting. Noi non ospitiamo contenuti pubblici di terzi.
 import { renderSite } from './render.mjs'
 import { validateSite } from './schema.mjs'
+import { missingFields } from './legal-paesi.mjs'
 import { moderate } from './guard.mjs'
 import { zipStore } from './zip.mjs'
 import { ASSET } from './schema.mjs'
@@ -12,6 +13,7 @@ export function prepareExport(site, { assets = {}, baseUrl, lang = 'it' } = {}) 
   const errors = [], warnings = []
   const t = (k, ...a) => tr(lang, k, ...a)
   const v = validateSite(site, { lang }); for (const e of v.errors) errors.push(`${e.path}: ${e.msg}`)
+  if (site?.business) for (const k of missingFields(site)) errors.push(`legal.${k}: ${t('required')}`)
   const m = moderate(site); if (m.blocked) errors.push(t('forbidden', m.blocked_reasons.map((r) => `${r.path} (${t('rule:' + r.rule)})`).join(', ')))
   for (const s of site.sections || []) if (s.type === 'gallery') for (const it of s.items || []) if (ASSET.test(it.src) && !assets[it.src]) errors.push(t('photoMissing', it.src))
   if (baseUrl && !/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}(\/[A-Za-z0-9._~\/-]*)?$/i.test(baseUrl)) errors.push(t('badUrl'))

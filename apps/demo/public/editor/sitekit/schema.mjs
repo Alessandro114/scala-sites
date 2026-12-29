@@ -3,6 +3,7 @@ import { CLIENT_THEMES, THEMES, isHex } from '/editor/sitekit/theme.mjs'
 import { DAYS } from '/editor/sitekit/i18n.mjs'
 import { hasLegal, siteLangs } from '/editor/sitekit/site-langs.mjs'
 import { tr } from '/editor/sitekit/messages.mjs'
+import { COUNTRIES, countryOf } from '/editor/sitekit/countries.mjs'
 
 export const SCHEMA_VERSION = 1
 export const STATUSES = ['draft', 'review', 'preview', 'live', 'suspended']
@@ -43,8 +44,9 @@ export function validateSite(site, { lang = 'it' } = {}) {
   if (b.whatsapp && !PHONE.test(b.whatsapp)) err('business.whatsapp', t('badFormat'))
   if (b.email && !EMAIL.test(b.email)) err('business.email', t('badFormat'))
   if (!b.phone && !b.email && !b.whatsapp) err('business', t('needContact'))
-  const a = b.address
-  if (a) { for (const k of ['street', 'postal_code', 'city', 'province']) str(a[k], `business.address.${k}`, { max: 80 }); if (a.postal_code && !/^\d{5}$/.test(a.postal_code)) err('business.address.postal_code', t('cap5')); if (a.province && !/^[A-Za-z]{2}$/.test(a.province)) err('business.address.province', t('prov2')) }
+  const a = b.address, country = countryOf(b), cap = COUNTRIES[country].cap
+  if (country === 'XX' && b.whatsapp && !/^\s*(\+|00)/.test(b.whatsapp)) err('business.whatsapp', t('needPrefix'))
+  if (a) { for (const k of ['street', 'postal_code', 'city', 'province']) str(a[k], `business.address.${k}`, { max: 80 }); if (a.postal_code && cap && !cap.test(a.postal_code)) err('business.address.postal_code', t(COUNTRIES[country].capErr)); if (country === 'IT' && a.province && !/^[A-Za-z]{2}$/.test(a.province)) err('business.address.province', t('prov2')) }
   if (b.geo && !(Math.abs(b.geo.lat) <= 90 && Math.abs(b.geo.lng) <= 180)) err('business.geo', t('badGeo'))
   for (const [i, h] of (b.hours || []).entries()) {
     if (!Array.isArray(h.days) || !h.days.length || h.days.some((d) => !DAYS.includes(d))) err(`business.hours.${i}.days`, t('days', DAYS.join(',')))

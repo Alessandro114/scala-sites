@@ -9,6 +9,8 @@ import { siteLangs } from '/editor/sitekit/site-langs.mjs'
 import { tr as msg } from '/editor/sitekit/messages.mjs'
 import { DICT, pickLang } from '/editor/strings.mjs'
 import { esc } from '/editor/sitekit/html.mjs'
+import { fieldsFor, missingFields, noticeHtml } from '/editor/sitekit/legal-paesi.mjs'
+import { COUNTRIES, COUNTRY_CODES, LANG_COUNTRY, isMobile } from '/editor/sitekit/countries.mjs'
 
 const $ = (id) => document.getElementById(id)
 const KEY = 'scala-sites-editor-v1', LANG_KEY = 'scala-sites-lang'
@@ -17,15 +19,46 @@ let lang = pickLang({ search: location.search, saved: savedLang(), languages: na
 const L = (k, ...a) => a.reduce((s, x, i) => s.split(`{${i}}`).join(x), DICT[lang][k])
 // lingua del SITO (distinta da quella dell'interfaccia): solo lingue con testo legale
 const siteLang = () => { const ok = siteLangs(); return ok.includes(st.site_lang) ? st.site_lang : ok.includes(lang) ? lang : 'en' }
-const blank = () => ({ site_lang: '', template: 'ristorante', name: '', legal_name: '', vat_id: '', street: '', postal_code: '', city: '', province: '', phone: '', whatsapp: '', wa_phone: null, email: '', maps_url: '', service_area: '', free_text: '', hours: [], closed_rest: false, services: [], theme: '', accent: '', use_accent: false, lead_mode: 'links', base_url: '', confirm_all: false, photos: [] })
+const blank = () => ({ site_lang: '', country: '', is_company: '', complaints_book: '', legal: {}, template: 'ristorante', name: '', legal_name: '', vat_id: '', street: '', postal_code: '', city: '', province: '', phone: '', whatsapp: '', wa_phone: null, email: '', maps_url: '', service_area: '', free_text: '', hours: [], closed_rest: false, services: [], theme: '', accent: '', use_accent: false, lead_mode: 'links', base_url: '', confirm_all: false, photos: [] })
 let st = blank()
 const assets = {}          // 'assets/foto-1.webp' -> Uint8Array
 const urls = {}            // 'assets/foto-1.webp' -> object URL (solo anteprima)
 let site = null, timer = null
 
-// cellulare italiano (o +39 3..) => si presume WhatsApp; fisso o estero => no, finche' il titolare non spunta la casella
-const isMobile = (p) => /^3/.test(String(p || '').replace(/[^\d+]/g, '').replace(/^(\+39|0039)/, ''))
-const hasWa = () => st.wa_phone ?? isMobile(st.phone)
+// paese dell'attivita': scelto dal titolare, altrimenti quello della lingua del sito
+const country = () => COUNTRIES[st.country] ? st.country : LANG_COUNTRY[siteLang()]
+const dialPh = () => `+${COUNTRIES[country()].dial || '000'} 000 0000000`
+// cellulare del paese => si presume WhatsApp; fisso o estero => no, finche' il titolare non spunta la casella
+const hasWa = () => st.wa_phone ?? isMobile(st.phone, country())
+// note legali: campi che hanno gia' una casella nel modulo; gli altri compaiono secondo paese e tipo di impresa
+const OWN = { name: 'name', address: 'street', email: 'email', phone: 'phone', vat_id: 'vat_id' }
+const legalFields = () => fieldsFor(country(), st.is_company === '1')
+const extraKeys = () => { const f = legalFields(); return [...f.required, ...f.optional].filter((k) => !OWN[k]) }
+const legalId = (k) => OWN[k] || 'lg_' + k
+// etichette dei campi nella lingua dell'interfaccia: sono quelle della pagina "note legali" (un solo testo, quello di legal-paesi)
+function legalLabels(uiLang = lang) {
+  const keys = ['name', 'address', 'email', ...Object.values(legalFields()).flat()]
+  const html = noticeHtml({ business: { name: 'x' }, compliance: { controller: { ...Object.fromEntries(keys.map((k) => [k, `§${k}§`])), country: country(), is_company: st.is_company === '1' } } }, uiLang)
+  return Object.fromEntries([...html.matchAll(/<strong>([^<]*)<\/strong><br>§(\w+)§/g)].map((m) => [m[2], m[1]]))
+}
+// dati senza i quali il sito non si scarica: [campo del modulo, nome in parole]
+function legalGaps() {
+  if (!site) return []
+  const names = legalLabels(), out = []
+  if (!st.is_company) out.push(['is_company', L('isCompany')])
+  if (country() === 'PT' && !st.complaints_book) out.push(['complaints_book', L('livro')])
+  for (const k of missingFields(site.s)) out.push([legalId(k), names[k] || k])
+  return out
+}
+function legalUI() {
+  const f = legalFields(), names = legalLabels()
+  $('legal-fields').innerHTML = extraKeys().map((k) => `<div class="field"><label for="lg_${k}">${esc(names[k])}${f.required.includes(k) ? ' *' : ''}</label><input id="lg_${k}" maxlength="200" value="${esc(st.legal[k] || '')}"></div>`).join('')
+  $('is_company').value = st.is_company; $('complaints_book').value = st.complaints_book
+  $('livro-field').hidden = country() !== 'PT'
+  $('ei-hint').hidden = !(country() === 'FR' && st.is_company === '0')
+}
+// salvataggi di prima del campo "paese": erano italiani
+const restore = (saved, keep = saved.name || saved.phone || saved.street || saved.city) => ({ ...blank(), country: keep ? 'IT' : '', ...saved, photos: [] })
 
 // Le foto restano nel browser anche dopo un ricaricamento (IndexedDB)
 const idb = (mode, fn) => new Promise((res, rej) => { const o = indexedDB.open(KEY, 1); o.onupgradeneeded = () => o.result.createObjectStore('p'); o.onerror = () => rej(o.error); o.onsuccess = () => { const tx = o.result.transaction('p', mode), r = fn(tx.objectStore('p')); tx.oncomplete = () => { o.result.close(); res(r?.result) }; tx.onerror = () => rej(tx.error) } })
@@ -35,7 +68,7 @@ async function loadPhotos() {
   for (const { bytes, ...p } of list || []) { assets[p.path] = bytes; urls[p.path] = URL.createObjectURL(new Blob([bytes], { type: 'image/webp' })); st.photos.push(p) }
 }
 
-const load = () => { try { const j = localStorage.getItem(KEY); if (j) st = { ...blank(), ...JSON.parse(j), photos: [] } } catch {} }
+const load = () => { try { const j = localStorage.getItem(KEY); if (j) st = restore(JSON.parse(j)) } catch {} }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ ...st, photos: [] })) } catch {} }
 
 function toFacts() {
@@ -50,7 +83,8 @@ function toFacts() {
     services: g.services.filter((s) => num(s.name)).map((s) => ({ name: num(s.name), ...(num(s.description) ? { description: num(s.description) } : {}), ...(num(s.price) ? { price: num(s.price) } : {}) })),
     gallery: g.photos.map((p) => ({ src: p.path, alt: num(p.alt) || '', width: p.w, height: p.h })).filter((p) => p.alt),
   }
-  if (num(g.street) || num(g.city)) facts.address = { street: num(g.street), postal_code: num(g.postal_code), city: num(g.city), province: num(g.province).toUpperCase(), country: 'IT' }
+  const cc = facts.country = country()
+  if (num(g.street) || num(g.city)) facts.address = { street: num(g.street), postal_code: cc === 'GB' ? num(g.postal_code).toUpperCase() : num(g.postal_code), city: num(g.city), ...(cc === 'IT' ? { province: num(g.province).toUpperCase() } : {}), country: cc }
   if (!facts.hours.length) delete facts.hours
   else if (g.closed_rest) facts.hours_closed = true
   return { facts, t }
@@ -63,6 +97,10 @@ async function build() {
   s.slug = (s.slug || 'sito').replace(/^-+|-+$/g, '') || 'sito'; if (s.slug.length < 3) s.slug = (s.slug + '-sito').slice(0, 41)
   if (st.theme) s.brand.theme = st.theme
   s.lead = { mode: st.lead_mode }
+  const ctl = s.compliance.controller
+  for (const k of extraKeys()) if (st.legal[k]?.trim()) ctl[k] = st.legal[k].trim()
+  if (st.is_company) ctl.is_company = st.is_company === '1'
+  if (country() === 'PT' && st.complaints_book) ctl.complaints_book = st.complaints_book === '1'
   if (st.confirm_all) { s.compliance.content_reviewed = true; s.compliance.flags = []; s.seo.indexable = true }
   if (s.compliance.regulated && s.compliance.regulated !== 'none') s.compliance.regulated_ack = st.confirm_all
   s.editor_state = { v: 1, state: { ...st, photos: st.photos.map((p) => ({ path: p.path, alt: p.alt, w: p.w, h: p.h })) } }
@@ -71,7 +109,7 @@ async function build() {
 
 let sample = ''
 async function example(t) {
-  const { site: s } = await draftSite({ facts: { name: DICT[siteLang()].exName, phone: '+39 000 0000000', free_text: DICT[siteLang()].exText }, templateId: t.id, lang: siteLang() })
+  const { site: s } = await draftSite({ facts: { name: DICT[siteLang()].exName, country: country(), phone: dialPh(), free_text: DICT[siteLang()].exText }, templateId: t.id, lang: siteLang() })
   s.slug = 'esempio'
   sample = renderSite(s, { mode: 'preview', uiLang: lang }).files['index.html'].replace(/<div class="prev"[^>]*>[^<]*<\/div>/, `<div class="prev" lang="${lang}">${esc(L('exBanner'))}</div>`).replace(/<mark class="tbv">|<\/mark>|<span class="note"> \([^)]*\)<\/span>/g, '')
 }
@@ -81,7 +119,7 @@ function renderPreview() {
   if (!site) { $('frame').srcdoc = sample; return null }
   try {
     // senza contatti l'anteprima mostra comunque il sito vero, con un numero di esempio solo qui
-    const none = noContact(), s = none ? { ...site.s, business: { ...site.s.business, phone: '+39 000 0000000' } } : site.s
+    const none = noContact(), s = none ? { ...site.s, business: { ...site.s.business, phone: dialPh() } } : site.s
     if (none) { $('stale').textContent = L('staleContact'); $('stale').hidden = false }
     let html = renderSite({ ...s, editor_state: undefined }, { mode: 'preview', uiLang: lang }).files['index.html']
     for (const [p, u] of Object.entries(urls)) html = html.split(`src="${p}"`).join(`src="${u}"`)
@@ -99,6 +137,8 @@ const FIELD = { 'business.name': ['name', 'fName'], 'business.phone': ['phone', 
 // percorso tecnico (es. sections.2.items.0.price) -> [campo del modulo, nome in parole]
 function human(path) {
   if (FIELD[path]) return [FIELD[path][0], FIELD[path][1] ? L(FIELD[path][1]) : 'WhatsApp']
+  const lg = /^legal\.(\w+)$/.exec(path)
+  if (lg) return [legalId(lg[1]), legalLabels()[lg[1]] || lg[1]]
   const m = /^sections\.(\d+)(?:\.items\.(\d+))?(?:\.(\w+))?$/.exec(path)
   if (m) {
     const sec = site?.s.sections[+m[1]], it = m[2] != null ? sec?.items?.[+m[2]] : null
@@ -135,12 +175,15 @@ function renderReview(err) {
   const notes = site.notes.filter((n) => n !== msg(lang, 'noteReviews'))
   if (notes.length) out.push(`<p><strong>${L('missing')}</strong></p><ul>${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>`)
   const p = prepareExport(site.s, { assets, baseUrl: st.base_url || undefined, lang })
+  p.errors = p.errors.filter((e) => !e.startsWith('legal.')) // i dati mancanti per le note legali hanno il loro elenco
+  const gaps = legalGaps()
+  if (gaps.length) out.push(`<p class="err" id="legal-missing">${L('legalMissing')}</p><ul>${gaps.map(([id, name]) => `<li><button type="button" class="linkbtn" data-goto="${id}">${esc(name)}</button></li>`).join('')}</ul>`)
   const half = halfRows()
   if (half.length) out.push(`<p class="err">${L('toComplete')}</p><ul>${half.map((h) => `<li><button type="button" class="linkbtn" data-goto="${h.id}">${h.label}</button>: ${h.msg}</li>`).join('')}</ul>`)
   if (noContact()) out.push(`<p class="err">${L('blockContact', `<button type="button" class="linkbtn" data-goto="phone">${L('contactAny')}</button>`)}</p>`)
   else if (noAlt().length) out.push(`<p class="err">${L('blockAlt', noAlt().map((i) => `<button type="button" class="linkbtn" data-goto="pa${i}">${L('thePhoto', i + 1)}</button>`).join(', '))}</p>`)
-  else if (half.length) {} else if (p.errors.length) out.push(`<p class="err">${L('blocked')}</p><ul>${p.errors.map((e) => `<li>${fromText(e)}</li>`).join('')}</ul>`)
-  else if (st.confirm_all && st.base_url) out.push(`<p class="ok">${L('ready')}</p>`)
+  else if (half.length || (gaps.length && !p.errors.length)) {} else if (p.errors.length) out.push(`<p class="err">${L('blocked')}</p><ul>${p.errors.map((e) => `<li>${fromText(e)}</li>`).join('')}</ul>`)
+  else if (st.confirm_all && st.base_url && !gaps.length) out.push(`<p class="ok">${L('ready')}</p>`)
   else out.push(`<p>${L('draftOk')}</p>`)
   el.innerHTML = out.join('')
 }
@@ -151,9 +194,9 @@ const RULES = {
   email: [(v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v), 'r_email'],
   phone: [(v) => /^\+?[0-9 ()./-]{6,20}$/.test(v), 'r_phone'],
   whatsapp: [(v) => /^\+?[0-9 ()./-]{6,20}$/.test(v), 'r_phone'],
-  vat_id: [(v) => /^(IT)?\s?\d{11}$/i.test(v), 'r_vat'],
-  postal_code: [(v) => /^\d{5}$/.test(v), 'r_cap'],
-  province: [(v) => /^[A-Za-z]{2}$/.test(v), 'r_province'],
+  vat_id: [(v) => COUNTRIES[country()].vat?.test(v) ?? true, () => country() === 'IT' ? 'r_vat' : 'r_vat_' + country()],
+  postal_code: [(v) => COUNTRIES[country()].cap?.test(v) ?? true, () => ({ cap5: 'r_cap', cap4: 'r_cap4', capPT: 'r_capPT', capGB: 'r_capGB' })[COUNTRIES[country()].capErr]],
+  province: [(v) => country() !== 'IT' || /^[A-Za-z]{2}$/.test(v), 'r_province'],
   base_url: [(v) => /^https:\/\/[^\s]+\.[a-z]{2,}/i.test(v), 'r_url'],
 }
 function fieldError(id, msg) {
@@ -163,7 +206,7 @@ function fieldError(id, msg) {
   el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', 'e-' + id)
   ;(el.closest('.days') ? el.closest('.days') : el).insertAdjacentHTML('afterend', `<p class="err ferr" id="e-${id}">${esc(msg)}</p>`)
 }
-const check = (id) => { const r = RULES[id]; if (r) { const v = $(id).value.trim(); fieldError(id, v && !r[0](v) ? L(r[1]) : '') } }
+const check = (id) => { const r = RULES[id]; if (r) { const v = $(id).value.trim(); fieldError(id, v && !r[0](v) ? L(typeof r[1] === 'function' ? r[1]() : r[1]) : '') } }
 const goTo = (id) => { show(false); const el = $(id); if (!el) return; el.scrollIntoView({ block: 'center' }); el.focus() }
 function show(preview) { document.body.classList.toggle('pv', preview); $('tab-form').setAttribute('aria-pressed', !preview); $('tab-preview').setAttribute('aria-pressed', preview); if (preview) scrollTo(0, 0) }
 
@@ -183,7 +226,7 @@ function fill() {
   $('theme').innerHTML = `<option value="">${L('themeDefault')}</option>` + CLIENT_THEMES.map((t) => `<option value="${t}">${DICT[lang]['theme_' + t] || t}</option>`).join('')
   for (const k of ['template', 'name', 'legal_name', 'vat_id', 'street', 'postal_code', 'city', 'province', 'phone', 'whatsapp', 'email', 'maps_url', 'service_area', 'free_text', 'theme', 'lead_mode', 'base_url']) $(k).value = st[k] ?? ''
   if (st.accent) $('accent').value = st.accent; $('use-accent').checked = !!st.use_accent; $('confirm_all').checked = !!st.confirm_all
-  siteLangUI()
+  siteLangUI(); countryUI(); legalUI()
   $('closed_rest').checked = !!st.closed_rest; waUI(); for (const id of Object.keys(RULES)) check(id)
   hoursUI(); servicesUI(); photosUI(); help()
 }
@@ -192,6 +235,15 @@ const waUI = () => { $('wa_phone').checked = hasWa(); $('wa-hint').hidden = !st.
 const help = () => { const t = getTemplate(st.template, lang); $('tpl-help').textContent = t ? L('willAsk', t.ask.join('; ')) : ''; $('services-legend').firstChild.textContent = L('legend4', t.servicesTitle) + ' '; steps() }
 const stepNames = () => [L('st_business'), L('st_data'), L('st_hours'), getTemplate(st.template, lang).servicesTitle, L('st_photos'), L('st_look'), L('st_download')]
 const siteLangUI = () => { $('site_lang').innerHTML = siteLangs().map((l) => `<option value="${l}" lang="${l}">${LOCALES[l].name}</option>`).join(''); $('site_lang').value = siteLang() }
+// campi che cambiano col paese: nome del numero IVA, CAP, provincia, esempio di prefisso
+function countryUI() {
+  const cc = country(), c = COUNTRIES[cc]
+  $('country').innerHTML = COUNTRY_CODES.map((k) => `<option value="${k}">${esc(L('co_' + k))}</option>`).join(''); $('country').value = cc
+  document.querySelector('label[for=vat_id]').textContent = cc === 'IT' ? L('vat') : c.vatName || L('vatOther')
+  const cap = $('postal_code'); cap.maxLength = c.capLen; cap.inputMode = c.capMode; cap.placeholder = c.capEx
+  $('province').closest('.field').hidden = cc !== 'IT'
+  $('phone').placeholder = $('whatsapp').placeholder = c.phoneEx
+}
 // testi statici della pagina nella lingua dell'interfaccia
 function applyLang() {
   document.documentElement.lang = lang
@@ -233,11 +285,15 @@ document.addEventListener('input', (e) => {
   else if (t.id === 'closed_rest') st.closed_rest = t.checked
   else if (t.id === 'use-accent') st.use_accent = t.checked
   else if (t.id === 'confirm_all') st.confirm_all = t.checked
+  else if (t.id.startsWith('lg_')) st.legal[t.id.slice(3)] = t.value
   else if (t.id in st && t.id !== 'photos') { st[t.id] = t.value; if (t.id === 'template') { help(); st.theme = '' ; $('theme').value = '' } }
   else return
   $('msg').innerHTML = ''
   if (row && (k === 'day' || k === 'opens' || k === 'closes' || k === 'sname')) row.querySelectorAll('.ferr').forEach((p) => { document.querySelector(`[aria-describedby="${p.id}"]`)?.removeAttribute('aria-invalid'); p.remove() })
   if (['phone', 'whatsapp', 'email'].includes(t.id) && t.value.trim() && $('phone').getAttribute('aria-invalid') && !$('phone').value.trim()) fieldError('phone', '')
+  if (['country', 'site_lang', 'is_company'].includes(t.id)) { legalUI() }
+  if (t.value.trim?.() && (t.id.startsWith('lg_') || ['is_company', 'complaints_book', 'street', 'city', 'email', 'vat_id', 'phone'].includes(t.id))) fieldError(t.id === 'city' ? 'street' : t.id, '')
+  if (['country', 'site_lang'].includes(t.id)) { countryUI(); waUI(); for (const id of ['vat_id', 'postal_code', 'province']) { fieldError(id, ''); check(id) } }
   if (['phone', 'whatsapp', 'wa_phone'].includes(t.id)) waUI()
   if (t.id === 'name' && t.value.trim()) fieldError('name', '')
   else if (t.getAttribute('aria-invalid')) check(t.id)
@@ -252,11 +308,11 @@ $('frame').addEventListener('load', () => $('frame').contentDocument?.addEventLi
   const a = e.target.closest('a'); if (!a) return
   e.preventDefault(); const h = a.getAttribute('href') || ''
   if (h.startsWith('#')) $('frame').contentDocument.getElementById(h.slice(1))?.scrollIntoView()
-  else if (/^(privacy|cookie)\//.test(h)) showLegal()
+  else if (/^(privacy|cookie|note-legali)\//.test(h)) showLegal()
 }))
 function showLegal() {
   if (!site) return goTo('name')
-  try { const f = renderSite({ ...site.s, editor_state: undefined }, { mode: 'preview', uiLang: lang }).files; const body = (h) => /<main id="main">([\s\S]*)<\/main>/.exec(h)[1]; $('legal').querySelector('iframe').srcdoc = f['privacy/index.html'].replace(/<div class="bar-m">.*?<\/div>/, '').replace('</main>', body(f['cookie/index.html']) + '</main>'); $('legal').showModal() } catch { goTo('name') }
+  try { const f = renderSite({ ...site.s, editor_state: undefined }, { mode: 'preview', uiLang: lang }).files; const body = (h) => /<main id="main">([\s\S]*)<\/main>/.exec(h)[1]; $('legal').querySelector('iframe').srcdoc = f['note-legali/index.html'].replace(/<div class="bar-m">.*?<\/div>/, '').replace('</main>', body(f['privacy/index.html']) + body(f['cookie/index.html']) + '</main>'); $('legal').showModal() } catch { goTo('name') }
 }
 document.addEventListener('click', (e) => {
   const k = e.target.dataset?.k, i = +e.target.closest('[data-i]')?.dataset.i
@@ -281,7 +337,7 @@ $('photos').addEventListener('change', async (e) => {
   e.target.value = ''; photosUI(); savePhotos(); refresh()
 })
 $('import').addEventListener('change', async (e) => {
-  try { const j = JSON.parse(await e.target.files[0].text()); if (!j.editor_state?.state) throw new Error(L('errFile')); if (st.photos.length && !confirm(L('confirmImport'))) { e.target.value = ''; return } for (const p of Object.keys(assets)) delete assets[p]; for (const u of Object.keys(urls)) { URL.revokeObjectURL(urls[u]); delete urls[u] } st = { ...blank(), ...j.editor_state.state, photos: [] }; savePhotos(); fill(); $('msg').innerHTML = `<p class="ok">${L('reopened')}</p>`; refresh() } catch (err) { $('msg').innerHTML = `<p class="err">${esc(err.message)}</p>` }
+  try { const j = JSON.parse(await e.target.files[0].text()); if (!j.editor_state?.state) throw new Error(L('errFile')); if (st.photos.length && !confirm(L('confirmImport'))) { e.target.value = ''; return } for (const p of Object.keys(assets)) delete assets[p]; for (const u of Object.keys(urls)) { URL.revokeObjectURL(urls[u]); delete urls[u] } st = restore(j.editor_state.state, true); savePhotos(); fill(); $('msg').innerHTML = `<p class="ok">${L('reopened')}</p>`; refresh() } catch (err) { $('msg').innerHTML = `<p class="err">${esc(err.message)}</p>` }
 })
 function doExport() {
   if (!site) { fieldError('name', L('needName')); return goTo('name') }
@@ -289,6 +345,8 @@ function doExport() {
   const half = halfRows()
   if (half.length) { for (const h of half) fieldError(h.id, `${h.msg[0].toUpperCase()}${h.msg.slice(1)}.`); return goTo(half[0].id) }
   if (noAlt().length) { const i = noAlt()[0]; fieldError('pa' + i, L('needAlt')); return goTo('pa' + i) }
+  const gaps = legalGaps()
+  if (gaps.length) { for (const [id] of gaps) fieldError(id, L('r_legal')); return goTo(gaps[0][0]) }
   try {
     const r = buildExport(site.s, { assets, baseUrl: st.base_url || undefined, lang })
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([r.zip], { type: 'application/zip' })); a.download = `${L('zipName')}-${site.s.slug}.zip`; document.body.append(a); a.click(); a.remove()

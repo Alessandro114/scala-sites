@@ -9,6 +9,7 @@ import http from 'node:http'
 import { execFileSync } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { auditHtml } from '../src/index.mjs'
+import { fillLegal } from './helpers/env.mjs'
 const T = process.env.SITEKIT_E2E ? test : test.skip
 const CHROME = process.env.SITEKIT_CHROME || path.join(os.homedir(), '.cache/ms-playwright/chromium-1217/chrome-linux64/chrome')
 const root = path.resolve(import.meta.dirname, '..')
@@ -35,6 +36,7 @@ T('compilazione: anteprima live, ore, servizi, foto con alt', async () => {
   await page.click('#add-hours'); await page.click('#add-service'); await page.fill('#sn0', 'Taglio donna'); await page.fill('#sp0', '30 €')
   await page.setInputFiles('#photos', path.join(import.meta.dirname, 'fixtures-foto.png'))
   await page.waitForSelector('#pa0'); await page.fill('#pa0', 'La sala del salone')
+  await fillLegal(page)
   await page.waitForTimeout(700)
   const html = await page.frameLocator('#frame').locator('html').innerHTML()
   assert.match(html, /Salone Prova/); assert.match(html, /Taglio donna/); assert.match(html, /La sala del salone/); assert.match(html, /ANTEPRIMA/); assert.match(html, /da verificare/)

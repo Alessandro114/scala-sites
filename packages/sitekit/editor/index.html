@@ -16,7 +16,7 @@
   <form id="form" autocomplete="off" novalidate>
     <h1 data-i18n="h1">Crea il tuo sito</h1>
     <p class="lead" data-i18n="intro">Compila solo ciò che è vero. Cosa non indichi (orari, prezzi, foto, recensioni) non viene inventato: la sezione resta nascosta.</p>
-    <p class="note" data-i18n="required"><strong>Obbligatori: il nome e almeno un contatto</strong> (telefono, WhatsApp o email). Tutto il resto è facoltativo.</p>
+    <p class="note" data-i18n="required"><strong>Per l’anteprima bastano il nome e un contatto</strong> (telefono, WhatsApp o email). Per scaricare servono anche i dati per le note legali.</p>
 
     <fieldset><legend data-i18n="legend1">1 di 7 · Che attività hai?</legend>
       <div class="field"><label for="template" data-i18n="templateLabel">Tipo di attività</label><select id="template"></select><p class="note" id="tpl-help"></p></div>
@@ -25,6 +25,7 @@
 
     <fieldset><legend data-i18n="legend2">2 di 7 · I tuoi dati</legend>
       <div class="field"><label for="name" data-i18n="name">Nome dell’attività (obbligatorio)</label><input id="name" maxlength="80" required></div>
+      <div class="field"><label for="country" data-i18n="country">Paese dell’attività</label><select id="country"></select></div>
       <div class="field"><label for="legal_name" data-i18n="legalName">Ragione sociale (per il piè di pagina e la privacy)</label><input id="legal_name" maxlength="120"></div>
       <div class="field"><label for="vat_id" data-i18n="vat">Partita IVA</label><input id="vat_id" maxlength="30" inputmode="text"></div>
       <div class="row"><div class="field"><label for="street" data-i18n="street">Via e numero</label><input id="street" maxlength="80"></div><div class="field s"><label for="postal_code" data-i18n="cap">CAP</label><input id="postal_code" maxlength="5" inputmode="numeric"></div></div>
@@ -34,6 +35,11 @@
       <p class="note" id="wa-hint" data-i18n="waHint" hidden>Se su questo numero usi WhatsApp, spunta la casella: senza, sul sito non compare il pulsante WhatsApp.</p>
       <div class="field"><label for="whatsapp" data-i18n="whatsapp">WhatsApp, se è un altro numero</label><input id="whatsapp" type="tel" maxlength="20"></div>
       <div class="field"><label for="email" data-i18n="email">Email</label><input id="email" type="email" maxlength="120"></div>
+      <h2 class="sub" data-i18n="legalData">Dati per le note legali</h2>
+      <p class="note" data-i18n="legalNote">La legge li chiede sul sito e cambiano secondo il paese. Quelli con * servono per scaricare.</p>
+      <div class="field"><label for="is_company" data-i18n="isCompany">Ditta individuale o società?</label><select id="is_company"><option value="" data-i18n="choose">Scegli…</option><option value="0" data-i18n="solo">Ditta individuale o libero professionista</option><option value="1" data-i18n="company">Società</option></select><p class="note" id="ei-hint" data-i18n="eiHint" hidden>In Francia il nome dell’impresa individuale deve contenere nome, cognome e «EI»: scrivilo nella ragione sociale.</p></div>
+      <div class="field" id="livro-field" hidden><label for="complaints_book" data-i18n="livro">L’attività è soggetta al Livro de Reclamações?</label><select id="complaints_book"><option value="" data-i18n="choose">Scegli…</option><option value="1" data-i18n="yes">Sì</option><option value="0" data-i18n="no">No</option></select></div>
+      <div id="legal-fields"></div>
       <div class="field"><label for="maps_url" data-i18n="mapsUrl">Link di Google Maps della tua scheda (facoltativo)</label><input id="maps_url" type="url" placeholder="Incolla il link" data-i18n-attr="placeholder:mapsPh"><p class="note" data-i18n="mapsNote">Leggiamo solo nome e posizione dal link che incolli: orari e recensioni non vengono presi da Google.</p></div>
       <div class="field"><label for="service_area" data-i18n="area">Zone in cui lavori (separate da virgola, facoltativo)</label><input id="service_area" maxlength="200"></div>
       <div class="field"><label for="free_text" data-i18n="freeText">Presentati in 2-3 frasi, con parole tue</label><textarea id="free_text" maxlength="1200"></textarea><p class="note" data-i18n="freeTextNote">Il testo resta tuo: non aggiungiamo anni di attività, premi o numeri che non scrivi tu.</p></div>
@@ -66,7 +72,7 @@
       <div id="review"></div>
       <div class="field"><label for="base_url" data-i18n="baseUrl">Indirizzo del tuo sito (es. https://www.tuodominio.it)</label><input id="base_url" type="url" placeholder="https://"></div>
       <div class="chk"><input type="checkbox" id="confirm_all"><label for="confirm_all" data-i18n="confirmAll">Ho controllato tutti i contenuti: orari, prezzi, indirizzo, telefono e privacy sono giusti e le foto sono mie.</label></div>
-      <p><button type="button" class="linkbtn" id="show-privacy" data-i18n="showPrivacy">Leggi la privacy e i cookie del tuo sito</button></p>
+      <p><button type="button" class="linkbtn" id="show-privacy" data-i18n="showPrivacy">Leggi note legali, privacy e cookie del tuo sito</button></p>
       <div class="btns"><button type="button" class="btn btn-primary" id="export" data-i18n="exportBtn">Scarica il sito (ZIP)</button><button type="button" class="btn btn-secondary" id="open-preview" data-i18n="openPreview">Apri anteprima a tutto schermo</button></div>
       <div id="msg" role="status" aria-live="polite"></div>
       <div class="field"><input class="file" id="import" type="file" accept="application/json"><label class="btn btn-secondary" for="import" data-i18n="importBtn">Riapri un sito già scaricato (site.json)</label><p class="note" data-i18n="importNote">Estrai lo ZIP scaricato e scegli il file site.json.</p></div>
@@ -76,7 +82,7 @@
   <aside class="preview" aria-label="Anteprima" data-i18n-attr="aria-label:preview"><h2 data-i18n="preview">Anteprima</h2><p class="warn" id="stale" role="status" hidden></p><p class="note" data-i18n="previewNote">È la tua anteprima privata: non è pubblicata e non è indicizzata.</p><iframe id="frame" title="Anteprima del sito" data-i18n-attr="title:previewFrame" sandbox="allow-same-origin"></iframe></aside>
 </main>
 <nav class="switch" aria-label="Modulo o anteprima" data-i18n-attr="aria-label:switchNav"><button type="button" id="tab-form" aria-pressed="true" data-i18n="tabForm">Modifica</button><button type="button" id="tab-preview" aria-pressed="false" data-i18n="preview">Anteprima</button></nav>
-<dialog id="legal" aria-label="Privacy e cookie" data-i18n-attr="aria-label:legalDialog"><form method="dialog" class="dhead"><strong data-i18n="legalTitle">Privacy e cookie del tuo sito</strong><button class="btn btn-secondary" data-i18n="close">Chiudi</button></form><iframe title="Privacy e cookie del tuo sito" data-i18n-attr="title:legalTitle" sandbox="allow-same-origin"></iframe></dialog>
+<dialog id="legal" aria-label="Note legali, privacy e cookie" data-i18n-attr="aria-label:legalDialog"><form method="dialog" class="dhead"><strong data-i18n="legalTitle">Note legali, privacy e cookie del tuo sito</strong><button class="btn btn-secondary" data-i18n="close">Chiudi</button></form><iframe title="Note legali, privacy e cookie del tuo sito" data-i18n-attr="title:legalTitle" sandbox="allow-same-origin"></iframe></dialog>
 <script type="module" src="app.mjs"></script>
 </body>
 </html>
