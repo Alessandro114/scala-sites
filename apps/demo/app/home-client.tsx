@@ -8,6 +8,16 @@ import { useLang } from './components/lang-provider'
 import { LangSwitcher } from './components/lang-switcher'
 import { EcosystemBar } from './components/ecosystem-bar'
 
+// Testo alternativo della foto in testa (giro7/web/NOTE.md).
+const HERO_ALT: Record<string, string> = {
+  en: 'Hands on a laptop in a bakery, showing the S.C.A.L.A. Sites website templates',
+  it: 'Mani su un portatile in un panificio, con i modelli di sito di S.C.A.L.A. Sites',
+  es: 'Manos sobre un portátil en una panadería, con las plantillas web de S.C.A.L.A. Sites',
+  pt: 'Mãos num portátil numa padaria, com os modelos de site do S.C.A.L.A. Sites',
+  de: 'Hände an einem Laptop in einer Bäckerei mit den Website-Vorlagen von S.C.A.L.A. Sites',
+  fr: 'Des mains sur un ordinateur portable dans une boulangerie, affichant les modèles de site S.C.A.L.A. Sites',
+}
+
 
 export default function HomeClient() {
   const { lang, t } = useLang()
@@ -54,11 +64,27 @@ export default function HomeClient() {
             <span className="block" style={{ color: '#D4AF37' }}>{t('hero.title2')}</span>
           </h1>
           <p className="text-base sm:text-lg mb-2" style={{ color: '#CBD5E1', lineHeight: 1.7 }}>{t('hero.sub')}</p>
+          <div className="flex flex-wrap justify-center gap-3 mt-5">
+            <a href="#demo" className="inline-flex min-h-[44px] items-center px-6 py-3 rounded-xl text-sm font-semibold"
+              style={{ background: '#D4AF37', color: '#0B1120' }}>
+              {t('card.view')}
+            </a>
+            <a href="https://github.com/Alessandro114/scala-sites" target="_blank" rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center px-6 py-3 rounded-xl text-sm font-semibold text-white"
+              style={{ border: '1px solid #64748b' }}>
+              {t('gallery.all')}
+            </a>
+          </div>
         </div>
+        <picture className="block max-w-4xl mx-auto mt-6">
+          <source media="(max-width: 639px)" srcSet={`/hero/sites-hero-mobile-${lang}.webp`} width={800} height={720} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`/hero/sites-hero-${lang}.webp`} alt={HERO_ALT[lang] ?? HERO_ALT.en} width={1280} height={720} className="w-full h-auto rounded-2xl" />
+        </picture>
       </header>
 
       {/* ── GRID ── */}
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-4">
+      <main id="demo" className="scroll-mt-20 max-w-6xl mx-auto px-4 sm:px-6 py-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 justify-center">
           {featured.map((v, i) => (
             <Link
