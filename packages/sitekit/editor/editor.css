@@ -65,3 +65,4 @@ legend{float:left;width:100%;padding:0;margin:0 0 var(--s-4)}legend+*{clear:both
 /* etichette che vanno su due righe: servono margine sopra e sotto */
 .btn,.switch button,.jump button,.field input.file+label.btn{padding-top:8px;padding-bottom:8px;line-height:1.3}
 h2.sub{font-size:var(--fs-lg);margin:var(--s-5) 0 var(--s-2)}
+@media(max-width:420px){.bar .wrap{gap:4px 10px}.langsel{gap:6px}.langsel label{font-size:.875rem}.langsel select{padding:0 4px}.bar .wrap>strong{padding-top:4px}}
