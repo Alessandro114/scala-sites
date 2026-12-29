@@ -1,5 +1,7 @@
 // 10 template iniziali = 10 configurazioni di partenza (sezioni, tema, tipo schema.org, domande da fare all'utente), NON 10 pagine.
 // Scelti senza volumi di ricerca (Ahrefs: "Insufficient plan", verificato 25/10/2026): criteri in SITES-MVP-ARCHITETTURA-OTT25-2026.md §2.
+import { TEMPLATE_TEXT } from '/editor/sitekit/templates-i18n.mjs'
+
 export const TEMPLATES = [
   { id: 'ristorante', label: 'Ristorante, pizzeria, bar', noun: 'Ristorante', schemaTypes: ['Restaurant', 'CafeOrCoffeeShop', 'BarOrPub', 'Bakery'], regulated: 'none', theme: 'terracotta', cta: 'whatsapp', servicesTitle: 'Menu', sections: ['hero', 'about', 'services', 'hours', 'gallery', 'faq', 'contact', 'request'], ask: ['piatti o prodotti principali (con prezzo solo se vuoi mostrarlo)', 'orari e giorno di chiusura', 'prenotazione: telefono o WhatsApp', 'foto dei tuoi piatti e del locale'], risk: 'menu e prezzi inventati' },
   { id: 'parrucchiere', label: 'Parrucchiere, barbiere, estetista', noun: 'Salone', schemaTypes: ['HairSalon', 'BeautySalon', 'BarberShop'], regulated: 'none', theme: 'sabbia', cta: 'whatsapp', servicesTitle: 'Servizi', sections: ['hero', 'about', 'services', 'hours', 'gallery', 'faq', 'contact', 'request'], ask: ['servizi con eventuale listino', 'orari', 'come si prenota (WhatsApp, telefono)', 'foto dei tuoi lavori'], risk: 'foto di terzi' },
@@ -12,4 +14,8 @@ export const TEMPLATES = [
   { id: 'palestra', label: 'Palestra, yoga, personal trainer', noun: 'Palestra', schemaTypes: ['GymOrFitnessClub', 'SportsActivityLocation'], regulated: 'none', theme: 'grafite', cta: 'whatsapp', servicesTitle: 'Corsi e servizi', sections: ['hero', 'about', 'services', 'hours', 'gallery', 'faq', 'contact', 'request'], ask: ['corsi e orari', 'prova gratuita (solo se la fai)', 'abbonamenti: mostra i prezzi solo se vuoi', 'foto della sala'], risk: 'prezzi e abbonamenti inventati' },
   { id: 'negozio', label: 'Negozio locale (vetrina + WhatsApp)', noun: 'Negozio', schemaTypes: ['Store', 'ClothingStore', 'Florist'], regulated: 'none', theme: 'sabbia', cta: 'whatsapp', servicesTitle: 'Cosa trovi da noi', sections: ['hero', 'about', 'services', 'hours', 'gallery', 'faq', 'contact', 'request'], ask: ['categorie di prodotti', 'orari', 'WhatsApp per info e ordini', 'foto del negozio'], risk: 'scope creep verso l’e-commerce: fuori dall’MVP' },
 ]
-export const getTemplate = (id) => TEMPLATES.find((t) => t.id === id)
+// lang !== 'it': etichetta, nome, titolo servizi e domande tradotti; il resto (tema, schema, sezioni) e' identico.
+export function getTemplate(id, lang = 'it') {
+  const t = TEMPLATES.find((x) => x.id === id), tx = t && TEMPLATE_TEXT[lang]?.[id]
+  return tx ? { ...t, label: tx[0], noun: tx[1], servicesTitle: tx[2], ask: tx[3] } : t
+}

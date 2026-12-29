@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { CONTACT_ID, validateLead, truncateIp, buildLeadStatements, CONSENT_VERSION, previewToken, verifyPreviewToken, newPreviewNonce, checkQuota, QUOTA } from '../src/index.mjs'
+import { purgeExpiredLeadEvents, CONTACT_ID, validateLead, truncateIp, buildLeadStatements, CONSENT_VERSION, previewToken, verifyPreviewToken, newPreviewNonce, checkQuota, QUOTA } from '../src/index.mjs'
 const ok = { name: 'Mario', phone: '333 1234567', message: 'Ciao', consent: '1', consent_version: CONSENT_VERSION }
 test('lead: consenso obbligatorio, versione nota, almeno un recapito, honeypot', () => {
   assert.equal(validateLead(ok, { businessName: 'Bar' }).ok, true)
@@ -34,4 +34,13 @@ test('quote', () => {
 test('sentinella contatto: un testo "$contact.id" scritto dall\u2019utente resta testo', () => {
   const v = validateLead({ ...ok, message: '$contact.id' }, { businessName: 'B' }); const st = buildLeadStatements({ tenantId: 'T', ownerUserId: 'U', siteId: 'S', siteSlug: 'x', v, ip: '1.2.3.4' })
   assert.ok(st[1].values.includes('$contact.id')); assert.ok(!st[1].values.includes(CONTACT_ID)); assert.ok(st[2].values.includes(CONTACT_ID))
+})
+
+const fake = (rows, fail) => { const log = []; return { log, query: async (text, values) => { log.push([text, values]); if (fail && text.startsWith('DELETE')) throw new Error('boom'); return { rows: text.startsWith('DELETE') ? rows : [] } } } }
+test('cancellazione: solo site_lead_events scaduti, in transazione, restituisce i contatti senza toccarli', async () => {
+  const c = fake([{ contact_id: 'a' }, { contact_id: 'a' }, { contact_id: null }]), now = new Date('2029-02-01T00:00:00Z')
+  assert.deepEqual(await purgeExpiredLeadEvents(c, { now }), { deleted: 3, contactIds: ['a'] })
+  assert.deepEqual(c.log.map((x) => x[0].split(' ')[0]), ['BEGIN', 'DELETE', 'COMMIT']); assert.ok(!c.log.some((x) => /crm_contacts|consent_history/.test(x[0])))
+  const t = fake([]); await purgeExpiredLeadEvents(t, { tenantId: 'T', now }); assert.match(t.log[2][0], /AND tenant_id = \$2/); assert.deepEqual(t.log[2][1], [now.toISOString(), 'T'])
+  const bad = fake([], true); await assert.rejects(purgeExpiredLeadEvents(bad, { now })); assert.equal(bad.log.at(-1)[0], 'ROLLBACK')
 })

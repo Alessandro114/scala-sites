@@ -16,6 +16,17 @@ node bin/sitekit.mjs preview ./out/ristorante 8101  # anteprima locale, X-Robots
 
 I test E2E richiedono Chromium (`SITEKIT_CHROME`), `playwright-core` (`SITEKIT_PW_PKG`) e `pg` (`SITEKIT_PG_PKG`) installati fuori dal repo: il pacchetto non ha dipendenze.
 
+## Conservazione delle richieste dal modulo (modulo NON attivo)
+Il testo legale in uso (`src/legal-paesi.mjs`) promette: richieste e prove di consenso conservate 24 mesi dall'invio, poi cancellate. `src/lead.mjs` mette la scadenza su ogni richiesta e `purgeExpiredLeadEvents(client, { tenantId?, now? })` cancella le righe scadute di `site_lead_events`, restituendo i `contactIds` coinvolti.
+
+Prima di attivare il modulo serve ancora:
+1. **Chi lancia la cancellazione e quando**: un job giornaliero nel backend (cron), con il ruolo proprietario della tabella oppure un `tenantId` alla volta (un ruolo soggetto a RLS senza tenant cancella 0 righe in silenzio). Registrare `deleted`; allarme se il job non gira.
+2. **Contatti CRM**: il job non li tocca. Ogni richiesta crea un contatto (`source='site_form'`) che, con `notes` (il messaggio), resta dopo la cancellazione dell'evento. Decidere col titolare: per i `contactIds` restituiti senza altre richieste o rapporti successivi, cancellare o anonimizzare contatto e messaggio; chi è diventato cliente ha un'altra base giuridica e resta.
+3. **Prove di consenso in `consent_history`**: stesso periodo secondo il testo; oggi nessun codice le cancella.
+
+## Note legali per paese
+`src/legal-paesi.mjs` (copia senza modifiche del file della chat legale) genera l'informativa e la pagina `note-legali/`. `missingFields(site)` non vuoto = il sito non si scarica.
+
 ## Editor self-service (modello "esporta e pubblica sul tuo dominio")
 ```bash
 node bin/sitekit.mjs editor 8110      # http://127.0.0.1:8110/editor/ — tutto nel browser, nessun dato inviato

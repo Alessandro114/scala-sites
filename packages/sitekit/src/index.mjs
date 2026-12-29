@@ -1,3 +1,5 @@
+export * from './countries.mjs'
+export { fieldsFor, missingFields, noticeHtml, privacyHtml, FIELD_ORDER, AUTHORITY } from './legal-paesi.mjs'
 export * from './schema.mjs'
 export * from './theme.mjs'
 export * from './render.mjs'

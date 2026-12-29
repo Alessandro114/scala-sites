@@ -70,4 +70,16 @@ export async function runLeadStatements(client, statements) {
     await client.query('COMMIT'); return { contactId }
   } catch (e) { await client.query('ROLLBACK'); throw e }
 }
+// Cancella le richieste scadute. Restituisce quante e i contatti CRM a cui erano legate (i contatti NON si toccano: vedi README).
+// Con RLS attiva: o il ruolo e' il proprietario della tabella (nessun tenantId), oppure si passa un tenantId alla volta;
+// un ruolo soggetto a RLS senza tenantId cancella 0 righe senza errori.
+export async function purgeExpiredLeadEvents(client, { tenantId, now = new Date() } = {}) {
+  await client.query('BEGIN')
+  try {
+    if (tenantId) await client.query(`SELECT set_config('app.current_tenant', $1, true)`, [tenantId])
+    const r = await client.query(`DELETE FROM site_lead_events WHERE retention_until <= $1${tenantId ? ' AND tenant_id = $2' : ''} RETURNING contact_id`, tenantId ? [now.toISOString(), tenantId] : [now.toISOString()])
+    await client.query('COMMIT')
+    return { deleted: r.rows.length, contactIds: [...new Set(r.rows.map((x) => x.contact_id).filter(Boolean))] }
+  } catch (e) { await client.query('ROLLBACK'); throw e }
+}
 export { QUOTA }

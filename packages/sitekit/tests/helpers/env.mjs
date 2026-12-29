@@ -28,10 +28,10 @@ export function serve(rootDir, { editorHeaders = false, post } = {}) {
 }
 
 // Chromium headless LOCALE. Ogni richiesta non locale viene abortita e registrata: i test falliscono se ce n'e' anche una.
-export async function launch({ width = 390, height = 844 } = {}) {
+export async function launch({ width = 390, height = 844, locale = 'it-IT' } = {}) {
   const { chromium } = createRequire(process.env.SITEKIT_PW_PKG || path.join(os.homedir(), 'scala-vetrina/package.json'))('playwright-core')
   const browser = await chromium.launch({ executablePath: CHROME, args: ['--no-sandbox'] })
-  const ctx = await browser.newContext({ viewport: { width, height }, acceptDownloads: true, isMobile: width < 700 })
+  const ctx = await browser.newContext({ viewport: { width, height }, acceptDownloads: true, isMobile: width < 700, locale })
   const log = { external: [], errors: [] }
   await ctx.route('**/*', (r) => { const u = r.request().url(); if (!/^(http:\/\/127\.0\.0\.1|blob:|data:|about:)/.test(u)) { log.external.push(u); return r.abort() } r.continue() })
   const page = await ctx.newPage()
@@ -55,3 +55,11 @@ export function startPg() {
   return { url: `postgres://postgres@127.0.0.1:${port}/postgres`, stop: () => { spawnSync(`${bin}/pg_ctl`, ['-D', dir, '-m', 'immediate', 'stop'], { stdio: 'ignore' }); fs.rmSync(dir, { recursive: true, force: true }) } }
 }
 export const pgClient = (url) => new (createRequire(process.env.SITEKIT_PG_PKG || path.join(os.homedir(), 'scala-backend/package.json'))('pg').Client)({ connectionString: url })
+
+// Compila i dati delle note legali con valori di prova, per poter scaricare.
+export async function fillLegal(page) {
+  if (await page.inputValue('#is_company') === '') await page.selectOption('#is_company', '0')
+  if (await page.locator('#complaints_book').isVisible()) await page.selectOption('#complaints_book', '0')
+  for (const [id, v] of [['email', 'prova@esempio.invalid'], ['street', 'Test 1'], ['city', 'Test'], ['vat_id', '00000000000']]) if (!await page.inputValue('#' + id)) await page.fill('#' + id, v)
+  for (const el of await page.locator('#legal-fields input').all()) if (!await el.inputValue()) await el.fill('Test')
+}

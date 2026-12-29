@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
-import { E2E, ROOT, PUBLIC, HEADERS, serve, launch, unzip, tmp } from './helpers/env.mjs'
+import { E2E, ROOT, PUBLIC, HEADERS, serve, launch, unzip, tmp, fillLegal } from './helpers/env.mjs'
 import { TEMPLATES } from '../src/templates.mjs'
 import { auditHtml } from '../src/guard.mjs'
 const T = E2E ? test : test.skip
@@ -37,11 +37,11 @@ for (const t of TEMPLATES) {
     await p.fill('#name', `Attivita Prova ${t.id}`); await p.fill('#street', 'Via Prova 1'); await p.fill('#postal_code', '10100'); await p.fill('#city', 'Torino'); await p.fill('#province', 'to')
     await p.fill('#phone', '+39 333 0000000'); await p.fill('#email', 'info@prova.invalid'); await p.fill('#free_text', 'Testo di prova scritto dal titolare.')
     await p.click('#add-hours'); await p.click('#add-service'); await p.fill('#sn0', 'Voce di prova')
-    await p.waitForTimeout(500)
+    await fillLegal(p); await p.waitForTimeout(500)
     const [d] = await Promise.all([p.waitForEvent('download'), p.click('#export')]); const z = path.join(dir, `${t.id}.zip`); await d.saveAs(z)
     const out = unzip(z, path.join(dir, t.id))
-    for (const f of ['index.html', 'privacy/index.html', 'cookie/index.html', 'robots.txt', '_headers', 'LEGGIMI-PUBBLICA.txt', 'site.json']) assert.ok(fs.existsSync(path.join(out, f)), f)
-    for (const f of ['index.html', 'privacy/index.html', 'cookie/index.html']) { const a = auditHtml(fs.readFileSync(path.join(out, f), 'utf8'), { page: f }); assert.deepEqual(a.issues.filter((i) => i.sev === 'error'), [], `${t.id} ${f}`) }
+    for (const f of ['index.html', 'note-legali/index.html', 'privacy/index.html', 'cookie/index.html', 'robots.txt', '_headers', 'LEGGIMI-PUBBLICA.txt', 'site.json']) assert.ok(fs.existsSync(path.join(out, f)), f)
+    for (const f of ['index.html', 'note-legali/index.html', 'privacy/index.html', 'cookie/index.html']) { const a = auditHtml(fs.readFileSync(path.join(out, f), 'utf8'), { page: f }); assert.deepEqual(a.issues.filter((i) => i.sev === 'error'), [], `${t.id} ${f}`) }
     const html = fs.readFileSync(path.join(out, 'index.html'), 'utf8'); assert.match(html, /noindex,nofollow/); assert.ok(!/ANTEPRIMA|class="tbv"/.test(html))
     const E = await serve(out)
     for (const [w, h] of [[390, 844], [1280, 800]]) {

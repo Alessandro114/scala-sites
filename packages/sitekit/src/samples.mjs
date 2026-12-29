@@ -1,5 +1,6 @@
 // Siti di ESEMPIO, tutti fittizi (nomi, numeri 0000, indirizzi inventati): servono a test, anteprime e screenshot. Nessun dato di clienti reali.
 import { draftSite } from './draft.mjs'
+import { SAMPLE_TEXT } from './samples-i18n.mjs'
 const H = (days, opens, closes) => ({ days, opens, closes })
 const week = [H(['lun', 'mar', 'mer', 'gio', 'ven'], '09:00', '18:00')]
 const addr = (street, cap, city, pr) => ({ street, postal_code: cap, city, province: pr, country: 'IT' })
@@ -16,10 +17,14 @@ const FACTS = {
   palestra: { ...base, name: 'Palestra Esempio', address: addr('Via Sport 7', '35121', 'Padova', 'PD'), hours: [H(['lun', 'mar', 'mer', 'gio', 'ven'], '07:00', '21:30'), H(['sab'], '09:00', '13:00')], free_text: 'Sala pesi e corsi di gruppo.', services: [{ name: 'Sala pesi' }, { name: 'Corsi di gruppo' }, { name: 'Personal training' }] },
   negozio: { ...base, name: 'Negozio Esempio', address: addr('Via Mercato 4', '80133', 'Napoli', 'NA'), hours: [H(['lun', 'mar', 'mer', 'gio', 'ven', 'sab'], '09:00', '13:00'), H(['lun', 'mar', 'mer', 'gio', 'ven', 'sab'], '16:00', '19:30')], free_text: 'Articoli per la casa e idee regalo. Per sapere se abbiamo un prodotto, scrivici su WhatsApp.', services: [{ name: 'Articoli per la casa' }, { name: 'Idee regalo' }] },
 }
-export const SAMPLES = await Promise.all(Object.entries(FACTS).map(async ([id, facts], n) => {
-  const { site } = await draftSite({ facts, templateId: id, id: `esempio-${id}` })
+// lang !== 'it': stessi esempi con nomi, presentazione e voci tradotti (prezzi, orari e indirizzi identici).
+export const buildSamples = (lang = 'it') => Promise.all(Object.entries(FACTS).map(async ([id, base_], n) => {
+  const tx = SAMPLE_TEXT[lang], facts = tx ? { ...base_, name: tx[id][0], free_text: tx[id][1], services: base_.services.map((x, j) => ({ ...(x.price ? { price: x.price } : {}), name: tx[id][2][j][0], ...(tx[id][2][j][1] ? { description: tx[id][2][j][1] } : {}) })) } : base_
+  const { site } = await draftSite({ facts, templateId: id, id: `esempio-${id}`, lang })
   site.slug = `esempio-${id}`
-  if (id === 'associazione') site.sections.splice(2, 0, { id: 'event', type: 'event', title: 'Prossimo incontro', starts_at: '2026-12-04T20:45:00+01:00', place: 'Sala civica, Piazza Centrale 2', text: 'Ingresso libero.' })
-  if (id === 'freelance') site.sections.splice(4, 0, { id: 'links', type: 'links', title: 'Link utili', items: [{ label: 'Profilo Facebook', url: 'https://www.facebook.com/esempio' }] })
+  const [evTitle, evPlace, evText] = tx?.event || ['Prossimo incontro', 'Sala civica, Piazza Centrale 2', 'Ingresso libero.'], [lnTitle, lnLabel] = tx?.link || ['Link utili', 'Profilo Facebook']
+  if (id === 'associazione') site.sections.splice(2, 0, { id: 'event', type: 'event', title: evTitle, starts_at: '2026-12-04T20:45:00+01:00', place: evPlace, text: evText })
+  if (id === 'freelance') site.sections.splice(4, 0, { id: 'links', type: 'links', title: lnTitle, items: [{ label: lnLabel, url: 'https://www.facebook.com/esempio' }] })
   return site
 }))
+export const SAMPLES = await buildSamples()
