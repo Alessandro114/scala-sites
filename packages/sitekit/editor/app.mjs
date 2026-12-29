@@ -1,3 +1,4 @@
+import { resolveTheme } from '../src/theme.mjs'
 // Editor nel browser: nessun backend, nessun invio di dati. Stato -> draftSite -> renderSite -> iframe; esporta lo ZIP.
 import { TEMPLATES, getTemplate } from '../src/templates.mjs'
 import { draftSite } from '../src/draft.mjs'
@@ -52,7 +53,11 @@ function legalGaps() {
 }
 function legalUI() {
   const f = legalFields(), names = legalLabels()
-  $('legal-fields').innerHTML = extraKeys().map((k) => `<div class="field"><label for="lg_${k}">${esc(names[k])}${f.required.includes(k) ? ' *' : ''}</label><input id="lg_${k}" maxlength="200" value="${esc(st.legal[k] || '')}"></div>`).join('')
+  const box = (k) => `<div class="field"><label for="lg_${k}">${esc(names[k])}${f.required.includes(k) ? ' *' : ''}</label><input id="lg_${k}" maxlength="200" value="${esc(st.legal[k] || '')}"></div>`
+  // i facoltativi stanno richiusi (aperti se gia' compilati o se lo erano)
+  const req = extraKeys().filter((k) => f.required.includes(k)), opt = extraKeys().filter((k) => !f.required.includes(k))
+  const open = $('legal-fields').querySelector('details')?.open || opt.some((k) => st.legal[k])
+  $('legal-fields').innerHTML = req.map(box).join('') + (opt.length ? `<details class="help"${open ? ' open' : ''}><summary>${L('moreLegal').replace('{0}', opt.length)}</summary>${opt.map(box).join('')}</details>` : '')
   $('is_company').value = st.is_company; $('complaints_book').value = st.complaints_book
   $('livro-field').hidden = country() !== 'PT'
   $('ei-hint').hidden = !(country() === 'FR' && st.is_company === '0')
@@ -173,6 +178,7 @@ function renderReview(err) {
   if (err) out.push(`<p class="err">${L('toFix')}</p><ul>${(err.errors || [{ path: '', msg: err.message }]).map((e) => `<li>${e.path ? jump(e.path) + ': ' : ''}${esc(e.msg)}</li>`).join('')}</ul>`)
   const flags = site.s.compliance.flags
   if (flags.length && !st.confirm_all) out.push(`<p>${L('lastCheck')}</p><ul>${flags.map((p) => `<li>${jump(p)}: “${esc(value(p).slice(0, 80))}”</li>`).join('')}</ul>`)
+  if (!st.free_text.trim() && !st.services.some((s) => s.name.trim())) out.push(`<p class="warn">${L('thinSite')}</p>`)
   const notes = site.notes.filter((n) => n !== msg(lang, 'noteReviews'))
   if (notes.length) out.push(`<p><strong>${L('missing')}</strong></p><ul>${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>`)
   const p = prepareExport(site.s, { assets, baseUrl: st.base_url || undefined, lang })
@@ -233,7 +239,13 @@ function fill() {
 }
 // numero fisso non spuntato (anche salvataggi vecchi): lo diciamo, non presumiamo
 const waUI = () => { $('wa_phone').checked = hasWa(); $('wa-hint').hidden = !st.phone.trim() || hasWa() || !!st.whatsapp.trim() }
-const help = () => { const t = getTemplate(st.template, lang); $('tpl-help').textContent = t ? L('willAsk', t.ask.join('; ')) : ''; $('services-legend').firstChild.textContent = L('legend4', t.servicesTitle) + ' '; steps() }
+// scelta a colpo d'occhio: un bozzetto coi colori di ogni tipo di attivita'
+function tplCards() {
+  // bozzetto del sito che si ottiene: nome, pulsante nel colore del tema e la struttura tipica del settore
+  const KIND = { ristorante: 'price', parrucchiere: 'price', artigiano: 'list', 'studio-professionale': 'text', 'studio-medico': 'hours', bnb: 'rooms', freelance: 'links', associazione: 'event', palestra: 'hours', negozio: 'rooms' }
+  $('tpl-cards').innerHTML = [...$('template').options].map((o) => { const t = getTemplate(o.value, lang), c = resolveTheme(t.theme), k = KIND[o.value] || 'list', box = `<u style="background:${c.surface};border-color:${c.border}"></u>`; return `<button type="button" data-tpl="${o.value}" aria-pressed="${o.value === st.template}"><span class="mock" aria-hidden="true" style="background:${c.bg};color:${c.fg}"><span class="m-top" style="background:${c.surface}"><b>${esc(t.noun)}</b><i style="background:${c.muted}"></i></span><em style="background:${c.accent}"></em><span class="m-h">${esc(t.servicesTitle)}</span><span class="k k-${k}" style="color:${c.accent}">${box.repeat(k === 'rooms' ? 4 : 3)}</span></span><span>${esc(o.textContent)}</span></button>` }).join('')
+}
+const help = () => { tplCards(); const t = getTemplate(st.template, lang); $('tpl-help').textContent = t ? L('willAsk', t.ask.join('; ')) : ''; $('services-legend').firstChild.textContent = L('legend4', t.servicesTitle) + ' '; steps() }
 const stepNames = () => [L('st_business'), L('st_data'), L('st_hours'), getTemplate(st.template, lang).servicesTitle, L('st_photos'), L('st_look'), L('st_download')]
 const siteLangUI = () => { $('site_lang').innerHTML = siteLangs().map((l) => `<option value="${l}" lang="${l}">${LOCALES[l].name}</option>`).join(''); $('site_lang').value = siteLang() }
 // campi che cambiano col paese: nome del numero IVA, CAP, provincia, esempio di prefisso
@@ -319,6 +331,8 @@ function showLegal() {
 }
 document.addEventListener('click', (e) => {
   const k = e.target.dataset?.k, i = +e.target.closest('[data-i]')?.dataset.i
+  const tpl = e.target.closest('[data-tpl]')
+  if (tpl) { $('template').value = tpl.dataset.tpl; return void $('template').dispatchEvent(new Event('input', { bubbles: true })) }
   if (e.target.dataset?.step) return void document.querySelectorAll('#form fieldset')[+e.target.dataset.step].scrollIntoView()
   if (e.target.dataset?.goto) return goTo(e.target.dataset.goto)
   if (e.target.id === 'tab-form' || e.target.id === 'tab-preview') return show(e.target.id === 'tab-preview')
@@ -342,7 +356,9 @@ $('photos').addEventListener('change', async (e) => {
 $('import').addEventListener('change', async (e) => {
   try { const j = JSON.parse(await e.target.files[0].text()); if (!j.editor_state?.state) throw new Error(L('errFile')); if (st.photos.length && !confirm(L('confirmImport'))) { e.target.value = ''; return } for (const p of Object.keys(assets)) delete assets[p]; for (const u of Object.keys(urls)) { URL.revokeObjectURL(urls[u]); delete urls[u] } st = restore(j.editor_state.state, true); savePhotos(); fill(); $('msg').innerHTML = `<p class="ok">${L('reopened')}</p>`; refresh() } catch (err) { $('msg').innerHTML = `<p class="err">${esc(err.message)}</p>` }
 })
-function doExport() {
+async function doExport() {
+  // lo ZIP nasce da quello che e' scritto adesso, non dall'anteprima di 250 ms fa
+  clearTimeout(timer); save(); await build(); renderReview(renderPreview())
   if (!site) { fieldError('name', L('needName')); return goTo('name') }
   if (noContact()) { fieldError('phone', L('needContact')); return goTo('phone') }
   const half = halfRows()
