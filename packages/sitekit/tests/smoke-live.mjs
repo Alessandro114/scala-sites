@@ -11,7 +11,7 @@ ck(idx.r.status === 200, `/editor 200 (${idx.r.status})`)
 ck(/noindex/.test(idx.r.headers.get('x-robots-tag') || ''), 'X-Robots-Tag noindex')
 const csp = idx.r.headers.get('content-security-policy') || ''
 ck(/default-src 'none'/.test(csp) && !/https?:|\*/.test(csp), 'CSP presente e senza terze parti')
-ck(/<title>Crea il tuo sito/.test(idx.t), 'titolo della pagina')
+ck(/<title[^>]*>Crea il tuo sito/.test(idx.t), 'titolo della pagina')
 ck(/id="template"/.test(idx.t) && /id="export"/.test(idx.t), 'form e pulsante di export presenti')
 const mods = new Set(['/editor/app.mjs']); const seen = new Set()
 while (mods.size) { const m = [...mods][0]; mods.delete(m); if (seen.has(m)) continue; seen.add(m); const f = await get(m); ck(f.r.status === 200 && /javascript/.test(f.r.headers.get('content-type') || ''), `${m} 200 javascript`); for (const x of f.t.matchAll(/from '(\/editor\/[^']+\.mjs)'/g)) mods.add(x[1]); ck(!/node:/.test(f.t), `${m} senza node:`) }
