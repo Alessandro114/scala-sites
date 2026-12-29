@@ -53,5 +53,6 @@ fieldset>.btn{margin-bottom:var(--s-3)}.field>.note,#wa-hint{margin:var(--s-2) 0
 @media(min-width:1000px){#jump-export{display:none}}
 .dhead{padding:var(--s-3) var(--s-3) 0}
 .langsel{display:flex;align-items:center;gap:8px;margin-left:auto;padding:4px 0}.langsel label{font-weight:600}.langsel select{min-height:var(--tap);border:1px solid var(--fg-muted);border-radius:var(--r-md);background:var(--surface-2);color:var(--fg);font:inherit;padding:0 10px}
+@media(max-width:600px){.bar .note{order:3;flex-basis:100%;padding-bottom:6px}}
 #chips{flex-wrap:wrap}.field input.file+label.btn,.btns .btn,.switch button{height:auto;white-space:normal;text-align:center}
 @media(max-width:559px){label.inline{white-space:normal}}

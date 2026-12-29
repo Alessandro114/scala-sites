@@ -41,7 +41,7 @@ export const SAMPLE_TEXT = {
   },
   de: {
     ristorante: ['Trattoria Beispiel', 'Hausgemachte Küche mit Produkten der Saison. Am Wochenende empfiehlt sich eine Reservierung.', [['Tagliatelle mit Ragù'], ['Wurst- und Käseplatte', 'Auswahl des Tages.'], ['Hausgemachte Desserts']]],
-    parrucchiere: ['Salon Beispiel', 'Schnitt, Farbe und Pflege. Nur mit Termin: Schreiben Sie uns per WhatsApp.', [['Damenschnitt'], ['Herrenschnitt'], ['Farbe und Strähnen']]],
+    parrucchiere: ['Salon Beispiel', 'Schnitt, Farbe und Pflege. Termine nach Vereinbarung: Schreiben Sie uns per WhatsApp.', [['Damenschnitt'], ['Herrenschnitt'], ['Farbe und Strähnen']]],
     artigiano: ['Sanitär Beispiel', 'Reparaturen und Installationen im Sanitärbereich für Haus und Wohnanlage.', [['Leckreparatur'], ['Einbau von Heizkesseln und Boilern'], ['Austausch von Sanitärobjekten']]],
     'studio-professionale': ['Kanzlei Beispiel', 'Unterstützung für Familien und kleine Unternehmen. Im ersten Kontakt klären wir, ob wir Ihnen helfen können.', [['Verträge und Beratung'], ['Zivilstreitigkeiten']]],
     'studio-medico': ['Zahnarztpraxis Beispiel', 'Kontrolluntersuchungen und Prophylaxe. Für Termine rufen Sie die Praxis an.', [['Kontrolluntersuchung'], ['Professionelle Zahnreinigung']]],
