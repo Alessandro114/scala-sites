@@ -168,7 +168,7 @@ export const verticals: Vertical[] = [
     tagline: 'Hotel, B&B, resort — full availability',
     color: '#0f172a',
     colorEnd: '#1e40af',
-    category: 'Property',
+    category: 'Travel',
     icon: '🏨',
   },
   {

@@ -24,8 +24,8 @@ export function EcosystemBar() {
           {p.name}
         </a>
       ))}
-      <a href="https://get-scala.com/en/privacy" className="inline-flex min-h-[44px] items-center font-medium underline" style={{ color: 'rgba(255,255,255,0.7)' }}>Privacy</a>
-      <a href="https://get-scala.com/en/terms" className="inline-flex min-h-[44px] items-center font-medium underline" style={{ color: 'rgba(255,255,255,0.7)' }}>Terms</a>
+      <a href="https://get-scala.com/en/privacy" className="inline-flex min-h-[44px] min-w-[44px] justify-center items-center font-medium underline" style={{ color: 'rgba(255,255,255,0.7)' }}>{t('eco.privacy')}</a>
+      <a href="https://get-scala.com/en/terms" className="inline-flex min-h-[44px] min-w-[44px] justify-center items-center font-medium underline" style={{ color: 'rgba(255,255,255,0.7)' }}>{t('eco.terms')}</a>
     </nav>
   )
 }

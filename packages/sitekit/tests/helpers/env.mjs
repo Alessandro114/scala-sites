@@ -61,5 +61,6 @@ export async function fillLegal(page) {
   if (await page.inputValue('#is_company') === '') await page.selectOption('#is_company', '0')
   if (await page.locator('#complaints_book').isVisible()) await page.selectOption('#complaints_book', '0')
   for (const [id, v] of [['email', 'prova@esempio.invalid'], ['street', 'Test 1'], ['city', 'Test'], ['vat_id', '00000000000']]) if (!await page.inputValue('#' + id)) await page.fill('#' + id, v)
-  for (const el of await page.locator('#legal-fields input').all()) if (!await el.inputValue()) await el.fill('Test')
+  // i facoltativi stanno in un riquadro richiuso: si compilano solo gli obbligatori, gli unici in vista
+  for (const el of await page.locator('#legal-fields input:visible').all()) if (!await el.inputValue()) await el.fill('Test')
 }

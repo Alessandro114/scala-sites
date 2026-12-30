@@ -15,6 +15,7 @@ const categories = [...new Set([...catalogSrc.matchAll(/category:\s*'([^']+)'/g)
 // Values that legitimately stay identical to English (brand names, loanwords, product names).
 const SAME_AS_EN_OK = new Set([
   'ui:nav.platform', 'ui:cta.platform',
+  'ui:eco.privacy', // IT "Privacy"
   'ui:hero.title2', // "Open Source." is used as-is in DE
   'ui:banner.eyebrow', 'ui:footer.poweredBy', // "Powered by" is used as-is in IT/DE
   'ui:cat.Food & Drink', // IT keeps the English term

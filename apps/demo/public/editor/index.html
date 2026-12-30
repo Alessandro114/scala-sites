@@ -10,18 +10,19 @@
 </head>
 <body>
 <a class="skip" href="#form" data-i18n="skip">Vai al modulo</a>
-<header class="bar"><div class="wrap"><strong>S.C.A.L.A. Sites</strong><span class="note" data-i18n="tagline">Il sito è tuo: lo pubblichi sul tuo dominio. I dati restano nel tuo browser.</span><div class="langsel"><label for="ui-lang" data-i18n="uiLang">Lingua</label><select id="ui-lang"></select></div></div></header>
+<header class="bar"><div class="wrap"><a class="logo" href="/"><span aria-hidden="true">S</span><strong>S.C.A.L.A. Sites</strong></a><span class="note" data-i18n="tagline">Il sito è tuo: lo pubblichi sul tuo dominio. I dati restano nel tuo browser.</span><div class="langsel"><label for="ui-lang" data-i18n="uiLang">Lingua</label><select id="ui-lang"></select></div></div></header>
 <nav class="jump" aria-label="Passi" data-i18n-attr="aria-label:stepsNav"><label for="jump" data-i18n="jumpLabel">Vai al passo</label><select id="jump"></select><div id="chips"></div><button type="button" id="jump-export" data-i18n="jumpExport">Vai a scaricare</button></nav>
 <main class="wrap grid2">
   <form id="form" autocomplete="off" novalidate>
     <h1 data-i18n="h1">Crea il tuo sito</h1>
     <p class="lead" data-i18n="intro">Compila solo ciò che è vero. Cosa non indichi (orari, prezzi, foto, recensioni) non viene inventato: la sezione resta nascosta.</p>
-    <p class="note" data-i18n="required"><strong>Per l’anteprima bastano il nome e un contatto</strong> (telefono, WhatsApp o email). Per scaricare servono anche i dati per le note legali.</p>
 
     <fieldset><legend data-i18n="legend1">1 di 7 · Che attività hai?</legend>
-      <div class="field"><label for="template" data-i18n="templateLabel">Tipo di attività</label><select id="template"></select><p class="note" id="tpl-help"></p></div>
+      <div class="field"><label for="template" data-i18n="templateLabel">Tipo di attività</label><select id="template" class="vh" tabindex="-1" aria-hidden="true"></select><div id="tpl-cards" role="group" data-i18n-attr="aria-label:templateLabel" aria-label="Tipo di attività"></div><p class="note" id="tpl-help"></p></div>
       <div class="field"><label for="site_lang" data-i18n="siteLang">Lingua del sito</label><select id="site_lang"></select></div>
     </fieldset>
+    <p class="note" data-i18n="required"><strong>Per l’anteprima bastano il nome e un contatto</strong> (telefono, WhatsApp o email). Per scaricare servono anche i dati per le note legali.</p>
+    <p class="note tag-phone" data-i18n="tagline">Il sito è tuo: lo pubblichi sul tuo dominio. I dati restano nel tuo browser.</p>
 
     <fieldset><legend data-i18n="legend2">2 di 7 · I tuoi dati</legend>
       <div class="field"><label for="name" data-i18n="name">Nome dell’attività (obbligatorio)</label><input id="name" maxlength="80" required></div>
