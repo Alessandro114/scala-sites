@@ -17,6 +17,7 @@
     <h1 data-i18n="h1">Crea il tuo sito</h1>
     <p class="lead" data-i18n="intro">Compila solo ciò che è vero. Cosa non indichi (orari, prezzi, foto, recensioni) non viene inventato: la sezione resta nascosta.</p>
 
+    <p><button type="button" class="btn btn-secondary" id="try-example" data-i18n="tryExample">Prova con un esempio completo</button></p>
     <fieldset><legend data-i18n="legend1">1 di 7 · Che attività hai?</legend>
       <div class="field"><label for="template" data-i18n="templateLabel">Tipo di attività</label><select id="template" class="vh" tabindex="-1" aria-hidden="true"></select><div id="tpl-cards" role="group" data-i18n-attr="aria-label:templateLabel" aria-label="Tipo di attività"></div><p class="note" id="tpl-help"></p></div>
       <div class="field"><label for="site_lang" data-i18n="siteLang">Lingua del sito</label><select id="site_lang"></select></div>
@@ -81,7 +82,7 @@
       <p class="reset-row"><button type="button" class="linkbtn" id="reset" data-i18n="reset">Ricomincia da capo (cancella i dati)</button></p>
     </fieldset>
   </form>
-  <aside class="preview" aria-label="Anteprima" data-i18n-attr="aria-label:preview"><h2 data-i18n="preview">Anteprima</h2><p class="warn" id="stale" role="status" hidden></p><p class="note" data-i18n="previewNote">È la tua anteprima privata: non è pubblicata e non è indicizzata.</p><iframe id="frame" title="Anteprima del sito" data-i18n-attr="title:previewFrame" sandbox="allow-same-origin"></iframe></aside>
+  <aside class="preview" aria-label="Anteprima" data-i18n-attr="aria-label:preview"><div class="prev-head"><h2 data-i18n="preview">Anteprima</h2><button type="button" class="btn btn-primary" id="preview-export" data-i18n="getSite">Scarica il sito (ZIP)</button></div><p class="warn" id="stale" role="status" hidden></p><p class="note" data-i18n="previewNote">È la tua anteprima privata: non è pubblicata e non è indicizzata.</p><iframe id="frame" title="Anteprima del sito" data-i18n-attr="title:previewFrame" sandbox="allow-same-origin"></iframe></aside>
 </main>
 <nav class="switch" aria-label="Modulo o anteprima" data-i18n-attr="aria-label:switchNav"><button type="button" id="tab-form" aria-pressed="true" data-i18n="tabForm">Modifica</button><button type="button" id="tab-preview" aria-pressed="false" data-i18n="preview">Anteprima</button></nav>
 <dialog id="legal" aria-label="Note legali, privacy e cookie" data-i18n-attr="aria-label:legalDialog"><form method="dialog" class="dhead"><strong data-i18n="legalTitle">Note legali, privacy e cookie del tuo sito</strong><button class="btn btn-secondary" data-i18n="close">Chiudi</button></form><iframe title="Note legali, privacy e cookie del tuo sito" data-i18n-attr="title:legalTitle" sandbox="allow-same-origin"></iframe></dialog>
