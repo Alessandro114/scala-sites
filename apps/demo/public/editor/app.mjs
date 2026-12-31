@@ -129,6 +129,8 @@ function renderPreview() {
     if (none) { $('stale').textContent = L('staleContact'); $('stale').hidden = false }
     let html = renderSite({ ...s, editor_state: undefined }, { mode: 'preview', uiLang: lang }).files['index.html']
     for (const [p, u] of Object.entries(urls)) html = html.split(`src="${p}"`).join(`src="${u}"`)
+    // esempio inventato: in anteprima niente evidenziazioni «da verificare» (ZIP e noindex restano come sono)
+    if (st.example) html = html.replace(/<mark class="tbv">|<\/mark>|<span class="note"> \([^)]*\)<\/span>/g, '')
     $('frame').srcdoc = html
     return null
   } catch (e) {
@@ -289,6 +291,55 @@ async function addPhoto(file) {
   st.photos.push({ path, alt: '', w, h })
 }
 
+// Esempio completo (tutto inventato): serve a vedere il sito pieno e a provare il download prima di scrivere i propri dati.
+async function exampleArt(i, kind, C) {
+  const cv = document.createElement('canvas'); cv.width = 1200; cv.height = 900
+  const x = cv.getContext('2d'), W = '#fbf6ee'
+  const g = x.createLinearGradient(0, 0, 1200, 900); g.addColorStop(0, C[0]); g.addColorStop(1, C[1]); x.fillStyle = g; x.fillRect(0, 0, 1200, 900)
+  const dot = (cx, cy, r, c) => { x.fillStyle = c; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill() }
+  const box = (a, b, w, h, c, r = 24) => { x.fillStyle = c; x.beginPath(); x.roundRect(a, b, w, h, r); x.fill() }
+  const line = (pts, c, w) => { x.strokeStyle = c; x.lineWidth = w; x.lineCap = 'round'; x.lineJoin = 'round'; x.beginPath(); pts.forEach(([a, b], k) => k ? x.lineTo(a, b) : x.moveTo(a, b)); x.stroke() }
+  const ring = (cx, cy, r, c, w) => { x.strokeStyle = c; x.lineWidth = w; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.stroke() }
+  box(0, 660, 1200, 240, 'rgba(0,0,0,.18)', 0)
+  const art = {
+    food: [
+      () => { dot(600, 450, 300, W); dot(600, 450, 232, '#efe4d2'); for (const [a, b, r, c] of [[520, 400, 82, C[2]], [670, 430, 96, C[3]], [585, 530, 70, '#5d7a3a'], [640, 340, 40, '#5d7a3a']]) dot(a, b, r, c); line([[190, 260], [190, 660]], W, 34); line([[1010, 260], [1010, 660]], W, 34) },
+      () => { for (const k of [0, 1]) { const a = 320 + k * 420; x.fillStyle = W; x.beginPath(); x.ellipse(a, 330, 130, 170, 0, 0, Math.PI); x.fill(); box(a - 130, 180, 260, 150, W, 10); box(a - 104, 290, 208, 110, C[2], 50); line([[a, 490], [a, 690]], W, 26); line([[a - 90, 700], [a + 90, 700]], W, 26) } },
+      () => { box(250, 420, 700, 300, W); box(250, 420, 700, 80, C[2]); box(250, 570, 700, 50, C[3], 0); for (let k = 0; k < 5; k++) dot(340 + k * 130, 390, 52, k % 2 ? C[3] : C[2]); line([[600, 180], [600, 320]], W, 20); dot(600, 160, 34, C[3]) },
+    ],
+    salon: [
+      () => { ring(430, 620, 95, W, 40); ring(770, 620, 95, W, 40); line([[490, 545], [790, 160]], W, 46); line([[710, 545], [410, 160]], W, 46); dot(600, 405, 22, C[3]) },
+      () => { x.fillStyle = W; x.beginPath(); x.ellipse(600, 370, 250, 310, 0, 0, 7); x.fill(); x.fillStyle = C[0]; x.beginPath(); x.ellipse(600, 370, 212, 272, 0, 0, 7); x.fill(); line([[520, 280], [640, 180]], 'rgba(255,255,255,.6)', 26); box(300, 720, 600, 40, W, 12); box(370, 640, 70, 80, C[3], 14); box(760, 610, 60, 110, C[2], 14) },
+      () => { box(240, 330, 720, 130, W, 40); for (let k = 0; k < 17; k++) line([[280 + k * 40, 470], [280 + k * 40, 640]], W, 18) },
+    ],
+    work: [
+      () => { line([[330, 660], [760, 290]], W, 90); x.strokeStyle = W; x.lineWidth = 66; x.lineCap = 'round'; x.beginPath(); x.arc(830, 240, 110, -0.25, 4.95); x.stroke(); dot(330, 660, 74, W); dot(330, 660, 26, C[1]) },
+      () => { line([[470, 370], [470, 260], [730, 260], [730, 370]], W, 44); box(230, 370, 740, 340, W); box(230, 470, 740, 60, C[2], 0); box(360, 440, 80, 120, C[3], 12); box(760, 440, 80, 120, C[3], 12) },
+      () => { box(330, 140, 540, 660, W); box(490, 100, 220, 90, C[2]); for (let k = 0; k < 4; k++) { line([[400, 290 + k * 120], [430, 320 + k * 120], [480, 260 + k * 120]], C[2], 22); line([[540, 295 + k * 120], [800, 295 + k * 120]], C[1], 22) } },
+    ],
+  }
+  art[kind][i]()
+  return new File([await new Promise((r) => cv.toBlob(r, 'image/png'))], `esempio-${kind}-${i + 1}.png`, { type: 'image/png' })
+}
+async function loadExample() {
+  if ((st.name.trim() || st.photos.length) && !confirm(L('exConfirm'))) return
+  const tpl = st.template, l = siteLang(), D = DICT[l], kind = tpl === 'ristorante' ? 'food' : tpl === 'parrucchiere' ? 'salon' : 'work'
+  for (const p of Object.keys(assets)) delete assets[p]
+  for (const u of Object.keys(urls)) { URL.revokeObjectURL(urls[u]); delete urls[u] }
+  const cc = LANG_COUNTRY[l], name = D[{ food: 'exBiz', salon: 'exSalon', work: 'exShop' }[kind]]
+  st = { ...blank(), template: tpl, site_lang: st.site_lang, country: cc, is_company: '0', complaints_book: '1', name, legal_name: name,
+    vat_id: cc === 'IT' ? '00000000000' : '', street: D.exStreet, postal_code: cc === 'IT' ? '00100' : '', city: D.exCity, province: cc === 'IT' ? 'RM' : '',
+    phone: `+${COUNTRIES[cc].dial || '000'} 000 0000000`, wa_phone: true, email: 'info@example.com', free_text: D[{ food: 'exBio', salon: 'exBioSalon', work: 'exBioShop' }[kind]],
+    hours: [{ days: DAYS.slice(1, 6), opens: kind === 'food' ? '19:00' : '09:00', closes: kind === 'food' ? '23:00' : '18:00' }],
+    services: D[{ food: 'exFood', salon: 'exBeauty', work: 'exWork' }[kind]].split(';').map((s) => { const [n, p] = s.split('|'); return { name: n, ...(p !== '0' ? { price: p } : {}) } }) }
+  const tones = { food: ['#c8642d', '#7a2f14', '#b3261e', '#e0a526'], salon: ['#b98a7a', '#5c3447', '#8d4a63', '#d9b36c'], work: ['#3f6f8f', '#1d3448', '#d98e32', '#7fb0a8'] }[kind]
+  for (let i = 0; i < 3; i++) { await addPhoto(await exampleArt(i, kind, tones)); st.photos[i].alt = `${name} (${i + 1})` }
+  st.example = true
+  document.querySelectorAll('.ferr').forEach((p) => p.remove()); document.querySelectorAll('#form [aria-invalid]').forEach((el) => { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby') })
+  await savePhotos(); fill(); $('msg').innerHTML = `<p class="warn">${L('exLoaded')}</p>`; refresh()
+  if (matchMedia('(max-width:999px)').matches) show(true)
+}
+
 document.addEventListener('input', (e) => {
   const t = e.target, row = t.closest('[data-i]'), i = row ? +row.dataset.i : -1, k = t.dataset.k
   if (k === 'opens' || k === 'closes') st.hours[i][k] = t.value
@@ -310,6 +361,7 @@ document.addEventListener('input', (e) => {
   if (t.value.trim?.() && (t.id.startsWith('lg_') || ['is_company', 'complaints_book', 'street', 'city', 'email', 'vat_id', 'phone'].includes(t.id))) fieldError(t.id === 'city' ? 'street' : t.id, '')
   if (['country', 'site_lang'].includes(t.id)) { countryUI(); waUI(); for (const id of ['vat_id', 'postal_code', 'province']) { fieldError(id, ''); check(id) } }
   if (['phone', 'whatsapp', 'wa_phone'].includes(t.id)) waUI()
+  if (t.id === 'name') st.example = false
   if (t.id === 'name' && t.value.trim()) fieldError('name', '')
   else if (t.getAttribute('aria-invalid')) check(t.id)
   refresh()
@@ -338,6 +390,8 @@ document.addEventListener('click', (e) => {
   if (e.target.id === 'tab-form' || e.target.id === 'tab-preview') return show(e.target.id === 'tab-preview')
   if (e.target.id === 'show-privacy') return showLegal()
   if (e.target.id === 'jump-export') return goTo('confirm_all')
+  if (e.target.id === 'try-example') return void loadExample()
+  if (e.target.id === 'preview-export') { show(false); return void doExport().then(() => { if ($('msg').innerHTML) $('msg').scrollIntoView({ block: 'start' }) }) }
   if (e.target.id === 'add-hours') { st.hours.push({ days: [], opens: '', closes: '' }); hoursUI() }
   else if (e.target.id === 'add-service') { st.services.push({ name: '' }); servicesUI() }
   else if (k === 'rm-hours') { st.hours.splice(i, 1); hoursUI() } else if (k === 'rm-service') { st.services.splice(i, 1); servicesUI() }
@@ -369,7 +423,7 @@ async function doExport() {
   try {
     const r = buildExport(site.s, { assets, baseUrl: st.base_url || undefined, lang })
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([r.zip], { type: 'application/zip' })); a.download = `${L('zipName')}-${site.s.slug}.zip`; document.body.append(a); a.click(); a.remove()
-    $('msg').innerHTML = `<p class="ok">${L('downloaded', `${L('zipName')}-${esc(site.s.slug)}.zip`, Object.keys(r.files).length)}</p><p class="phone-only">${L('onPhone')}</p><ol class="steps">${L('steps')}</ol><details class="help"><summary>${L('noHosting')}</summary><ol>${L('noHostingSteps')}</ol></details>${r.warnings.map((w) => `<p class="warn">${esc(w)}</p>`).join('')}`
+    $('msg').innerHTML = `<p class="ok">${L('downloaded', `${L('zipName')}-${esc(site.s.slug)}.zip`, Object.keys(r.files).length)}</p><p class="phone-only">${L('onPhone')}</p><ol class="steps">${L('steps')}</ol><details class="help"><summary>${L('noHosting')}</summary><ol>${L('noHostingSteps')}</ol></details>${st.example ? `<p class="warn">${L('exLoaded')}</p>` : r.warnings.map((w) => `<p class="warn">${esc(w)}</p>`).join('')}`
   } catch (err) { $('msg').innerHTML = `<p class="err">${esc(err.message)}</p>` }
 }
 $('ui-lang').addEventListener('change', (e) => setLang(e.target.value))
